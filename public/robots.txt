@@ -1,2 +1,7 @@
 User-agent: *
-Disallow: 
+Disallow: /admin-cp/
+Disallow: /fake-payment/
+Disallow: /webhook/
+Allow: /
+
+Sitemap: https://a2-topup.test/sitemap.xml

@@ -382,6 +382,33 @@ class InitialSeeder extends Seeder
                 'created_at' => $now,
                 'updated_at' => $now,
             ],
+            [
+                'question'   => 'Apa yang harus dilakukan jika pembayaran berhasil tetapi item belum masuk?',
+                'answer'     => 'Jika status pesanan Anda belum berubah setelah 5 menit, silakan periksa status di menu Lacak Pesanan atau hubungi CS kami dengan menyertakan nomor invoice dan bukti pembayaran untuk percepatan pengecekan.',
+                'category'   => 'transaksi',
+                'sort_order' => 6,
+                'is_active'  => 1,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
+                'question'   => 'Apakah tersedia garansi uang kembali (refund)?',
+                'answer'     => 'Ya, jika pesanan mengalami kegagalan dari sisi sistem atau provider kami dan item tidak dapat dikirimkan, dana Anda akan dikembalikan 100% sesuai dengan Syarat dan Ketentuan layanan.',
+                'category'   => 'kebijakan',
+                'sort_order' => 7,
+                'is_active'  => 1,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
+            [
+                'question'   => 'Apakah top up di A2 Topup legal dan aman untuk akun game?',
+                'answer'     => 'Seluruh produk dan nominal yang kami sediakan bersumber langsung dari distributor dan provider resmi game. Proses pengiriman legal 100%, tanpa login password akun, dan dijamin aman dari risiko banned.',
+                'category'   => 'keamanan',
+                'sort_order' => 8,
+                'is_active'  => 1,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ],
         ];
 
         foreach ($faqs as $faq) {

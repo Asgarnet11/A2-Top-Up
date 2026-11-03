@@ -40,36 +40,38 @@ class GameModel extends Model
     protected $deletedField  = 'deleted_at';
 
     /**
-     * Get active games ordered by sort_order.
+     * Get active games ordered by sort_order with min_price and promo_count.
      */
     public function getActiveGames(?string $category = null, ?string $search = null): array
     {
-        $builder = $this->where('status', 'active');
+        $builder = $this->select('games.*, (SELECT MIN(products.sell_price) FROM products WHERE products.game_id = games.id AND products.status = "active") AS min_price, (SELECT COUNT(products.id) FROM products WHERE products.game_id = games.id AND products.is_promo = 1 AND products.status = "active") AS promo_count')
+            ->where('games.status', 'active');
 
         if ($category !== null && $category !== '' && $category !== 'all') {
-            $builder->where('category', $category);
+            $builder->where('games.category', $category);
         }
 
         if ($search !== null && $search !== '') {
             $builder->groupStart()
-                ->like('name', $search)
-                ->orLike('publisher', $search)
+                ->like('games.name', $search)
+                ->orLike('games.publisher', $search)
                 ->groupEnd();
         }
 
-        return $builder->orderBy('sort_order', 'ASC')
-            ->orderBy('name', 'ASC')
+        return $builder->orderBy('games.sort_order', 'ASC')
+            ->orderBy('games.name', 'ASC')
             ->findAll();
     }
 
     /**
-     * Get popular games for landing page.
+     * Get popular games for landing page with min_price.
      */
     public function getPopularGames(int $limit = 8): array
     {
-        return $this->where('status', 'active')
-            ->where('is_popular', 1)
-            ->orderBy('sort_order', 'ASC')
+        return $this->select('games.*, (SELECT MIN(products.sell_price) FROM products WHERE products.game_id = games.id AND products.status = "active") AS min_price, (SELECT COUNT(products.id) FROM products WHERE products.game_id = games.id AND products.is_promo = 1 AND products.status = "active") AS promo_count')
+            ->where('games.status', 'active')
+            ->where('games.is_popular', 1)
+            ->orderBy('games.sort_order', 'ASC')
             ->limit($limit)
             ->findAll();
     }

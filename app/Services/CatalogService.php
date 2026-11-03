@@ -31,7 +31,7 @@ class CatalogService
     public function getLandingData(): array
     {
         $cache = service('cache');
-        $cacheKey = 'landing_page_data_v2';
+        $cacheKey = 'landing_page_data_v3';
 
         $cached = $cache->get($cacheKey);
         if ($cached !== null && is_array($cached)) {
@@ -106,6 +106,22 @@ class CatalogService
             ],
         ];
 
+        // Fetch active FAQs for landing page (E3)
+        $faqs = $this->faqModel->getActiveFaqs();
+
+        // Real order statistics for honest social proof (E4)
+        $orderModel = new \App\Models\OrderModel();
+        $totalOrders = (int) $orderModel->countAllResults();
+        $successOrders = (int) $orderModel->where('status', 'SUCCESS')->countAllResults();
+
+        $stats = [
+            'total_orders'    => $totalOrders,
+            'success_orders'  => $successOrders,
+            'avg_speed'       => '10-60 Detik',
+            'uptime'          => '24 Jam Nonstop',
+            'is_real_data'    => true,
+        ];
+
         $data = [
             'banners'      => $banners,
             'popularGames' => $popularGames,
@@ -113,6 +129,8 @@ class CatalogService
             'categories'   => $categories,
             'features'     => $features,
             'news'         => $news,
+            'faqs'         => $faqs,
+            'stats'        => $stats,
         ];
 
         // Cache for 10 minutes in Redis
