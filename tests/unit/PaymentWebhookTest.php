@@ -116,4 +116,41 @@ final class PaymentWebhookTest extends CIUnitTestCase
         $this->assertSame(200, $secondRes['status']);
         $this->assertStringContainsString('Duplicate webhook event ignored', (string) ($secondRes['body']['message'] ?? ''));
     }
+
+    public function testWebhookHandlesFormUrlencodedPayloadWithoutJsonError(): void
+    {
+        $payload = [
+            'order_id'           => $this->testOrder['invoice_no'],
+            'status_code'        => '200',
+            'gross_amount'       => (string) $this->testOrder['total'],
+            'transaction_status' => 'settlement',
+            'signature_key'      => 'valid-signature',
+        ];
+
+        // Simulate form urlencoded rawBody (not valid JSON, e.g. from browser HTML form post)
+        $rawFormUrlencoded = http_build_query($payload);
+
+        // When passed non-JSON string, handleWebhook must convert to valid JSON rather than throwing SQL error #3140
+        $res = $this->paymentService->handleWebhook($payload, $rawFormUrlencoded, '127.0.0.1');
+        $this->assertSame(200, $res['status']);
+    }
+
+    public function testPaymentSimulatorControllerRendersAndProcesses(): void
+    {
+        $controller = new \App\Controllers\PaymentSimulator();
+        $controller->initController(service('request'), service('response'), service('logger'));
+
+        // Test GET show
+        $html = $controller->show($this->testOrder['invoice_no']);
+        $this->assertIsString($html);
+        $this->assertStringContainsString($this->testOrder['invoice_no'], $html);
+        $this->assertStringContainsString('Simulasi Pembayaran', $html);
+
+        // Test POST process (pay)
+        $resp = $controller->process($this->testOrder['invoice_no']);
+        $this->assertInstanceOf(\CodeIgniter\HTTP\ResponseInterface::class, $resp);
+
+        $order = $this->orderModel->find($this->testOrder['id']);
+        $this->assertContains($order['status'], ['PAID', 'PROCESSING', 'SUCCESS']);
+    }
 }

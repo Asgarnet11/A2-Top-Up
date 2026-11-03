@@ -37,7 +37,7 @@ class FakePaymentGateway implements PaymentGatewayInterface
         }
 
         $fakeToken = 'fake-snap-token-' . bin2hex(random_bytes(8));
-        $fakeRedirectUrl = 'http://a2-topup.test/fake-payment/' . $orderId . '?token=' . $fakeToken;
+        $fakeRedirectUrl = base_url('fake-payment/' . $orderId . '?token=' . $fakeToken);
 
         return [
             'success'      => true,

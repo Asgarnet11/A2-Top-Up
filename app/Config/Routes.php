@@ -25,8 +25,15 @@ $routes->post('order/check', 'Order::check');
 $routes->get('order/(:segment)', 'Order::show/$1');
 $routes->post('order/(:segment)', 'Order::show/$1');
 
+// Local Sandbox Payment Simulator
+$routes->get('fake-payment/(:segment)', 'PaymentSimulator::show/$1');
+$routes->post('fake-payment/(:segment)/pay', 'PaymentSimulator::process/$1');
+$routes->post('fake-payment/(:segment)/cancel', 'PaymentSimulator::cancel/$1');
+
 // Payment & Provider Webhooks (CSRF exempt, rate limited)
+$routes->get('webhook/midtrans', 'Webhook::info');
 $routes->post('webhook/midtrans', 'Webhook::midtrans', ['filter' => 'ratelimit:60,60']);
+$routes->get('webhook/digiflazz', 'Webhook::info');
 $routes->post('webhook/digiflazz', 'Webhook::digiflazz', ['filter' => 'ratelimit:60,60']);
 
 // Customer Protected Dashboard Routes (Shield Session Auth Filter)

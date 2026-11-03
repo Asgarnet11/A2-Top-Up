@@ -100,7 +100,11 @@ class PaymentService
      */
     public function handleWebhook(array $payload, ?string $rawBody = null, ?string $ipAddress = null): array
     {
-        $rawJson = $rawBody ?? json_encode($payload);
+        if ($rawBody !== null && $rawBody !== '' && json_validate($rawBody)) {
+            $rawJson = $rawBody;
+        } else {
+            $rawJson = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        }
         $eventHash = hash('sha256', $rawJson);
 
         // Check if identical webhook event was already recorded and processed

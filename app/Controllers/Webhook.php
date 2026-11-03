@@ -13,17 +13,57 @@ use CodeIgniter\HTTP\ResponseInterface;
 class Webhook extends BaseController
 {
     /**
+     * Webhook status / info endpoint for GET requests.
+     * GET /webhook/midtrans, GET /webhook/digiflazz
+     */
+    public function info(): ResponseInterface
+    {
+        return $this->response->setStatusCode(200)->setJSON([
+            'status'  => 'ok',
+            'message' => 'Endpoint webhook aktif dan siap menerima HTTP POST callback.',
+            'time'    => date('Y-m-d H:i:s'),
+        ]);
+    }
+
+    /**
      * Midtrans HTTP notification webhook endpoint.
      * POST /webhook/midtrans
      */
     public function midtrans(): ResponseInterface
     {
         $rawBody = (string) $this->request->getBody();
-        $payload = json_decode($rawBody, true) ?? [];
+        $payload = [];
+
+        if ($rawBody !== '' && json_validate($rawBody)) {
+            $payload = json_decode($rawBody, true) ?? [];
+        } else {
+            // Handle form urlencoded (e.g., from browser simulator form)
+            $post = $this->request->getPost();
+            if (! empty($post)) {
+                $payload = $post;
+            } elseif ($rawBody !== '') {
+                parse_str($rawBody, $parsed);
+                if (! empty($parsed)) {
+                    $payload = $parsed;
+                }
+            }
+        }
+
+        if (! is_array($payload) || empty($payload)) {
+            return $this->response->setStatusCode(400)->setJSON([
+                'status'  => 'error',
+                'message' => 'Payload webhook kosong atau format tidak valid.',
+            ]);
+        }
+
+        $rawJson = ($rawBody !== '' && json_validate($rawBody))
+            ? $rawBody
+            : json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
         $ipAddress = $this->request->getIPAddress();
 
         $paymentService = new PaymentService();
-        $result = $paymentService->handleWebhook($payload, $rawBody, $ipAddress);
+        $result = $paymentService->handleWebhook($payload, $rawJson, $ipAddress);
 
         return $this->response
             ->setStatusCode($result['status'])
@@ -37,7 +77,14 @@ class Webhook extends BaseController
     public function digiflazz(): ResponseInterface
     {
         $rawBody = (string) $this->request->getBody();
-        $payload = json_decode($rawBody, true) ?? [];
+        if ($rawBody === '') {
+            return $this->response->setStatusCode(400)->setJSON([
+                'status'  => 'error',
+                'message' => 'Payload webhook Digiflazz kosong.',
+            ]);
+        }
+
+        $payload = json_validate($rawBody) ? (json_decode($rawBody, true) ?? []) : [];
         $signature = (string) ($this->request->getHeaderLine('X-Hub-Signature') ?: $this->request->getHeaderLine('X-Digiflazz-Delivery'));
         $ipAddress = $this->request->getIPAddress();
 
@@ -56,10 +103,14 @@ class Webhook extends BaseController
         $provider = ProviderFactory::create();
         $isValidSignature = $provider->verifyWebhook($rawBody, $signature);
 
+        $rawJson = json_validate($rawBody)
+            ? $rawBody
+            : json_encode($payload ?: ['raw' => $rawBody], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
         $eventId = (int) $webhookEventModel->insert([
             'source'        => 'digiflazz',
             'event_type'    => (string) ($payload['data']['status'] ?? 'unknown'),
-            'payload'       => $rawBody,
+            'payload'       => $rawJson,
             'signature'     => $signature,
             'is_valid'      => $isValidSignature ? 1 : 0,
             'is_processed'  => 0,
