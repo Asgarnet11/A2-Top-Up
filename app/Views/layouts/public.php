@@ -83,13 +83,13 @@
                     <div class="flex items-center gap-3">
                         <img src="/assets/img/icon.svg" alt="A2 Topup" class="w-7 h-7">
                         <span class="font-display font-bold text-lg text-text-strong uppercase tracking-tight">
-                            A2 <span class="text-brand-500">TOPUP</span>
+                            A2 <span class="text-brand-400">TOPUP</span>
                         </span>
                     </div>
                     <p class="text-xs text-text-muted leading-relaxed">
                         Platform penyedia layanan top up voucher game dan produk digital otomatis nomor satu. Transaksi kilat 24 jam dengan sistem keamanan transaksi terpercaya.
                     </p>
-                    <p class="text-[11px] text-text-muted/60">
+                    <p class="text-[11px] text-text-muted">
                         A2 Topup bukan bagian dari atau terafiliasi resmi dengan publisher game mana pun. Seluruh hak cipta dan merek dagang adalah milik pemilik masing-masing.
                     </p>
                 </div>
@@ -151,3 +151,4 @@
     <?= $this->renderSection('scripts') ?>
 </body>
 </html>
+

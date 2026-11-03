@@ -4,20 +4,22 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use App\Services\CatalogService;
+
 class Home extends BaseController
 {
+    protected CatalogService $catalogService;
+
+    public function __construct()
+    {
+        $this->catalogService = new CatalogService();
+    }
+
     public function index(): string
     {
-        $db = \Config\Database::connect();
-        $games = $db->table('games')
-            ->where('status', 'active')
-            ->orderBy('sort_order', 'ASC')
-            ->get()
-            ->getResultArray();
+        $data = $this->catalogService->getLandingData();
+        $data['title'] = 'Top Up Game & Voucher Digital Cepat, Aman, dan Otomatis';
 
-        return view('home', [
-            'title' => 'Top Up Game & Voucher Digital Otomatis 24 Jam',
-            'games' => $games,
-        ]);
+        return view('landing/index', $data);
     }
 }

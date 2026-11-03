@@ -75,3 +75,4 @@ final class ProviderTest extends CIUnitTestCase
         $this->assertFalse($this->provider->verifyWebhook('{"data":"test"}', 'invalid-signature'));
     }
 }
+

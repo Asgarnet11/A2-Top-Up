@@ -54,3 +54,4 @@ interface PaymentGatewayInterface
      */
     public function checkStatus(string $orderId): array;
 }
+

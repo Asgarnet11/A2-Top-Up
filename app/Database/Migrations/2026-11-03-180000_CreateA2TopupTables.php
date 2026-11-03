@@ -873,3 +873,4 @@ class CreateA2TopupTables extends Migration
         $this->forge->dropTable('games', true);
     }
 }
+

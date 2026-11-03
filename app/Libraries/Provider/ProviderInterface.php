@@ -75,3 +75,4 @@ interface ProviderInterface
      */
     public function verifyWebhook(string $rawPayload, string $signature): bool;
 }
+

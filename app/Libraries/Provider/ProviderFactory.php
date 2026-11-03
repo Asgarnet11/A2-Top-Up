@@ -32,3 +32,4 @@ class ProviderFactory
         return self::$instance;
     }
 }
+

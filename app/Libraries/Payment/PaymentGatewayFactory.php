@@ -32,3 +32,4 @@ class PaymentGatewayFactory
         return self::$instance;
     }
 }
+

@@ -233,3 +233,4 @@ class DigiflazzProvider implements ProviderInterface
         return hash_equals($expected, $cleanSignature);
     }
 }
+

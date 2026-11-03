@@ -22,3 +22,4 @@ class SecureHeaders extends BaseSecureHeaders
         'Permissions-Policy'                => 'camera=(), microphone=(), geolocation=(), payment=(self "https://app.midtrans.com" "https://app.sandbox.midtrans.com")',
     ];
 }
+

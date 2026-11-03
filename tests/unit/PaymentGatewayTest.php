@@ -87,3 +87,4 @@ final class PaymentGatewayTest extends CIUnitTestCase
         $this->assertTrue($second['paid']);
     }
 }
+

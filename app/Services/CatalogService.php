@@ -1,0 +1,256 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Services;
+
+use App\Models\BannerModel;
+use App\Models\FaqModel;
+use App\Models\GameModel;
+use App\Models\ProductModel;
+
+class CatalogService
+{
+    protected GameModel $gameModel;
+    protected ProductModel $productModel;
+    protected BannerModel $bannerModel;
+    protected FaqModel $faqModel;
+
+    public function __construct()
+    {
+        $this->gameModel    = new GameModel();
+        $this->productModel = new ProductModel();
+        $this->bannerModel  = new BannerModel();
+        $this->faqModel     = new FaqModel();
+    }
+
+    /**
+     * Get aggregated data for the landing page.
+     * Cached in Redis for maximum performance.
+     */
+    public function getLandingData(): array
+    {
+        $cache = service('cache');
+        $cacheKey = 'landing_page_data_v1';
+
+        $cached = $cache->get($cacheKey);
+        if ($cached !== null && is_array($cached)) {
+            return $cached;
+        }
+
+        $banners = $this->bannerModel->getActiveBanners('hero');
+        $popularGames = $this->gameModel->getPopularGames(8);
+        $allGames = $this->gameModel->getActiveGames();
+
+        $categories = [
+            ['id' => 'all', 'name' => 'Semua Kategori', 'icon' => 'grid'],
+            ['id' => 'game', 'name' => 'Mobile Game', 'icon' => 'mobile'],
+            ['id' => 'pc', 'name' => 'PC Game', 'icon' => 'pc'],
+            ['id' => 'console', 'name' => 'Konsol', 'icon' => 'console'],
+            ['id' => 'voucher', 'name' => 'Voucher', 'icon' => 'ticket'],
+        ];
+
+        // 4 Value Proposition Features (docs/design.md section 3)
+        $features = [
+            [
+                'title'       => 'PROSES INSTAN',
+                'description' => 'Sistem otomatis 24 jam nonstop memproses top up Anda dalam hitungan 10-60 detik.',
+                'link'        => '/cara-order',
+                'icon'        => 'bolt',
+            ],
+            [
+                'title'       => 'HARGA JUJUR',
+                'description' => 'Harga bersaing langsung dari provider resmi tanpa biaya tersembunyi yang membingungkan.',
+                'link'        => '/game',
+                'icon'        => 'tag',
+            ],
+            [
+                'title'       => 'PEMBAYARAN LENGKAP',
+                'description' => 'Dukungan penuh seluruh channel QRIS, Virtual Account bank, dan e-wallet Indonesia.',
+                'link'        => '/faq',
+                'icon'        => 'wallet',
+            ],
+            [
+                'title'       => 'DUKUNGAN CEPAT',
+                'description' => 'Tim layanan pelanggan responsif siap membantu kendala transaksi Anda setiap hari.',
+                'link'        => '/kontak',
+                'icon'        => 'headset',
+            ],
+        ];
+
+        // Promo and News items
+        $news = [
+            [
+                'tag'   => 'EVENT',
+                'title' => 'Mobile Legends Season Reset: Promo Diamond Cashback 10%',
+                'date'  => date('d M Y'),
+                'link'  => '/game/mobile-legends',
+            ],
+            [
+                'tag'   => 'PROMO',
+                'title' => 'Diskon Kilat Free Fire Membership Mingguan Spesial Akhir Pekan',
+                'date'  => date('d M Y'),
+                'link'  => '/game/free-fire',
+            ],
+            [
+                'tag'   => 'UPDATE',
+                'title' => 'Metode Pembayaran QRIS Dinamis Kini Lebih Cepat Terverifikasi',
+                'date'  => date('d M Y'),
+                'link'  => '/faq',
+            ],
+            [
+                'tag'   => 'PROMO',
+                'title' => 'Bonus Welkin Moon Genshin Impact untuk Seluruh Pengguna Baru',
+                'date'  => date('d M Y'),
+                'link'  => '/game/genshin-impact',
+            ],
+        ];
+
+        $data = [
+            'banners'      => $banners,
+            'popularGames' => $popularGames,
+            'allGames'     => $allGames,
+            'categories'   => $categories,
+            'features'     => $features,
+            'news'         => $news,
+        ];
+
+        // Cache for 10 minutes in Redis
+        $cache->save($cacheKey, $data, 600);
+
+        return $data;
+    }
+
+    /**
+     * Get catalog games with category filter and search.
+     * Fragments cached in Redis when no custom search is requested.
+     */
+    public function getCatalog(?string $category = null, ?string $search = null): array
+    {
+        $cache = service('cache');
+        $isSearch = $search !== null && trim($search) !== '';
+        $cacheKey = 'catalog_list_' . ($category ?? 'all');
+
+        if (!$isSearch) {
+            $cached = $cache->get($cacheKey);
+            if ($cached !== null && is_array($cached)) {
+                return $cached;
+            }
+        }
+
+        $games = $this->gameModel->getActiveGames($category, $search);
+
+        if (!$isSearch) {
+            $cache->save($cacheKey, $games, 300);
+        }
+
+        return $games;
+    }
+
+    /**
+     * Get game details along with active products.
+     */
+    public function getGameDetail(string $slug): ?array
+    {
+        $game = $this->gameModel->findBySlug($slug);
+        if ($game === null) {
+            return null;
+        }
+
+        $products = $this->productModel->getActiveByGame((int) $game['id']);
+
+        return [
+            'game'            => $game,
+            'products'        => $products,
+            'payment_methods' => $this->getAvailablePaymentMethods(),
+        ];
+    }
+
+    /**
+     * Available payment methods and fee structure.
+     */
+    public function getAvailablePaymentMethods(): array
+    {
+        return [
+            [
+                'group'   => 'QRIS & E-Wallet',
+                'methods' => [
+                    [
+                        'code'     => 'qris',
+                        'name'     => 'QRIS (Semua E-Wallet & Mobile Banking)',
+                        'badge'    => 'Otomatis',
+                        'fee_type' => 'percentage',
+                        'fee_rate' => 0.007, // 0.7% QRIS standard
+                        'min_fee'  => 0,
+                    ],
+                    [
+                        'code'     => 'gopay',
+                        'name'     => 'GoPay',
+                        'badge'    => 'Instan',
+                        'fee_type' => 'percentage',
+                        'fee_rate' => 0.015,
+                        'min_fee'  => 1000,
+                    ],
+                    [
+                        'code'     => 'shopeepay',
+                        'name'     => 'ShopeePay',
+                        'badge'    => 'Instan',
+                        'fee_type' => 'percentage',
+                        'fee_rate' => 0.015,
+                        'min_fee'  => 1000,
+                    ],
+                ],
+            ],
+            [
+                'group'   => 'Virtual Account Bank (Verifikasi 24 Jam)',
+                'methods' => [
+                    [
+                        'code'     => 'bca_va',
+                        'name'     => 'BCA Virtual Account',
+                        'badge'    => 'Favorit',
+                        'fee_type' => 'fixed',
+                        'fee_rate' => 2500,
+                        'min_fee'  => 2500,
+                    ],
+                    [
+                        'code'     => 'mandiri_va',
+                        'name'     => 'Mandiri Virtual Account',
+                        'badge'    => null,
+                        'fee_type' => 'fixed',
+                        'fee_rate' => 2500,
+                        'min_fee'  => 2500,
+                    ],
+                    [
+                        'code'     => 'bni_va',
+                        'name'     => 'BNI Virtual Account',
+                        'badge'    => null,
+                        'fee_type' => 'fixed',
+                        'fee_rate' => 2500,
+                        'min_fee'  => 2500,
+                    ],
+                    [
+                        'code'     => 'bri_va',
+                        'name'     => 'BRI Virtual Account',
+                        'badge'    => null,
+                        'fee_type' => 'fixed',
+                        'fee_rate' => 2500,
+                        'min_fee'  => 2500,
+                    ],
+                ],
+            ],
+        ];
+    }
+
+    /**
+     * Invalidate catalog and landing caches.
+     */
+    public function purgeCache(): void
+    {
+        $cache = service('cache');
+        $cache->delete('landing_page_data_v1');
+        $cache->delete('catalog_list_all');
+        $cache->delete('catalog_list_game');
+        $cache->delete('catalog_list_pc');
+        $cache->delete('catalog_list_voucher');
+    }
+}

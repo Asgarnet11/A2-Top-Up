@@ -168,3 +168,4 @@ class FakeProvider implements ProviderInterface
         return true;
     }
 }
+

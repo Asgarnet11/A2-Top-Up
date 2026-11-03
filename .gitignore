@@ -1,8 +1,10 @@
 #-------------------------
-# Node / Frontend
+# Node / Frontend / Browsers
 #-------------------------
 node_modules/
 npm-debug.log*
+chrome/
+report-*.json
 
 #-------------------------
 # Operating Specific Junk Files
