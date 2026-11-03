@@ -1,0 +1,65 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models;
+
+use CodeIgniter\Model;
+
+class OrderModel extends Model
+{
+    protected $table            = 'orders';
+    protected $primaryKey       = 'id';
+    protected $useAutoIncrement = true;
+    protected $returnType       = 'array';
+    protected $useSoftDeletes   = false;
+    protected $protectFields    = true;
+    protected $allowedFields    = [
+        'invoice_no',
+        'user_id',
+        'contact',
+        'contact_type',
+        'game_id',
+        'product_id',
+        'customer_no',
+        'zone_id',
+        'game_name',
+        'product_name',
+        'base_price',
+        'sell_price',
+        'fee',
+        'total',
+        'price_snapshot',
+        'payment_method',
+        'status',
+        'idempotency_key',
+        'access_token',
+        'notes',
+        'paid_at',
+        'completed_at',
+    ];
+
+    protected bool $allowEmptyInserts = false;
+
+    // Dates
+    protected $useTimestamps = true;
+    protected $dateFormat    = 'datetime';
+    protected $createdField  = 'created_at';
+    protected $updatedField  = 'updated_at';
+
+    /**
+     * Find order by invoice number.
+     */
+    public function findByInvoice(string $invoiceNo): ?array
+    {
+        return $this->where('invoice_no', $invoiceNo)->first();
+    }
+
+    /**
+     * Find order by idempotency key.
+     */
+    public function findByIdempotencyKey(string $key): ?array
+    {
+        return $this->where('idempotency_key', $key)->first();
+    }
+}

@@ -31,3 +31,4 @@ class PageModel extends Model
             ->first();
     }
 }
+

@@ -70,3 +70,4 @@ $config = match ($status) {
     </svg>
     <span><?= esc($config['label']) ?></span>
 </span>
+

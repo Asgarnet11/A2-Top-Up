@@ -41,3 +41,4 @@ $fullClass = trim("{$baseStyles} {$variantStyles} {$class}");
         <?= $slot ?? esc($label) ?>
     </button>
 <?php endif; ?>
+

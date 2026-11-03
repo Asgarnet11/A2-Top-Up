@@ -2,6 +2,15 @@
 
 <?= $this->section('content') ?>
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12" x-data="topupForm()">
+    <?php if (session()->has('error')): ?>
+        <div class="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-center gap-3">
+            <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span><?= esc(session('error')) ?></span>
+        </div>
+    <?php endif; ?>
+
     <!-- Breadcrumb -->
     <div class="flex items-center gap-2 mb-8 text-xs text-text-muted">
         <a href="/" class="hover:text-brand-400 transition-colors">Beranda</a>
@@ -42,8 +51,12 @@
     </div>
 
     <!-- Main Layout Grid: Steps (Left) + Sticky Summary (Right) -->
-    <form id="topup-form" @submit.prevent="submitStub" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <form id="topup-form" action="<?= base_url('order') ?>" method="post" @submit="handleSubmit" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <?= csrf_field() ?>
+        <input type="hidden" name="game_id" value="<?= (int) $game['id'] ?>">
+        <input type="hidden" name="product_id" :value="selectedProductId">
+        <input type="hidden" name="payment_method" :value="selectedPaymentCode">
+        <input type="hidden" name="idempotency_key" :value="idempotencyKey">
 
         <!-- Left Column: 4 Form Steps -->
         <div class="lg:col-span-8 space-y-8">
@@ -287,12 +300,15 @@
 
                 <button
                     type="submit"
-                    :disabled="!isFormValid"
+                    :disabled="!isFormValid || isSubmitting"
                     class="cut-corner w-full bg-brand-500 hover:bg-brand-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-display font-bold tracking-wider text-base py-3.5 uppercase shadow-glow-brand transition-all flex items-center justify-center gap-2"
                 >
-                    <span>Bayar Sekarang</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <span x-text="isSubmitting ? 'Memproses Pesanan...' : 'Bayar Sekarang'">Bayar Sekarang</span>
+                    <svg x-show="!isSubmitting" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                    <svg x-show="isSubmitting" class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24" stroke="currentColor" style="display: none;">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                     </svg>
                 </button>
 
@@ -323,6 +339,8 @@ document.addEventListener('alpine:init', () => {
         paymentMinFee: 0,
         contact: '',
         userIdError: '',
+        idempotencyKey: 'IDEM-' + Date.now() + '-' + Math.random().toString(36).substring(2, 9),
+        isSubmitting: false,
         regexPattern: <?= json_encode($game['rules_regex'] ?? '') ?>,
 
         init() {
@@ -390,12 +408,18 @@ document.addEventListener('alpine:init', () => {
             return 'Rp ' + Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
         },
 
-        submitStub() {
+        handleSubmit(e) {
             if (!this.validateUserId()) {
+                e.preventDefault();
                 alert('Silakan periksa kembali format ID akun Anda.');
                 return;
             }
-            alert('Formulir tervalidasi dengan benar! (Fase 2 UI: Tombol Bayar berhasil diverifikasi, akan terhubung ke POST /order pada Fase 3).');
+            if (!this.isFormValid) {
+                e.preventDefault();
+                alert('Mohon lengkapi seluruh langkah formulir sebelum melanjutkan.');
+                return;
+            }
+            this.isSubmitting = true;
         }
     }));
 });

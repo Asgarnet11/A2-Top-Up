@@ -49,3 +49,4 @@ class ProductModel extends Model
             ->findAll();
     }
 }
+

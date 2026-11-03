@@ -36,3 +36,4 @@ class FaqModel extends Model
             ->findAll();
     }
 }
+

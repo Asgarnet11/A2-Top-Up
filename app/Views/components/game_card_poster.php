@@ -42,3 +42,4 @@ $isPopular = !empty($game['is_popular']);
         <span class="text-brand-400 font-semibold group-hover:translate-x-1 transition-transform">&rarr;</span>
     </div>
 </a>
+

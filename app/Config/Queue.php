@@ -110,6 +110,8 @@ class Queue extends BaseQueue
      *
      * @var array<string, class-string<JobInterface>>
      */
-    public array $jobHandlers = [];
+    public array $jobHandlers = [
+        'fulfillment' => \App\Jobs\FulfillmentJob::class,
+    ];
 
 }

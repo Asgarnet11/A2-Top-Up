@@ -84,3 +84,4 @@ class GameModel extends Model
             ->first();
     }
 }
+

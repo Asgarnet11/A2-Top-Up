@@ -1,0 +1,302 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Services;
+
+use App\Libraries\Provider\ProviderFactory;
+use App\Libraries\Provider\ProviderInterface;
+use App\Models\OrderModel;
+use App\Models\ProductModel;
+use App\Models\ProviderTransactionModel;
+use Config\A2Topup;
+use RuntimeException;
+use Throwable;
+
+class FulfillmentService
+{
+    protected OrderModel $orderModel;
+    protected ProductModel $productModel;
+    protected ProviderTransactionModel $providerTxModel;
+    protected OrderService $orderService;
+    protected ProviderInterface $provider;
+    protected A2Topup $config;
+
+    public function __construct(
+        ?OrderModel $orderModel = null,
+        ?ProductModel $productModel = null,
+        ?ProviderTransactionModel $providerTxModel = null,
+        ?OrderService $orderService = null,
+        ?ProviderInterface $provider = null,
+        ?A2Topup $config = null
+    ) {
+        $this->orderModel      = $orderModel ?? new OrderModel();
+        $this->productModel    = $productModel ?? new ProductModel();
+        $this->providerTxModel = $providerTxModel ?? new ProviderTransactionModel();
+        $this->orderService    = $orderService ?? new OrderService();
+        $this->provider        = $provider ?? ProviderFactory::create();
+        $this->config          = $config ?? config(A2Topup::class);
+    }
+
+    /**
+     * Execute top up fulfillment with provider.
+     * Always uses ref_id = invoice_no (unique, constant across retries).
+     *
+     * @param int|string $orderId
+     * @return array
+     * @throws RuntimeException
+     */
+    public function fulfill($orderId): array
+    {
+        // 1. Check emergency switch
+        $emergencyDisabled = $this->config->emergencyFulfillmentDisabled
+            || (function_exists('setting') && (bool) setting('A2Topup.emergencyFulfillmentDisabled'));
+
+        if ($emergencyDisabled) {
+            log_message('warning', sprintf('[FulfillmentService] Emergency fulfillment switch active. Order #%s held in PAID state.', $orderId));
+            return [
+                'success' => false,
+                'status'  => 'HELD',
+                'message' => 'Pemenuhan otomatis dinonaktifkan sementara oleh saklar darurat.',
+            ];
+        }
+
+        $order = $this->orderModel->find((int) $orderId);
+        if ($order === null) {
+            throw new RuntimeException('Order #' . $orderId . ' tidak ditemukan.');
+        }
+
+        // Idempotency: If already SUCCESS, do not duplicate provider call
+        if ($order['status'] === 'SUCCESS') {
+            return [
+                'success' => true,
+                'status'  => 'SUCCESS',
+                'message' => 'Pesanan sudah sukses terpenuhi sebelumnya.',
+            ];
+        }
+
+        // Must be in PAID or PROCESSING status
+        if (!in_array($order['status'], ['PAID', 'PROCESSING'], true)) {
+            throw new RuntimeException(
+                sprintf('Order #%s berstatus [%s], tidak dapat diproses ke provider.', $order['invoice_no'], $order['status'])
+            );
+        }
+
+        // Move to PROCESSING if currently PAID
+        if ($order['status'] === 'PAID') {
+            $order = $this->orderService->transition(
+                (int) $order['id'],
+                'PROCESSING',
+                'fulfillment_job',
+                ['reason' => 'Dispatched to provider']
+            );
+        }
+
+        // Retrieve product for SKU
+        $product = $this->productModel->find((int) $order['product_id']);
+        if ($product === null) {
+            $this->orderService->transition((int) $order['id'], 'NEEDS_REVIEW', 'fulfillment_job', ['error' => 'Product missing']);
+            throw new RuntimeException('Data produk order tidak ditemukan.');
+        }
+
+        $sku = (string) $product['provider_sku'];
+        $customerNo = (string) $order['customer_no'];
+        $refId = (string) $order['invoice_no'];
+        $zoneId = !empty($order['zone_id']) ? (string) $order['zone_id'] : null;
+
+        try {
+            $result = $this->provider->order($sku, $customerNo, $refId, $zoneId);
+        } catch (Throwable $e) {
+            log_message('error', sprintf('[FulfillmentService] Provider call exception for %s: %s', $refId, $e->getMessage()));
+            // On network exception, rethrow so queue can retry with the SAME ref_id
+            throw new RuntimeException('Koneksi ke provider gagal: ' . $e->getMessage(), 0, $e);
+        }
+
+        // Record or update provider_transactions
+        $existingTx = $this->providerTxModel->findByRefId($refId);
+        $txData = [
+            'order_id'         => (int) $order['id'],
+            'provider'         => ($this->provider instanceof \App\Libraries\Provider\FakeProvider) ? 'fake' : 'digiflazz',
+            'ref_id'           => $refId,
+            'buyer_sku_code'   => $sku,
+            'customer_no'      => $customerNo,
+            'request_payload'  => json_encode(['sku' => $sku, 'customer_no' => $customerNo, 'ref_id' => $refId, 'zone_id' => $zoneId]),
+            'response_payload' => json_encode($result['raw'] ?? []),
+            'rc'               => (string) ($result['rc'] ?? ''),
+            'status'           => (string) ($result['status'] ?? 'Pending'),
+            'sn'               => $result['sn'] ?? null,
+            'price'            => (float) ($result['price'] ?? 0),
+            'message'          => (string) ($result['message'] ?? ''),
+        ];
+
+        if ($existingTx !== null) {
+            $this->providerTxModel->update($existingTx['id'], $txData);
+        } else {
+            $this->providerTxModel->insert($txData);
+        }
+
+        // State machine handling based on provider result
+        $providerStatus = (string) ($result['status'] ?? 'Pending');
+
+        if ($providerStatus === 'Sukses') {
+            $this->orderService->transition(
+                (int) $order['id'],
+                'SUCCESS',
+                'fulfillment_job',
+                [
+                    'sn'      => $result['sn'] ?? null,
+                    'message' => $result['message'] ?? 'Sukses dari provider',
+                ]
+            );
+        } elseif ($providerStatus === 'Gagal') {
+            $this->orderService->transition(
+                (int) $order['id'],
+                'FAILED_PROVIDER',
+                'fulfillment_job',
+                [
+                    'rc'      => $result['rc'] ?? null,
+                    'message' => $result['message'] ?? 'Gagal dari provider',
+                ]
+            );
+            // Move immediately to REFUND_PENDING for customer protection
+            $this->orderService->transition(
+                (int) $order['id'],
+                'REFUND_PENDING',
+                'fulfillment_job',
+                ['reason' => 'Otomatis dijadwalkan refund karena gagal provider']
+            );
+        } else {
+            // Status is Pending: remains in PROCESSING status
+            $this->orderService->transition(
+                (int) $order['id'],
+                'PROCESSING',
+                'fulfillment_job',
+                [
+                    'status'  => 'Pending',
+                    'message' => $result['message'] ?? 'Transaksi sedang diproses provider',
+                ]
+            );
+        }
+
+        return $result;
+    }
+
+    /**
+     * Recheck pending status with the SAME ref_id.
+     *
+     * @param string $refId
+     * @return array
+     */
+    public function recheckStatus(string $refId): array
+    {
+        $order = $this->orderModel->findByInvoice($refId);
+        if ($order === null) {
+            return ['success' => false, 'message' => 'Order not found'];
+        }
+
+        if ($order['status'] !== 'PROCESSING') {
+            return ['success' => true, 'status' => $order['status'], 'message' => 'Order not in PROCESSING state'];
+        }
+
+        $result = $this->provider->checkStatus($refId);
+
+        // Update provider_transactions
+        $existingTx = $this->providerTxModel->findByRefId($refId);
+        if ($existingTx !== null) {
+            $this->providerTxModel->update($existingTx['id'], [
+                'rc'               => (string) ($result['rc'] ?? $existingTx['rc']),
+                'status'           => (string) ($result['status'] ?? $existingTx['status']),
+                'sn'               => $result['sn'] ?? $existingTx['sn'],
+                'message'          => (string) ($result['message'] ?? $existingTx['message']),
+                'response_payload' => json_encode($result['raw'] ?? []),
+            ]);
+        }
+
+        $providerStatus = (string) ($result['status'] ?? 'Pending');
+
+        if ($providerStatus === 'Sukses') {
+            $this->orderService->transition(
+                (int) $order['id'],
+                'SUCCESS',
+                'provider_check',
+                ['sn' => $result['sn'] ?? null, 'message' => 'Sukses pada cek berkala']
+            );
+        } elseif ($providerStatus === 'Gagal') {
+            $this->orderService->transition(
+                (int) $order['id'],
+                'FAILED_PROVIDER',
+                'provider_check',
+                ['rc' => $result['rc'] ?? null, 'message' => $result['message'] ?? 'Gagal pada cek berkala']
+            );
+            $this->orderService->transition(
+                (int) $order['id'],
+                'REFUND_PENDING',
+                'provider_check',
+                ['reason' => 'Otomatis dijadwalkan refund karena gagal provider pada cek berkala']
+            );
+        }
+
+        return $result;
+    }
+
+    /**
+     * Handle incoming Digiflazz webhook callback.
+     *
+     * @param array $data Digiflazz notification data
+     * @return array
+     */
+    public function handleWebhookCallback(array $data): array
+    {
+        $refId = (string) ($data['ref_id'] ?? '');
+        if ($refId === '') {
+            return ['success' => false, 'message' => 'Missing ref_id in callback data'];
+        }
+
+        $order = $this->orderModel->findByInvoice($refId);
+        if ($order === null) {
+            return ['success' => false, 'message' => 'Order not found for ref_id: ' . $refId];
+        }
+
+        $existingTx = $this->providerTxModel->findByRefId($refId);
+        if ($existingTx !== null) {
+            $this->providerTxModel->update($existingTx['id'], [
+                'rc'               => (string) ($data['rc'] ?? $existingTx['rc']),
+                'status'           => (string) ($data['status'] ?? $existingTx['status']),
+                'sn'               => $data['sn'] ?? $existingTx['sn'],
+                'message'          => (string) ($data['message'] ?? $existingTx['message']),
+                'response_payload' => json_encode($data),
+            ]);
+        }
+
+        // Idempotency: if already SUCCESS, no change
+        if ($order['status'] === 'SUCCESS') {
+            return ['success' => true, 'status' => 'SUCCESS', 'message' => 'Order already completed'];
+        }
+
+        $providerStatus = (string) ($data['status'] ?? 'Pending');
+
+        if ($providerStatus === 'Sukses' && in_array($order['status'], ['PAID', 'PROCESSING'], true)) {
+            $this->orderService->transition(
+                (int) $order['id'],
+                'SUCCESS',
+                'webhook_digiflazz',
+                ['sn' => $data['sn'] ?? null, 'message' => $data['message'] ?? 'Sukses via callback']
+            );
+        } elseif ($providerStatus === 'Gagal' && in_array($order['status'], ['PAID', 'PROCESSING'], true)) {
+            $this->orderService->transition(
+                (int) $order['id'],
+                'FAILED_PROVIDER',
+                'webhook_digiflazz',
+                ['rc' => $data['rc'] ?? null, 'message' => $data['message'] ?? 'Gagal via callback']
+            );
+            $this->orderService->transition(
+                (int) $order['id'],
+                'REFUND_PENDING',
+                'webhook_digiflazz',
+                ['reason' => 'Otomatis dijadwalkan refund karena gagal provider via webhook']
+            );
+        }
+
+        return ['success' => true, 'status' => $providerStatus, 'message' => 'Callback processed'];
+    }
+}

@@ -29,3 +29,4 @@
     <!-- 7. Newsletter Section -->
     <?= view('landing/sections/newsletter') ?>
 <?= $this->endSection() ?>
+

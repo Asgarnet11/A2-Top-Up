@@ -18,3 +18,4 @@ $styles = match ($variant) {
 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border <?= esc($styles) ?>">
     <?= esc($label) ?>
 </span>
+

@@ -35,3 +35,4 @@ class BannerModel extends Model
             ->findAll();
     }
 }
+

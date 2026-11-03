@@ -47,3 +47,4 @@ class Content extends BaseController
         ]);
     }
 }
+

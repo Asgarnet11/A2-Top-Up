@@ -1,0 +1,112 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Services;
+
+use App\Models\ProductModel;
+use RuntimeException;
+
+class PricingService
+{
+    protected ProductModel $productModel;
+
+    public function __construct(?ProductModel $productModel = null)
+    {
+        $this->productModel = $productModel ?? new ProductModel();
+    }
+
+    /**
+     * Calculate price and produce a secure price snapshot for an order.
+     * Always recalculated on the server; client prices are strictly ignored.
+     *
+     * @param int|string $productId
+     * @param string|null $paymentMethod
+     * @return array{
+     *     product_id: int,
+     *     product_name: string,
+     *     base_price: float,
+     *     margin_type: string,
+     *     margin_value: float,
+     *     sell_price: float,
+     *     fee: float,
+     *     total: float,
+     *     snapshot: array
+     * }
+     * @throws RuntimeException
+     */
+    public function calculate($productId, ?string $paymentMethod = null): array
+    {
+        $product = $this->productModel->find((int) $productId);
+
+        if ($product === null) {
+            throw new RuntimeException('Produk tidak ditemukan.');
+        }
+
+        if (($product['status'] ?? 'active') !== 'active') {
+            throw new RuntimeException('Produk saat ini sedang tidak aktif atau stok kosong.');
+        }
+
+        $basePrice = (float) $product['base_price'];
+        $marginType = (string) ($product['margin_type'] ?? 'percentage');
+        $marginValue = (float) ($product['margin_value'] ?? 0);
+
+        // Recalculate sell price based on margin
+        if ($marginType === 'percentage') {
+            $marginAmount = round(($basePrice * $marginValue) / 100);
+            $calculatedSellPrice = $basePrice + $marginAmount;
+        } else {
+            $calculatedSellPrice = $basePrice + $marginValue;
+        }
+
+        // Use the higher of calculated price or current sell_price if valid
+        $sellPrice = max($calculatedSellPrice, (float) ($product['sell_price'] ?? 0));
+
+        // Security Guard: Prevent negative or zero margin
+        if ($sellPrice < $basePrice) {
+            throw new RuntimeException('Terjadi anomali margin harga. Transaksi ditangguhkan demi keamanan.');
+        }
+
+        // Payment method fee calculation (0 for standard methods, can be adjusted)
+        $fee = $this->calculateFee($paymentMethod, $sellPrice);
+        $total = $sellPrice + $fee;
+
+        $snapshot = [
+            'product_id'   => (int) $product['id'],
+            'product_name' => (string) $product['name'],
+            'base_price'   => $basePrice,
+            'margin_type'  => $marginType,
+            'margin_value' => $marginValue,
+            'sell_price'   => $sellPrice,
+            'fee'          => $fee,
+            'total'        => $total,
+            'calculated_at'=> date('Y-m-d H:i:s'),
+        ];
+
+        return [
+            'product_id'   => (int) $product['id'],
+            'product_name' => (string) $product['name'],
+            'base_price'   => $basePrice,
+            'margin_type'  => $marginType,
+            'margin_value' => $marginValue,
+            'sell_price'   => $sellPrice,
+            'fee'          => $fee,
+            'total'        => $total,
+            'snapshot'     => $snapshot,
+        ];
+    }
+
+    /**
+     * Calculate payment method transaction fee.
+     */
+    protected function calculateFee(?string $paymentMethod, float $amount): float
+    {
+        if (empty($paymentMethod)) {
+            return 0.0;
+        }
+
+        // Example: QRIS flat 0.7%, Virtual Account flat Rp 0 / minimal
+        // For local simulation, fee is 0 or configured per method
+        return 0.0;
+    }
+}

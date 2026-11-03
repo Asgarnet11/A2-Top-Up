@@ -42,3 +42,4 @@ $category = $game['category'] ?? 'Game';
         </div>
     </div>
 </a>
+
