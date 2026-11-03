@@ -72,18 +72,7 @@
         'features' => $features,
     ]) ?>
 
-    <!-- 8. Bukti Sosial Operasional Nyata (E4: Database-driven genuine metrics) -->
-    <?= view('landing/sections/social_proof', [
-        'stats' => $stats ?? [],
-    ]) ?>
 
-    <!-- 9. Pertanyaan Umum / FAQ Accordion (E3: FAQPage Schema included) -->
-    <?= view('landing/sections/faq', [
-        'faqs' => $faqs ?? [],
-    ]) ?>
-
-    <!-- 10. Lacak Pesanan Instan Block (E2) -->
-    <?= view('landing/sections/quick_track') ?>
 
     <!-- 11. Newsletter Notifikasi Promo (D4) -->
     <?= view('landing/sections/newsletter') ?>

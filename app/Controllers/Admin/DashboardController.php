@@ -98,6 +98,51 @@ class DashboardController extends BaseController
         $emergencyCheckout = $config->emergencyCheckoutDisabled;
         $emergencyFulfillment = $config->emergencyFulfillmentDisabled;
 
+        // 9. 14-day transaction trend for Victory Statistics chart
+        $chartDays = [];
+        for ($i = 13; $i >= 0; $i--) {
+            $dateKey = date('Y-m-d', strtotime("-{$i} days"));
+            $chartDays[$dateKey] = [
+                'date'    => $dateKey,
+                'label'   => date('d M', strtotime($dateKey)),
+                'orders'  => 0,
+                'revenue' => 0.0,
+            ];
+        }
+
+        $dailyOrders = $db->table('orders')
+            ->select("DATE(created_at) as order_date, COUNT(id) as total_orders, SUM(CASE WHEN status='SUCCESS' THEN sell_price ELSE 0 END) as daily_revenue")
+            ->where('created_at >=', date('Y-m-d 00:00:00', strtotime('-14 days')))
+            ->groupBy('DATE(created_at)')
+            ->get()
+            ->getResultArray();
+
+        foreach ($dailyOrders as $row) {
+            if (isset($chartDays[$row['order_date']])) {
+                $chartDays[$row['order_date']]['orders']  = (int) $row['total_orders'];
+                $chartDays[$row['order_date']]['revenue'] = (float) $row['daily_revenue'];
+            }
+        }
+        $chartData = array_values($chartDays);
+
+        // 10. Top performing game and product
+        $topGame = $db->table('orders')
+            ->select('games.name, games.image, games.slug, games.publisher, COUNT(orders.id) as order_count, SUM(orders.sell_price) as total_revenue')
+            ->join('games', 'games.id = orders.game_id', 'left')
+            ->groupBy('orders.game_id')
+            ->orderBy('order_count', 'DESC')
+            ->limit(1)
+            ->get()
+            ->getRowArray();
+
+        $topProduct = $db->table('orders')
+            ->select('product_name, COUNT(id) as order_count, SUM(sell_price) as total_revenue')
+            ->groupBy('product_name')
+            ->orderBy('order_count', 'DESC')
+            ->limit(1)
+            ->get()
+            ->getRowArray();
+
         return view('admin/dashboard/index', [
             'adminPath'              => $this->adminPath,
             'todayOmzet'             => $todayOmzet,
@@ -111,6 +156,9 @@ class DashboardController extends BaseController
             'recentLogs'             => $recentLogs,
             'emergencyCheckout'      => $emergencyCheckout,
             'emergencyFulfillment'   => $emergencyFulfillment,
+            'chartData'              => $chartData,
+            'topGame'                => $topGame,
+            'topProduct'             => $topProduct,
             'user'                   => auth()->user(),
         ]);
     }
