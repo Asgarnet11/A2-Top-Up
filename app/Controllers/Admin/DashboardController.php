@@ -125,15 +125,30 @@ class DashboardController extends BaseController
         }
         $chartData = array_values($chartDays);
 
-        // 10. Top performing game and product
-        $topGame = $db->table('orders')
-            ->select('games.name, games.image, games.slug, games.publisher, COUNT(orders.id) as order_count, SUM(orders.sell_price) as total_revenue')
-            ->join('games', 'games.id = orders.game_id', 'left')
+        // 10. Top performing games and product
+        $topGames = $db->table('orders')
+            ->select('games.id, games.name, games.image, games.slug, games.publisher, COUNT(orders.id) as order_count, SUM(orders.sell_price) as total_revenue')
+            ->join('games', 'games.id = orders.game_id', 'inner')
             ->groupBy('orders.game_id')
-            ->orderBy('order_count', 'DESC')
-            ->limit(1)
+            ->orderBy('total_revenue', 'DESC')
+            ->limit(4)
             ->get()
-            ->getRowArray();
+            ->getResultArray();
+
+        $existingGameIds = array_filter(array_column($topGames, 'id'));
+        if (count($topGames) < 4) {
+            $remaining = 4 - count($topGames);
+            $builder = $db->table('games')
+                ->select('id, name, image, slug, publisher, 0 as order_count, 0 as total_revenue')
+                ->where('status', 'active');
+            if (! empty($existingGameIds)) {
+                $builder->whereNotIn('id', $existingGameIds);
+            }
+            $fillGames = $builder->orderBy('sort_order', 'ASC')->limit($remaining)->get()->getResultArray();
+            $topGames = array_merge($topGames, $fillGames);
+        }
+
+        $topGame = $topGames[0] ?? null;
 
         $topProduct = $db->table('orders')
             ->select('product_name, COUNT(id) as order_count, SUM(sell_price) as total_revenue')
@@ -157,6 +172,7 @@ class DashboardController extends BaseController
             'emergencyCheckout'      => $emergencyCheckout,
             'emergencyFulfillment'   => $emergencyFulfillment,
             'chartData'              => $chartData,
+            'topGames'               => $topGames,
             'topGame'                => $topGame,
             'topProduct'             => $topProduct,
             'user'                   => auth()->user(),
