@@ -2,15 +2,25 @@
 
 <?= $this->section('content') ?>
 <?php
-    $heroCharacterPath = 'assets/img/admin/hero-character.png';
-    $vrCardPath = 'assets/img/admin/vr-card.png';
-    $pubgCardPath = 'assets/img/admin/pubg-card.png';
-    $crestShieldPath = 'assets/img/admin/crest-shield.png';
+    $findAsset = static function(string $name): ?string {
+        foreach (['png', 'webp', 'jpg', 'jpeg'] as $ext) {
+            $path = "assets/img/admin/{$name}.{$ext}";
+            if (file_exists(FCPATH . $path)) {
+                return $path;
+            }
+        }
+        return null;
+    };
 
-    $hasHeroImg = file_exists(FCPATH . $heroCharacterPath);
-    $hasVrImg = file_exists(FCPATH . $vrCardPath);
-    $hasPubgImg = file_exists(FCPATH . $pubgCardPath);
-    $hasCrestImg = file_exists(FCPATH . $crestShieldPath);
+    $heroCharacterPath = $findAsset('hero-character');
+    $vrCardPath = $findAsset('vr-card');
+    $pubgCardPath = $findAsset('pubg-card');
+    $crestShieldPath = $findAsset('crest-shield');
+
+    $hasHeroImg = ($heroCharacterPath !== null);
+    $hasVrImg = ($vrCardPath !== null);
+    $hasPubgImg = ($pubgCardPath !== null);
+    $hasCrestImg = ($crestShieldPath !== null);
 
     // Calculate maximum revenue for SVG chart scaling
     $maxRev = 1;
