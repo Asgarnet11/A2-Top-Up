@@ -62,3 +62,4 @@ class AdminDashboardControllerTest extends CIUnitTestCase
         $this->assertStringContainsString('Transaksi Terbaru', $output);
     }
 }
+

@@ -5,19 +5,12 @@ declare(strict_types=1);
 namespace App\Controllers\Admin;
 
 use App\Controllers\BaseController;
-use App\Models\AuditLogModel;
-use App\Models\OrderModel;
-use App\Models\ProductModel;
 use App\Services\AdminAuthService;
-use App\Services\AuditLogService;
 use Config\A2Topup;
 
 class DashboardController extends BaseController
 {
     protected string $adminPath;
-    protected OrderModel $orderModel;
-    protected ProductModel $productModel;
-    protected AuditLogService $auditLogService;
     protected AdminAuthService $adminAuthService;
 
     public function __construct()
@@ -25,9 +18,6 @@ class DashboardController extends BaseController
         /** @var A2Topup $config */
         $config = config('A2Topup');
         $this->adminPath = $config->adminPath ?? 'admin-cp';
-        $this->orderModel = new OrderModel();
-        $this->productModel = new ProductModel();
-        $this->auditLogService = new AuditLogService();
         $this->adminAuthService = new AdminAuthService();
     }
 
@@ -89,16 +79,13 @@ class DashboardController extends BaseController
         }
         unset($order);
 
-        // 7. Recent 6 audit logs
-        $recentLogs = $this->auditLogService->getLogs(6);
-
-        // 8. Emergency switch status
+        // 7. Emergency switch status
         /** @var A2Topup $config */
         $config = config('A2Topup');
         $emergencyCheckout = $config->emergencyCheckoutDisabled;
         $emergencyFulfillment = $config->emergencyFulfillmentDisabled;
 
-        // 9. 14-day transaction trend for Victory Statistics chart
+        // 8. 14-day transaction trend for chart
         $chartDays = [];
         for ($i = 13; $i >= 0; $i--) {
             $dateKey = date('Y-m-d', strtotime("-{$i} days"));
@@ -125,7 +112,7 @@ class DashboardController extends BaseController
         }
         $chartData = array_values($chartDays);
 
-        // 10. Top performing games and product
+        // 9. Top performing games
         $topGames = $db->table('orders')
             ->select('games.id, games.name, games.image, games.slug, games.publisher, COUNT(orders.id) as order_count, SUM(orders.sell_price) as total_revenue')
             ->join('games', 'games.id = orders.game_id', 'inner')
@@ -148,16 +135,6 @@ class DashboardController extends BaseController
             $topGames = array_merge($topGames, $fillGames);
         }
 
-        $topGame = $topGames[0] ?? null;
-
-        $topProduct = $db->table('orders')
-            ->select('product_name, COUNT(id) as order_count, SUM(sell_price) as total_revenue')
-            ->groupBy('product_name')
-            ->orderBy('order_count', 'DESC')
-            ->limit(1)
-            ->get()
-            ->getRowArray();
-
         return view('admin/dashboard/index', [
             'adminPath'              => $this->adminPath,
             'todayOmzet'             => $todayOmzet,
@@ -168,14 +145,10 @@ class DashboardController extends BaseController
             'failedProviderCount'    => $failedProviderCount,
             'negativeMarginProducts' => $negativeMarginProducts,
             'recentOrders'           => $recentOrders,
-            'recentLogs'             => $recentLogs,
             'emergencyCheckout'      => $emergencyCheckout,
             'emergencyFulfillment'   => $emergencyFulfillment,
             'chartData'              => $chartData,
             'topGames'               => $topGames,
-            'topGame'                => $topGame,
-            'topProduct'             => $topProduct,
-            'user'                   => auth()->user(),
         ]);
     }
 }
