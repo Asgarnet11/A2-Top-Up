@@ -262,4 +262,47 @@ class AdminOrderManagementTest extends CIUnitTestCase
             ->first();
         $this->assertNotNull($auditSuccess);
     }
+
+    public function testOrderDetailShowRendersSuccessfully(): void
+    {
+        /** @var \CodeIgniter\Shield\Models\UserModel $userModel */
+        $userModel = model('CodeIgniter\Shield\Models\UserModel');
+        $owner = $userModel->findByCredentials(['email' => 'owner@a2topup.com']);
+        auth()->logout();
+        session()->destroy();
+        auth()->login($owner);
+
+        $invoice = 'INV' . date('YmdHis') . strtoupper(bin2hex(random_bytes(2)));
+        $orderId = $this->orderModel->insert([
+            'invoice_no'       => $invoice,
+            'user_id'          => null,
+            'idempotency_key'  => bin2hex(random_bytes(16)),
+            'access_token'     => bin2hex(random_bytes(16)),
+            'game_id'          => 1,
+            'product_id'       => 1,
+            'game_name'        => 'Mobile Legends: Bang Bang',
+            'product_name'     => '86 Diamonds',
+            'customer_no'      => '12345678',
+            'zone_id'          => '1234',
+            'contact'          => '08123456789',
+            'contact_type'     => 'whatsapp',
+            'payment_method'   => 'qris',
+            'base_price'       => 19500,
+            'sell_price'       => 22000,
+            'fee'              => 0,
+            'total'            => 22000,
+            'status'           => 'PENDING_PAYMENT',
+            'created_at'       => date('Y-m-d H:i:s'),
+            'updated_at'       => date('Y-m-d H:i:s'),
+        ]);
+
+        $controller = new \App\Controllers\Admin\OrderController();
+        $controller->initController(service('request'), service('response'), service('logger'));
+
+        $output = $controller->show($invoice);
+        $this->assertIsString($output);
+        $this->assertStringContainsString($invoice, $output);
+        $this->assertStringContainsString('Mobile Legends', $output);
+        $this->assertStringContainsString('Informasi Pesanan', $output);
+    }
 }

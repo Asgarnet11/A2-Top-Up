@@ -81,7 +81,7 @@
                 </div>
                 <div>
                     <div class="text-text-muted">Nickname Akun</div>
-                    <div class="font-semibold text-text-strong mt-0.5"><?= esc($order['user_nickname'] ?: '-') ?></div>
+                    <div class="font-semibold text-text-strong mt-0.5"><?= esc($order['user_nickname'] ?? '-') ?></div>
                 </div>
                 <div>
                     <div class="text-text-muted">Metode Bayar</div>

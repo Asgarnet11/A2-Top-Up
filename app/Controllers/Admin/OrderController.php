@@ -131,7 +131,7 @@ class OrderController extends BaseController
     {
         $db = \Config\Database::connect();
         $order = $db->table('orders')
-            ->select('orders.*, games.name as game_name, games.icon as game_icon, products.name as product_name, products.provider_sku')
+            ->select('orders.*, games.name as game_name, games.image as game_icon, products.name as product_name, products.provider_sku')
             ->join('games', 'games.id = orders.game_id', 'left')
             ->join('products', 'products.id = orders.product_id', 'left')
             ->where('orders.invoice_no', $invoice)
