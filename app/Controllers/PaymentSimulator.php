@@ -118,3 +118,4 @@ class PaymentSimulator extends BaseController
             ->with('error', 'Simulasi pembayaran dibatalkan.');
     }
 }
+

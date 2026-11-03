@@ -31,7 +31,7 @@ class CatalogService
     public function getLandingData(): array
     {
         $cache = service('cache');
-        $cacheKey = 'landing_page_data_v1';
+        $cacheKey = 'landing_page_data_v2';
 
         $cached = $cache->get($cacheKey);
         if ($cached !== null && is_array($cached)) {
@@ -54,25 +54,25 @@ class CatalogService
         $features = [
             [
                 'title'       => 'PROSES INSTAN',
-                'description' => 'Sistem otomatis 24 jam nonstop memproses top up Anda dalam hitungan 10-60 detik.',
+                'description' => 'Top up otomatis 24 jam nonstop, pesanan terkirim dalam hitungan detik.',
                 'link'        => '/cara-order',
                 'icon'        => 'bolt',
             ],
             [
                 'title'       => 'HARGA JUJUR',
-                'description' => 'Harga bersaing langsung dari provider resmi tanpa biaya tersembunyi yang membingungkan.',
+                'description' => 'Harga transparan langsung dari provider resmi tanpa biaya tersembunyi.',
                 'link'        => '/game',
                 'icon'        => 'tag',
             ],
             [
                 'title'       => 'PEMBAYARAN LENGKAP',
-                'description' => 'Dukungan penuh seluruh channel QRIS, Virtual Account bank, dan e-wallet Indonesia.',
+                'description' => 'Mendukung QRIS instan, Virtual Account semua bank, dan e-wallet.',
                 'link'        => '/faq',
                 'icon'        => 'wallet',
             ],
             [
                 'title'       => 'DUKUNGAN CEPAT',
-                'description' => 'Tim layanan pelanggan responsif siap membantu kendala transaksi Anda setiap hari.',
+                'description' => 'Tim layanan pelanggan responsif siap membantu kendala setiap hari.',
                 'link'        => '/kontak',
                 'icon'        => 'headset',
             ],

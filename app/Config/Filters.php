@@ -62,7 +62,7 @@ class Filters extends BaseFilters
         'after' => [
             'pagecache',   // Web Page Caching
             'performance', // Performance Metrics
-            'toolbar',     // Debug Toolbar
+            // 'toolbar',  // Disabled to prevent floating flame tab from blocking public UI
         ],
     ];
 

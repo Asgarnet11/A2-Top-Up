@@ -76,7 +76,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-ink-900 border-t border-white/5 mt-20 pt-16 pb-12">
+    <footer class="bg-ink-900 border-t border-white/5 mt-12 sm:mt-16 pt-12 sm:pt-16 pb-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
                 <div class="md:col-span-1 space-y-4">
@@ -141,9 +141,9 @@
         </div>
     </footer>
 
-    <!-- Floating Help Button (Customer Support) -->
-    <a href="/kontak" aria-label="Bantuan Layanan Pelanggan" class="fixed bottom-6 right-6 z-40 bg-brand-500 hover:bg-brand-600 text-white p-3.5 rounded-full shadow-glow-brand transition-transform hover:scale-110 flex items-center justify-center">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <!-- Floating Help Button (Customer Support) with Safe Area (A3) -->
+    <a href="/kontak" aria-label="Bantuan Layanan Pelanggan" class="fixed bottom-[calc(env(safe-area-inset-bottom,0px)+1.25rem)] right-4 sm:bottom-6 sm:right-6 z-40 bg-brand-500 hover:bg-brand-600 text-white p-3 sm:p-3.5 rounded-full shadow-glow-brand transition-transform hover:scale-110 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-brand-400">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
         </svg>
     </a>

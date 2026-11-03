@@ -1,120 +1,334 @@
-<section class="relative min-h-[75vh] sm:min-h-[85vh] flex items-center overflow-hidden bg-ink-950 border-b border-white/5">
-    <!-- Red Dynamic Slash Background (Pure CSS & SVG to respect 0 external art copyright) -->
-    <div class="absolute inset-0 pointer-events-none select-none overflow-hidden">
-        <!-- Angled Crimson Streak from top-center to bottom-left -->
-        <div class="absolute -top-24 left-1/3 w-96 h-[130%] bg-gradient-to-b from-brand-600/25 via-brand-700/10 to-transparent rotate-[-28deg] blur-2xl"></div>
-        <div class="absolute top-0 right-0 w-[55%] h-full bg-gradient-to-l from-brand-950/40 via-ink-950/80 to-ink-950"></div>
-        <div class="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-ink-950 to-transparent"></div>
-        <!-- Diagonal Accent Lines -->
+<?php
+/**
+ * Hero Section with Quick Top Up Widget & Brand Trust Bar
+ *
+ * @var array $banners
+ * @var array $allGames
+ */
+$allGames = $allGames ?? [];
+$firstGame = $allGames[0] ?? [
+    'id'       => 1,
+    'name'     => 'Mobile Legends: Bang Bang',
+    'slug'     => 'mobile-legends',
+    'has_zone' => 1,
+    'image'    => null,
+];
+$gamesJson = json_encode(array_map(static function($g) {
+    return [
+        'id'       => (int) $g['id'],
+        'name'     => (string) $g['name'],
+        'slug'     => (string) $g['slug'],
+        'image'    => $g['image'] ?? null,
+        'has_zone' => ! empty($g['has_zone']),
+    ];
+}, $allGames), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+?>
+<section class="relative py-10 sm:py-16 lg:py-20 flex items-center overflow-hidden bg-ink-950 border-b border-white/5" x-data="{
+    selectedGameId: <?= (int) ($firstGame['id'] ?? 1) ?>,
+    selectedGameSlug: '<?= esc($firstGame['slug'] ?? 'mobile-legends', 'js') ?>',
+    selectedGameName: '<?= esc($firstGame['name'] ?? 'Mobile Legends', 'js') ?>',
+    hasZone: <?= ! empty($firstGame['has_zone']) ? 'true' : 'false' ?>,
+    userId: '',
+    zoneId: '',
+    searchQuery: '',
+    dropdownOpen: false,
+    games: <?= $gamesJson ?>,
+    selectGame(g) {
+        this.selectedGameId = g.id;
+        this.selectedGameSlug = g.slug;
+        this.selectedGameName = g.name;
+        this.hasZone = g.has_zone;
+        this.dropdownOpen = false;
+        this.searchQuery = '';
+    },
+    get filteredGames() {
+        if (! this.searchQuery.trim()) return this.games;
+        const q = this.searchQuery.toLowerCase();
+        return this.games.filter(g => g.name.toLowerCase().includes(q));
+    },
+    get selectedGame() {
+        return this.games.find(g => g.id == this.selectedGameId) || this.games[0] || null;
+    },
+    goToCheckout() {
+        if (! this.selectedGameSlug) return;
+        let url = '/game/' + encodeURIComponent(this.selectedGameSlug);
+        let params = [];
+        if (this.userId.trim()) params.push('user_id=' + encodeURIComponent(this.userId.trim()));
+        if (this.hasZone && this.zoneId.trim()) params.push('zone_id=' + encodeURIComponent(this.zoneId.trim()));
+        if (params.length) url += '?' + params.join('&');
+        window.location.href = url;
+    }
+}">
+    <!-- Red Dynamic Slash Background -->
+    <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+        <div class="absolute -top-24 left-1/3 w-96 h-[130%] bg-gradient-to-b from-brand-600/20 via-brand-700/10 to-transparent rotate-[-28deg] blur-2xl"></div>
+        <div class="absolute top-0 right-0 w-[55%] h-full bg-gradient-to-l from-brand-950/30 via-ink-950/80 to-ink-950"></div>
+        <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-ink-950 to-transparent"></div>
         <div class="absolute top-1/4 left-10 w-48 h-0.5 bg-gradient-to-r from-transparent via-brand-500/40 to-transparent rotate-[-20deg]"></div>
         <div class="absolute bottom-1/3 right-1/4 w-72 h-0.5 bg-gradient-to-r from-brand-500/30 to-transparent rotate-[-20deg]"></div>
     </div>
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <!-- Left Hero Content -->
-        <div class="lg:col-span-8 space-y-6">
-            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-brand-500/10 border border-brand-500/30">
+        <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+            <!-- 24H Nonstop Badge -->
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/30">
                 <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
-                <span class="font-display font-bold uppercase tracking-widest text-xs text-brand-400">
+                <span class="font-display font-bold uppercase tracking-widest text-[11px] sm:text-xs text-brand-400">
                     Otomatis 24 Jam Nonstop
                 </span>
             </div>
 
+            <!-- Headline -->
             <div class="space-y-2">
-                <h1 class="font-display font-black text-5xl sm:text-7xl lg:text-8xl text-text-strong uppercase tracking-tight leading-[0.9] drop-shadow-lg">
+                <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl text-text-strong uppercase tracking-tight leading-[0.92] drop-shadow-lg">
                     TOP UP KILAT. <br>
                     <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-400 via-brand-500 to-brand-600">
                         HARGA JUJUR.
                     </span>
                 </h1>
-                <p class="font-display font-bold text-lg sm:text-2xl uppercase tracking-wider text-text-strong/90 pt-2">
-                    Jaminan Masuk Hitungan Detik atau Uang Kembali
+                <!-- Realistic, verifiable value claim (B5) -->
+                <p class="font-display font-bold text-sm sm:text-lg uppercase tracking-wider text-text-strong/90 pt-1 flex flex-wrap items-center gap-1.5">
+                    <span>Diproses Otomatis 24 Jam &bull; Status Transaksi Real-Time</span>
+                    <a href="/syarat" class="text-[11px] font-sans font-normal text-brand-400 hover:text-brand-300 underline tracking-normal lowercase">(syarat jaminan)</a>
                 </p>
             </div>
 
-            <p class="text-sm sm:text-base text-text-body max-w-xl leading-relaxed font-normal">
-                Pilih game favoritmu, masukkan ID akun, dan selesaikan pembayaran lewat QRIS, Virtual Account, atau e-wallet. Nikmati kemudahan top up game tanpa registrasi ribet.
+            <!-- Mobile: Quick Top Up Widget Placed Immediately Under Headline (B2) -->
+            <div class="block lg:hidden pt-2">
+                <div class="cut-corner bg-ink-900/95 border border-brand-500/40 p-5 shadow-2xl relative overflow-hidden backdrop-blur-md space-y-4">
+                    <!-- Red Corner Brackets -->
+                    <div class="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-brand-500"></div>
+                    <div class="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-brand-500"></div>
+                    <div class="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-brand-500"></div>
+                    <div class="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-brand-500"></div>
+
+                    <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                        <span class="font-display font-black uppercase tracking-wider text-xs text-text-strong flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                            <span>Top Up Kilat 1-Klik</span>
+                        </span>
+                        <span class="text-[10px] font-mono text-brand-400">Instan &bull; Otomatis</span>
+                    </div>
+
+                    <!-- Step 1: Select Game -->
+                    <div class="relative">
+                        <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1">1. Pilih Game</label>
+                        <button type="button" @click="dropdownOpen = !dropdownOpen" class="w-full flex items-center justify-between px-3 py-2 bg-ink-950 border border-white/15 rounded-xl text-left text-xs text-text-strong hover:border-brand-500/50 transition-colors">
+                            <div class="flex items-center gap-2 truncate">
+                                <template x-if="selectedGame && selectedGame.image">
+                                    <img :src="selectedGame.image" :alt="selectedGameName" class="w-6 h-6 rounded-lg object-cover border border-white/10 shrink-0">
+                                </template>
+                                <span class="font-bold truncate" x-text="selectedGameName"></span>
+                            </div>
+                            <svg class="w-4 h-4 text-text-muted shrink-0 transition-transform" :class="dropdownOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+
+                        <!-- Dropdown with Live Search (B3) -->
+                        <div x-show="dropdownOpen" @click.away="dropdownOpen = false" x-transition.opacity.duration.150ms class="absolute z-50 left-0 right-0 mt-1 bg-ink-950 border border-brand-500/40 rounded-xl shadow-2xl p-2 max-h-56 overflow-y-auto space-y-1">
+                            <input type="text" x-model="searchQuery" placeholder="Cari nama game..." class="w-full px-2.5 py-1.5 bg-ink-900 border border-white/10 rounded-lg text-xs text-text-strong placeholder:text-text-muted/60 focus:outline-none focus:border-brand-500 mb-1">
+                            <template x-for="g in filteredGames" :key="g.id">
+                                <button type="button" @click="selectGame(g)" class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-left text-xs hover:bg-brand-500/10 hover:text-brand-300 transition-colors cursor-pointer" :class="selectedGameId === g.id ? 'bg-brand-500/20 text-brand-400 font-bold' : 'text-text-strong'">
+                                    <template x-if="g.image">
+                                        <img :src="g.image" :alt="g.name" class="w-5 h-5 rounded-md object-cover border border-white/10 shrink-0">
+                                    </template>
+                                    <span class="truncate" x-text="g.name"></span>
+                                </button>
+                            </template>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Input User ID (and Zone ID if applicable) -->
+                    <div>
+                        <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1">2. Masukkan Data Akun</label>
+                        <div class="grid gap-2" :class="hasZone ? 'grid-cols-7' : 'grid-cols-1'">
+                            <div :class="hasZone ? 'col-span-4' : 'col-span-1'">
+                                <input type="text" x-model="userId" placeholder="User ID Game" class="w-full px-3 py-2 bg-ink-950 border border-white/15 rounded-xl text-xs text-text-strong placeholder:text-text-muted/50 focus:outline-none focus:border-brand-500 font-mono">
+                            </div>
+                            <div x-show="hasZone" class="col-span-3">
+                                <input type="text" x-model="zoneId" placeholder="Server/Zone" class="w-full px-3 py-2 bg-ink-950 border border-white/15 rounded-xl text-xs text-text-strong placeholder:text-text-muted/50 focus:outline-none focus:border-brand-500 font-mono">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Button Go -->
+                    <button type="button" @click="goToCheckout()" class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-display font-bold uppercase tracking-wider text-xs py-3 w-full shadow-glow-brand transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Lanjut Pilih Nominal</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Paragraph -->
+            <p class="text-xs sm:text-base text-text-body max-w-xl leading-relaxed font-normal">
+                Pilih game favoritmu, masukkan ID akun, dan selesaikan pembayaran lewat QRIS instan, Virtual Account, atau e-wallet. Top up praktis dan langsung terkirim tanpa antre.
             </p>
 
-            <!-- CTA Actions -->
-            <div class="flex flex-wrap items-center gap-4 pt-4">
-                <a href="#games" class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-display font-bold tracking-wider text-base sm:text-lg px-8 py-3.5 uppercase shadow-glow-brand transition-all flex items-center gap-3 group">
-                    <span>Mulai Top Up</span>
-                    <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <!-- Standardized CTA Buttons (B4) -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                <a href="#games" class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-display font-bold tracking-wider text-sm sm:text-base px-8 py-3.5 uppercase shadow-glow-brand transition-all flex items-center justify-center gap-3 group text-center min-h-[48px]">
+                    <span>Top Up Sekarang</span>
+                    <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
                     </svg>
                 </a>
 
-                <a href="/cara-order" class="px-6 py-3.5 rounded-xl border border-white/15 hover:border-white/30 text-text-strong bg-white/5 hover:bg-white/10 text-sm font-semibold transition-all flex items-center gap-2">
+                <a href="/cara-order" class="px-6 py-3.5 rounded-xl border border-white/15 hover:border-white/30 text-text-strong bg-white/5 hover:bg-white/10 text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-2 min-h-[48px]">
                     <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
-                    <span>Panduan Cara Order</span>
+                    <span>Cara Order</span>
                 </a>
+            </div>
+
+            <!-- Trust Bar: 3 Points + Official Payment Badges (B6) -->
+            <div class="pt-5 sm:pt-6 border-t border-white/10 space-y-3">
+                <!-- 3 Key Value Points -->
+                <div class="grid grid-cols-3 gap-2 text-[10px] sm:text-xs font-mono text-text-muted">
+                    <div class="flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        <span>Otomatis 24 Jam</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        <span>Tanpa Perlu Daftar</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                        </svg>
+                        <span>Harga Bersih &amp; Jujur</span>
+                    </div>
+                </div>
+
+                <!-- Payment Method Badges -->
+                <div class="flex flex-wrap items-center gap-2 pt-1 text-[10px] font-mono font-bold text-text-muted/80">
+                    <span class="text-text-muted text-[11px] font-sans font-normal mr-1">Metode Resmi:</span>
+                    <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-text-strong">QRIS</span>
+                    <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-text-strong">BCA VA</span>
+                    <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-text-strong">Mandiri VA</span>
+                    <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-text-strong">BNI VA</span>
+                    <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-text-strong">GoPay</span>
+                    <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10 text-text-strong">DANA</span>
+                </div>
             </div>
         </div>
 
-        <!-- Right Side Promo Card (Dynamic Promotional Banner) -->
-        <div class="lg:col-span-4 flex justify-center lg:justify-end">
-            <div class="relative w-full max-w-sm" x-data="{
-                active: 0,
-                banners: <?= esc(json_encode(! empty($banners) ? array_values($banners) : [
-                    [
-                        'badge'      => 'Event Musim Baru',
-                        'title'      => 'Mobile Legends Season Pass',
-                        'subtitle'   => 'Dapatkan Weekly Diamond Pass termurah dengan pengiriman instan langsung ke akun.',
-                        'image'      => null,
-                        'target_url' => '/game/mobile-legends',
-                    ]
-                ]), 'html') ?>,
-                init() {
-                    if (this.banners.length > 1) {
-                        setInterval(() => {
-                            this.active = (this.active + 1) % this.banners.length;
-                        }, 5000);
-                    }
-                }
-            }">
-                <!-- Red Corner Accents -->
-                <div class="absolute -top-2 -left-2 w-6 h-6 border-t-2 border-l-2 border-brand-500 z-30 pointer-events-none"></div>
-                <div class="absolute -bottom-2 -right-2 w-6 h-6 border-b-2 border-r-2 border-brand-500 z-30 pointer-events-none"></div>
+        <!-- Right Side Desktop: Quick Top Up Widget & Game Art Preview (B1, B2) -->
+        <div class="hidden lg:col-span-5 lg:flex lg:flex-col justify-center">
+            <div class="relative w-full max-w-md">
+                <!-- Red Corner Accents (reference style) -->
+                <div class="absolute -top-2.5 -left-2.5 w-6 h-6 border-t-2 border-l-2 border-brand-500 z-30 pointer-events-none"></div>
+                <div class="absolute -bottom-2.5 -right-2.5 w-6 h-6 border-b-2 border-r-2 border-brand-500 z-30 pointer-events-none"></div>
 
-                <template x-for="(b, idx) in banners" :key="idx">
-                    <div x-show="active === idx" x-transition.opacity.duration.300ms class="cut-corner bg-ink-900/90 border border-brand-600/50 p-6 sm:p-7 shadow-2xl relative overflow-hidden backdrop-blur-sm min-h-[300px] flex flex-col justify-between">
-                        <!-- Background Banner Graphic if set -->
-                        <template x-if="b.image">
-                            <img :src="b.image" :alt="b.title" class="absolute inset-0 w-full h-full object-cover opacity-35">
-                        </template>
-                        <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/85 to-transparent"></div>
+                <!-- Card Container -->
+                <div class="cut-corner bg-ink-900/95 border border-brand-500/40 p-6 sm:p-7 shadow-2xl relative overflow-hidden backdrop-blur-md space-y-5">
+                    <!-- Subtle Game Art Background (B1) -->
+                    <template x-if="selectedGame && selectedGame.image">
+                        <img :src="selectedGame.image" :alt="selectedGameName" class="absolute inset-0 w-full h-full object-cover opacity-15 pointer-events-none">
+                    </template>
+                    <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/90 to-ink-950/40 pointer-events-none"></div>
 
-                        <div class="relative z-10 space-y-4">
-                            <div class="flex items-center justify-between">
-                                <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-brand-500 text-white" x-text="b.badge || 'PROMO'"></span>
-                                <!-- Pagination dots -->
-                                <div class="flex items-center gap-1.5" x-show="banners.length > 1">
-                                    <template x-for="(item, dotIdx) in banners" :key="dotIdx">
-                                        <button type="button" @click="active = dotIdx" class="w-2 h-2 rounded-full transition-colors cursor-pointer" :class="active === dotIdx ? 'bg-brand-500' : 'bg-white/20'"></button>
-                                    </template>
+                    <!-- Card Header -->
+                    <div class="relative z-10 flex items-center justify-between border-b border-white/10 pb-3">
+                        <div>
+                            <span class="font-display font-black text-sm uppercase tracking-wider text-text-strong flex items-center gap-1.5">
+                                <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span>WIDGET TOP UP CEPAT</span>
+                            </span>
+                            <p class="text-[11px] text-text-muted mt-0.5">Isi ID akun dan langsung pilih paket nominal.</p>
+                        </div>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-brand-500/20 text-brand-400 border border-brand-500/30 uppercase">
+                            INSTAN 24 JAM
+                        </span>
+                    </div>
+
+                    <!-- Step 1: Select Game with Dropdown & Autocomplete Search (B2, B3) -->
+                    <div class="relative z-20">
+                        <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1.5">
+                            1. Pilih Game Favorit
+                        </label>
+                        <button type="button" @click="dropdownOpen = !dropdownOpen" class="w-full flex items-center justify-between px-3.5 py-2.5 bg-ink-950 border border-white/15 rounded-xl text-left text-xs text-text-strong hover:border-brand-500/50 transition-colors cursor-pointer">
+                            <div class="flex items-center gap-2.5 truncate">
+                                <template x-if="selectedGame && selectedGame.image">
+                                    <img :src="selectedGame.image" :alt="selectedGameName" class="w-7 h-7 rounded-lg object-cover border border-white/10 shrink-0">
+                                </template>
+                                <div>
+                                    <div class="font-bold text-text-strong text-xs truncate" x-text="selectedGameName"></div>
+                                    <div class="text-[10px] font-mono text-text-muted uppercase">Pilihan Aktif</div>
                                 </div>
                             </div>
+                            <svg class="w-4 h-4 text-text-muted shrink-0 transition-transform" :class="dropdownOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
 
-                            <div>
-                                <h2 class="font-display font-black text-2xl text-text-strong uppercase tracking-tight" x-text="b.title"></h2>
-                                <p class="text-xs text-text-muted mt-1 leading-relaxed" x-text="b.subtitle || ''"></p>
+                        <!-- Dropdown list with autocomplete search -->
+                        <div x-show="dropdownOpen" @click.away="dropdownOpen = false" x-transition.opacity.duration.150ms class="absolute z-50 left-0 right-0 mt-1 bg-ink-950 border border-brand-500/40 rounded-xl shadow-2xl p-2.5 max-h-64 overflow-y-auto space-y-1">
+                            <div class="relative mb-2">
+                                <input type="text" x-model="searchQuery" placeholder="Ketik nama game..." class="w-full px-3 py-1.5 pl-8 bg-ink-900 border border-white/15 rounded-lg text-xs text-text-strong placeholder:text-text-muted/60 focus:outline-none focus:border-brand-500">
+                                <svg class="w-3.5 h-3.5 text-text-muted absolute left-2.5 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                </svg>
                             </div>
-                        </div>
-
-                        <div class="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between">
-                            <span class="text-xs font-mono font-semibold text-brand-400">Promo Spesial</span>
-                            <a :href="b.target_url || '/game'" class="text-xs font-bold uppercase tracking-wider text-brand-400 hover:text-brand-300 flex items-center gap-1 group">
-                                <span>Lihat Promo</span>
-                                <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-                            </a>
+                            <template x-for="g in filteredGames" :key="g.id">
+                                <button type="button" @click="selectGame(g)" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-left text-xs hover:bg-brand-500/10 hover:text-brand-300 transition-colors cursor-pointer" :class="selectedGameId === g.id ? 'bg-brand-500/20 text-brand-400 font-bold' : 'text-text-strong'">
+                                    <div class="flex items-center gap-2.5 truncate">
+                                        <template x-if="g.image">
+                                            <img :src="g.image" :alt="g.name" class="w-6 h-6 rounded-md object-cover border border-white/10 shrink-0">
+                                        </template>
+                                        <span class="truncate" x-text="g.name"></span>
+                                    </div>
+                                    <span x-show="selectedGameId === g.id" class="text-brand-400 text-xs font-bold">&check;</span>
+                                </button>
+                            </template>
                         </div>
                     </div>
-                </template>
+
+                    <!-- Step 2: Input User ID & Server Zone -->
+                    <div class="relative z-10 space-y-1.5">
+                        <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider">
+                            2. Masukkan ID Akun
+                        </label>
+                        <div class="grid gap-2" :class="hasZone ? 'grid-cols-7' : 'grid-cols-1'">
+                            <div :class="hasZone ? 'col-span-4' : 'col-span-1'">
+                                <input type="text" x-model="userId" placeholder="Nomor ID Akun" class="w-full px-3.5 py-2.5 bg-ink-950 border border-white/15 rounded-xl text-xs text-text-strong placeholder:text-text-muted/50 focus:outline-none focus:border-brand-500 font-mono">
+                            </div>
+                            <div x-show="hasZone" class="col-span-3">
+                                <input type="text" x-model="zoneId" placeholder="Server / Zone" class="w-full px-3.5 py-2.5 bg-ink-950 border border-white/15 rounded-xl text-xs text-text-strong placeholder:text-text-muted/50 focus:outline-none focus:border-brand-500 font-mono">
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-text-muted">ID akun dapat dilihat langsung di menu profil dalam aplikasi game Anda.</p>
+                    </div>
+
+                    <!-- Step 3: Submit Action -->
+                    <div class="relative z-10 pt-2">
+                        <button type="button" @click="goToCheckout()" class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-display font-bold uppercase tracking-wider text-sm py-3.5 w-full shadow-glow-brand transition-all flex items-center justify-center gap-2.5 group cursor-pointer">
+                            <span>Lanjut Pilih Nominal</span>
+                            <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Footer note inside widget -->
+                    <div class="relative z-10 pt-3 border-t border-white/5 flex items-center justify-between text-[11px] text-text-muted font-mono">
+                        <span>Pilihan nominal &amp; diskon tersedia di langkah berikutnya</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </section>
-

@@ -11,6 +11,7 @@ $name = $game['name'] ?? 'Game';
 $publisher = $game['publisher'] ?? 'Official';
 $category = $game['category'] ?? 'Game';
 $image = $game['image'] ?? $game['icon'] ?? null;
+$displayName = $game['short_name'] ?? (str_contains($name, ':') ? explode(':', $name)[0] : $name);
 ?>
 <a href="/game/<?= esc($slug) ?>" class="group block relative shrink-0 w-44 sm:w-52 h-64 focus:outline-none focus:ring-2 focus:ring-brand-400 rounded-lg">
     <!-- Skewed Card Container -->
@@ -39,8 +40,8 @@ $image = $game['image'] ?? $game['icon'] ?? null;
             <span class="inline-block text-[10px] uppercase font-bold tracking-widest text-brand-400 bg-black/60 px-2 py-0.5 rounded border border-brand-500/30 mb-1">
                 <?= esc($category) ?>
             </span>
-            <h3 class="font-display font-black text-lg text-text-strong uppercase tracking-tight leading-tight group-hover:text-brand-400 transition-colors line-clamp-1">
-                <?= esc($name) ?>
+            <h3 class="font-display font-black text-base sm:text-lg text-text-strong uppercase tracking-tight leading-snug group-hover:text-brand-400 transition-colors line-clamp-2" title="<?= esc($name) ?>">
+                <?= esc($displayName) ?>
             </h3>
             <p class="text-[11px] text-text-muted/80 uppercase font-medium">
                 <?= esc($publisher) ?>

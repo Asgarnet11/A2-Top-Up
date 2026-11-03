@@ -1,7 +1,7 @@
-<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <?php foreach ($features as $feature): ?>
-            <div class="group relative bg-ink-900 border border-white/5 hover:border-brand-500/50 p-6 sm:p-7 transition-all duration-200 hover:-translate-y-1 hover:shadow-card">
+            <div class="group relative bg-ink-900 border border-white/5 hover:border-brand-500/50 p-6 sm:p-7 transition-all duration-200 hover:-translate-y-1 hover:shadow-card flex flex-col justify-between rounded-xl">
                 <!-- Red Corner Bracket Accents (reference style) -->
                 <div class="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-brand-500"></div>
                 <div class="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-brand-500"></div>
@@ -28,26 +28,25 @@
                         <?php endif; ?>
                     </div>
 
-                    <!-- Title & Description -->
-                    <div class="space-y-2">
+                    <!-- Title & Description (without line-clamp truncation) -->
+                    <div class="space-y-1.5">
                         <h3 class="font-display font-black text-lg sm:text-xl uppercase tracking-wider text-text-strong group-hover:text-brand-400 transition-colors">
                             <?= esc($feature['title']) ?>
                         </h3>
-                        <p class="text-xs text-text-muted leading-relaxed line-clamp-2">
+                        <p class="text-xs sm:text-sm text-text-muted leading-relaxed">
                             <?= esc($feature['description']) ?>
                         </p>
                     </div>
+                </div>
 
-                    <!-- Action Link -->
-                    <div class="pt-2">
-                        <a href="<?= esc($feature['link']) ?>" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-400 group-hover:text-brand-300">
-                            <span>Selengkapnya</span>
-                            <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
-                        </a>
-                    </div>
+                <!-- Action Link -->
+                <div class="pt-4">
+                    <a href="<?= esc($feature['link']) ?>" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-400 group-hover:text-brand-300">
+                        <span>Selengkapnya</span>
+                        <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                    </a>
                 </div>
             </div>
         <?php endforeach; ?>
     </div>
 </section>
-

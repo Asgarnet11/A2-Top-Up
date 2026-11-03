@@ -332,8 +332,8 @@
 <script {csp-script-nonce}>
 document.addEventListener('alpine:init', () => {
     Alpine.data('topupForm', () => ({
-        customerNo: '',
-        zoneId: '',
+        customerNo: new URLSearchParams(window.location.search).get('user_id') || '',
+        zoneId: new URLSearchParams(window.location.search).get('zone_id') || '',
         selectedProductId: null,
         selectedProductName: '',
         selectedProductPrice: 0,
