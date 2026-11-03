@@ -32,5 +32,27 @@ class A2Topup extends BaseConfig
      * Pending order recheck polling window in minutes.
      */
     public int $pendingCheckWindowMinutes = 2;
+
+    /**
+     * Admin portal URI path segment (configurable via .env ADMIN_PATH).
+     */
+    public string $adminPath = 'admin-cp';
+
+    /**
+     * Admin session inactivity timeout in seconds (configurable via .env ADMIN_SESSION_EXPIRATION).
+     */
+    public int $adminSessionExpiration = 1800;
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        if ($envPath = env('ADMIN_PATH')) {
+            $this->adminPath = trim((string) $envPath, '/');
+        }
+        if ($envExpire = env('ADMIN_SESSION_EXPIRATION')) {
+            $this->adminSessionExpiration = (int) $envExpire;
+        }
+    }
 }
 

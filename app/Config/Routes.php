@@ -42,5 +42,73 @@ $routes->group('dashboard', ['filter' => 'session'], static function ($routes) {
     $routes->post('favorit/delete/(:num)', 'Dashboard::deleteFavorite/$1');
 });
 
+// Admin Portal Routes (Configurable path via .env ADMIN_PATH)
+/** @var \Config\A2Topup $a2Config */
+$a2Config = config('A2Topup');
+$adminPath = $a2Config->adminPath ?? 'admin-cp';
+
+// Public Admin Auth & 2FA Routes
+$routes->group($adminPath, static function ($routes) {
+    $routes->get('login', 'Admin\AuthController::login');
+    $routes->post('login', 'Admin\AuthController::login');
+    $routes->get('2fa', 'Admin\AuthController::twoFactor');
+    $routes->post('2fa', 'Admin\AuthController::twoFactor');
+    $routes->get('logout', 'Admin\AuthController::logout');
+});
+
+// Protected Admin Operational Routes (Owner & Operator)
+$routes->group($adminPath, ['filter' => 'admin_auth'], static function ($routes) {
+    $routes->get('/', 'Admin\DashboardController::index');
+
+    // Transactions / Orders
+    $routes->get('transaksi', 'Admin\OrderController::index');
+    $routes->get('transaksi/(:segment)', 'Admin\OrderController::show/$1');
+    $routes->post('transaksi/(:segment)/recheck', 'Admin\OrderController::recheck/$1');
+    $routes->post('transaksi/(:segment)/retry', 'Admin\OrderController::retry/$1');
+    $routes->post('transaksi/(:segment)/refund', 'Admin\OrderController::refund/$1');
+
+    // Catalog: Games & Denominations
+    $routes->get('katalog/game', 'Admin\CatalogController::games');
+    $routes->get('katalog/game/tambah', 'Admin\CatalogController::createGame');
+    $routes->post('katalog/game/tambah', 'Admin\CatalogController::storeGame');
+    $routes->get('katalog/game/(:num)/edit', 'Admin\CatalogController::editGame/$1');
+    $routes->post('katalog/game/(:num)/edit', 'Admin\CatalogController::updateGame/$1');
+
+    $routes->get('katalog/game/(:num)/nominal', 'Admin\CatalogController::products/$1');
+    $routes->get('katalog/game/(:num)/nominal/tambah', 'Admin\CatalogController::createProduct/$1');
+    $routes->post('katalog/game/(:num)/nominal/tambah', 'Admin\CatalogController::storeProduct/$1');
+    $routes->get('katalog/nominal/(:num)/edit', 'Admin\CatalogController::editProduct/$1');
+    $routes->post('katalog/nominal/(:num)/edit', 'Admin\CatalogController::updateProduct/$1');
+
+    // Content: Banners & FAQs
+    $routes->get('konten/banner', 'Admin\ContentController::banners');
+    $routes->get('konten/banner/tambah', 'Admin\ContentController::createBanner');
+    $routes->post('konten/banner/tambah', 'Admin\ContentController::storeBanner');
+    $routes->get('konten/banner/(:num)/edit', 'Admin\ContentController::editBanner/$1');
+    $routes->post('konten/banner/(:num)/edit', 'Admin\ContentController::updateBanner/$1');
+    $routes->post('konten/banner/(:num)/delete', 'Admin\ContentController::deleteBanner/$1');
+
+    $routes->get('konten/faq', 'Admin\ContentController::faqs');
+    $routes->get('konten/faq/tambah', 'Admin\ContentController::createFaq');
+    $routes->post('konten/faq/tambah', 'Admin\ContentController::storeFaq');
+    $routes->get('konten/faq/(:num)/edit', 'Admin\ContentController::editFaq/$1');
+    $routes->post('konten/faq/(:num)/edit', 'Admin\ContentController::updateFaq/$1');
+    $routes->post('konten/faq/(:num)/delete', 'Admin\ContentController::deleteFaq/$1');
+});
+
+// Owner-Only Protected Admin Routes
+$routes->group($adminPath, ['filter' => 'admin_auth:owner'], static function ($routes) {
+    // Reports
+    $routes->get('laporan', 'Admin\ReportController::index');
+    $routes->get('laporan/export-csv', 'Admin\ReportController::exportCsv');
+
+    // System Settings & Emergency Controls
+    $routes->get('pengaturan', 'Admin\SettingController::index');
+    $routes->post('pengaturan', 'Admin\SettingController::update');
+
+    // Audit Logs
+    $routes->get('audit-log', 'Admin\AuditLogController::index');
+});
+
 // CodeIgniter Shield Authentication Routes
 service('auth')->routes($routes);

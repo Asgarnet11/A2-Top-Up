@@ -37,6 +37,7 @@ class Filters extends BaseFilters
         'session'       => \CodeIgniter\Shield\Filters\SessionAuth::class,
         'group'         => \CodeIgniter\Shield\Filters\GroupFilter::class,
         'permission'    => \CodeIgniter\Shield\Filters\PermissionFilter::class,
+        'admin_auth'    => \App\Filters\AdminAuthFilter::class,
     ];
 
     /**

@@ -27,6 +27,28 @@ class OrderStatusLogModel extends Model
     protected $useTimestamps = false;
 
     /**
+     * Record a status transition or administrative event.
+     */
+    public function log(
+        int $orderId,
+        string $previousStatus,
+        string $newStatus,
+        string $source,
+        ?string $note = null,
+        ?string $ipAddress = null
+    ): int {
+        return (int) $this->insert([
+            'order_id'        => $orderId,
+            'previous_status' => $previousStatus,
+            'new_status'      => $newStatus,
+            'source'          => $source,
+            'payload'         => $note !== null ? json_encode(['note' => $note], JSON_UNESCAPED_UNICODE) : null,
+            'ip_address'      => $ipAddress,
+            'created_at'      => date('Y-m-d H:i:s'),
+        ]);
+    }
+
+    /**
      * Get logs for an order ordered chronologically.
      */
     public function getLogsForOrder(int $orderId): array

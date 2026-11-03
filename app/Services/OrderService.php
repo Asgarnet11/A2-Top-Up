@@ -30,9 +30,9 @@ class OrderService
         'PENDING_PAYMENT' => ['PAID', 'EXPIRED', 'CANCELED', 'NEEDS_REVIEW'],
         'PAID'            => ['PROCESSING', 'NEEDS_REVIEW'],
         'PROCESSING'      => ['SUCCESS', 'PROCESSING', 'FAILED_PROVIDER', 'NEEDS_REVIEW'],
-        'FAILED_PROVIDER' => ['REFUND_PENDING'],
+        'FAILED_PROVIDER' => ['REFUND_PENDING', 'REFUNDED', 'PROCESSING'],
         'REFUND_PENDING'  => ['REFUNDED'],
-        'NEEDS_REVIEW'    => ['PAID', 'PROCESSING', 'REFUND_PENDING', 'CANCELED'],
+        'NEEDS_REVIEW'    => ['PAID', 'PROCESSING', 'REFUND_PENDING', 'REFUNDED', 'CANCELED'],
         'SUCCESS'         => [], // Terminal state
         'EXPIRED'         => [], // Terminal state
         'CANCELED'        => [], // Terminal state

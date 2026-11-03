@@ -55,6 +55,26 @@ class InitialSeeder extends Seeder
             }
         }
 
+        // 1b. Seed default TOTP 2FA secret for admin users
+        $totpSecrets = [
+            1 => 'JBSWY3DPEHPK3PXP', // owner
+            2 => 'JBSWY3DPEHPK3PXQ', // operator
+        ];
+        foreach ($totpSecrets as $uid => $sec) {
+            $hasTotp = $db->table('auth_identities')->where('user_id', $uid)->where('type', 'totp')->countAllResults();
+            if ($hasTotp === 0) {
+                $db->table('auth_identities')->insert([
+                    'user_id'    => $uid,
+                    'type'       => 'totp',
+                    'name'       => 'totp_secret',
+                    'secret'     => $sec,
+                    'secret2'    => null,
+                    'created_at' => date('Y-m-d H:i:s'),
+                    'updated_at' => date('Y-m-d H:i:s'),
+                ]);
+            }
+        }
+
         // 2. SEED GAMES & PRODUCTS
         $games = [
             [
