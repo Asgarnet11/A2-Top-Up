@@ -19,15 +19,15 @@ $routes->get('privasi', 'Content::privasi');
 $routes->get('kontak', 'Content::kontak');
 
 // Order & Checkout
-$routes->post('order', 'Order::create');
+$routes->post('order', 'Order::create', ['filter' => 'ratelimit:10,60']);
 $routes->get('order/check', 'Order::check');
 $routes->post('order/check', 'Order::check');
 $routes->get('order/(:segment)', 'Order::show/$1');
 $routes->post('order/(:segment)', 'Order::show/$1');
 
-// Payment & Provider Webhooks (CSRF exempt)
-$routes->post('webhook/midtrans', 'Webhook::midtrans');
-$routes->post('webhook/digiflazz', 'Webhook::digiflazz');
+// Payment & Provider Webhooks (CSRF exempt, rate limited)
+$routes->post('webhook/midtrans', 'Webhook::midtrans', ['filter' => 'ratelimit:60,60']);
+$routes->post('webhook/digiflazz', 'Webhook::digiflazz', ['filter' => 'ratelimit:60,60']);
 
 // Customer Protected Dashboard Routes (Shield Session Auth Filter)
 $routes->group('dashboard', ['filter' => 'session'], static function ($routes) {
@@ -50,9 +50,9 @@ $adminPath = $a2Config->adminPath ?? 'admin-cp';
 // Public Admin Auth & 2FA Routes
 $routes->group($adminPath, static function ($routes) {
     $routes->get('login', 'Admin\AuthController::login');
-    $routes->post('login', 'Admin\AuthController::login');
+    $routes->post('login', 'Admin\AuthController::login', ['filter' => 'ratelimit:5,60']);
     $routes->get('2fa', 'Admin\AuthController::twoFactor');
-    $routes->post('2fa', 'Admin\AuthController::twoFactor');
+    $routes->post('2fa', 'Admin\AuthController::twoFactor', ['filter' => 'ratelimit:5,60']);
     $routes->get('logout', 'Admin\AuthController::logout');
 });
 

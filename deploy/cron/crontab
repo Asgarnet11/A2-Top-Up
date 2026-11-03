@@ -1,0 +1,29 @@
+# Crontab schedule for A2 Topup Game (Timezone: Asia/Jakarta WIB)
+# Path: /etc/cron.d/a2topup or user crontab (crontab -e -u www-data)
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+PROJECT_DIR=/var/www/a2topup
+
+# 1. Check Pending Transactions (every 5 minutes)
+# Queries Digiflazz / Midtrans status for orders stuck in PENDING / PROCESSING
+*/5 * * * * www-data cd $PROJECT_DIR && php spark a2:check-pending >> /var/log/a2topup/cron.log 2>&1
+
+# 2. Check Stale Unpaid Orders (every 15 minutes)
+# Automatically expires UNPAID orders exceeding 24 hours window
+*/15 * * * * www-data cd $PROJECT_DIR && php spark a2:check-stale >> /var/log/a2topup/cron.log 2>&1
+
+# 3. Synchronize Provider Catalog Prices (every 6 hours)
+# Updates Digiflazz base prices and triggers margin guard if necessary
+0 */6 * * * www-data cd $PROJECT_DIR && php spark a2:sync-prices >> /var/log/a2topup/cron.log 2>&1
+
+# 4. Prune Old Processed Webhook Logs (daily at 01:00 WIB)
+# Enforces privacy data retention by deleting raw webhooks older than 90 days
+0 1 * * * www-data cd $PROJECT_DIR && php spark a2:prune-webhooks --days=90 >> /var/log/a2topup/cron.log 2>&1
+
+# 5. Financial and Inventory Daily Reconciliation (daily at 02:00 WIB)
+# Reconciles orders against Midtrans settled payments and Digiflazz provider costs
+0 2 * * * www-data cd $PROJECT_DIR && php spark a2:reconcile >> /var/log/a2topup/cron.log 2>&1
+
+# 6. Daily Encrypted Database Backup (daily at 03:00 WIB)
+0 3 * * * www-data /var/www/a2topup/deploy/backup/backup.sh >> /var/log/a2topup/backup.log 2>&1

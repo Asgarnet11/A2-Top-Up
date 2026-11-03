@@ -14,6 +14,7 @@ class SecureHeaders extends BaseSecureHeaders
      * @var array<string, string>
      */
     protected $headers = [
+        'Strict-Transport-Security'         => 'max-age=31536000; includeSubDomains; preload',
         'X-Frame-Options'                   => 'SAMEORIGIN',
         'X-Content-Type-Options'            => 'nosniff',
         'X-Download-Options'                => 'noopen',

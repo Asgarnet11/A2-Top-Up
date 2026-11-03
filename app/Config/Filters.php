@@ -38,6 +38,7 @@ class Filters extends BaseFilters
         'group'         => \CodeIgniter\Shield\Filters\GroupFilter::class,
         'permission'    => \CodeIgniter\Shield\Filters\PermissionFilter::class,
         'admin_auth'    => \App\Filters\AdminAuthFilter::class,
+        'ratelimit'     => \App\Filters\RateLimitFilter::class,
     ];
 
     /**
@@ -113,5 +114,13 @@ class Filters extends BaseFilters
      *
      * @var array<string, array<string, list<string>>>
      */
-    public array $filters = [];
+    public array $filters = [
+        'ratelimit:5,60' => [
+            'before' => [
+                'login*',
+                'register*',
+                'forgot-password*',
+            ],
+        ],
+    ];
 }

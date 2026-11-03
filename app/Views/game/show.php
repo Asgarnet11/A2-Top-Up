@@ -324,7 +324,7 @@
 <?= $this->section('scripts') ?>
 <!-- Alpine.js for lightweight client interactivity -->
 <script src="/assets/js/alpine.min.js" defer></script>
-<script>
+<script {csp-script-nonce}>
 document.addEventListener('alpine:init', () => {
     Alpine.data('topupForm', () => ({
         customerNo: '',

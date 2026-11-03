@@ -149,9 +149,18 @@ class CatalogService
 
     /**
      * Get game details along with active products.
+     * Cached in Redis for fast catalog view response.
      */
     public function getGameDetail(string $slug): ?array
     {
+        $cache = service('cache');
+        $cacheKey = 'catalog_game_detail_' . $slug;
+
+        $cached = $cache->get($cacheKey);
+        if ($cached !== null && is_array($cached)) {
+            return $cached;
+        }
+
         $game = $this->gameModel->findBySlug($slug);
         if ($game === null) {
             return null;
@@ -159,11 +168,15 @@ class CatalogService
 
         $products = $this->productModel->getActiveByGame((int) $game['id']);
 
-        return [
+        $data = [
             'game'            => $game,
             'products'        => $products,
             'payment_methods' => $this->getAvailablePaymentMethods(),
         ];
+
+        $cache->save($cacheKey, $data, 300);
+
+        return $data;
     }
 
     /**
@@ -242,15 +255,21 @@ class CatalogService
     }
 
     /**
-     * Invalidate catalog and landing caches.
+     * Invalidate catalog, game details, and landing caches.
+     * Conforms to purge rules upon admin content changes (docs/SECURITY.md Section 3).
      */
-    public function purgeCache(): void
+    public function purgeCache(?string $slug = null): void
     {
         $cache = service('cache');
         $cache->delete('landing_page_data_v1');
         $cache->delete('catalog_list_all');
         $cache->delete('catalog_list_game');
         $cache->delete('catalog_list_pc');
+        $cache->delete('catalog_list_console');
         $cache->delete('catalog_list_voucher');
+
+        if ($slug !== null && $slug !== '') {
+            $cache->delete('catalog_game_detail_' . $slug);
+        }
     }
 }

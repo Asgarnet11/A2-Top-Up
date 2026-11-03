@@ -119,7 +119,7 @@
     </div>
 </div>
 
-<script>
+<script {csp-script-nonce}>
 function recalculateSellPrice() {
     const base = parseFloat(document.getElementById('base_price').value) || 0;
     const type = document.getElementById('margin_type').value;

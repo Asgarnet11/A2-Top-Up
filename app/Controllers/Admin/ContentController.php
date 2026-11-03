@@ -78,6 +78,8 @@ class ContentController extends BaseController
 
         $id = $this->bannerModel->insert($data);
 
+        (new \App\Services\CatalogService())->purgeCache();
+
         $this->auditLogService->log('banner.create', 'banner', (string) $id, null, $data);
 
         return redirect()->to(base_url($this->adminPath . '/konten/banner'))
@@ -135,6 +137,8 @@ class ContentController extends BaseController
 
         $this->bannerModel->update($id, $data);
 
+        (new \App\Services\CatalogService())->purgeCache();
+
         $this->auditLogService->log('banner.update', 'banner', (string) $id, $banner, $data);
 
         return redirect()->to(base_url($this->adminPath . '/konten/banner'))
@@ -147,6 +151,7 @@ class ContentController extends BaseController
 
         if ($banner) {
             $this->bannerModel->delete($id);
+            (new \App\Services\CatalogService())->purgeCache();
             $this->auditLogService->log('banner.delete', 'banner', (string) $id, $banner);
         }
 
@@ -202,6 +207,8 @@ class ContentController extends BaseController
 
         $id = $this->faqModel->insert($data);
 
+        (new \App\Services\CatalogService())->purgeCache();
+
         $this->auditLogService->log('faq.create', 'faq', (string) $id, null, $data);
 
         return redirect()->to(base_url($this->adminPath . '/konten/faq'))
@@ -256,6 +263,8 @@ class ContentController extends BaseController
 
         $this->faqModel->update($id, $data);
 
+        (new \App\Services\CatalogService())->purgeCache();
+
         $this->auditLogService->log('faq.update', 'faq', (string) $id, $faq, $data);
 
         return redirect()->to(base_url($this->adminPath . '/konten/faq'))
@@ -268,6 +277,7 @@ class ContentController extends BaseController
 
         if ($faq) {
             $this->faqModel->delete($id);
+            (new \App\Services\CatalogService())->purgeCache();
             $this->auditLogService->log('faq.delete', 'faq', (string) $id, $faq);
         }
 

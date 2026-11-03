@@ -20,7 +20,7 @@ class ContentSecurityPolicy extends BaseConfig
     // -------------------------------------------------------------------------
 
     /**
-     * Default CSP report context
+     * Default CSP report context (can be switched to true for Report-Only mode)
      */
     public bool $reportOnly = false;
 
@@ -52,21 +52,30 @@ class ContentSecurityPolicy extends BaseConfig
      *
      * @var list<string>|string|null
      */
-    public $defaultSrc;
+    public $defaultSrc = 'self';
 
     /**
      * Lists allowed scripts' URLs.
+     * Includes Midtrans hosted Snap scripts.
      *
      * @var list<string>|string
      */
-    public $scriptSrc = 'self';
+    public $scriptSrc = [
+        'self',
+        'https://app.midtrans.com',
+        'https://app.sandbox.midtrans.com',
+    ];
 
     /**
      * Specifies valid sources for JavaScript <script> elements.
      *
      * @var list<string>|string
      */
-    public array|string $scriptSrcElem = 'self';
+    public array|string $scriptSrcElem = [
+        'self',
+        'https://app.midtrans.com',
+        'https://app.sandbox.midtrans.com',
+    ];
 
     /**
      * Specifies valid sources for JavaScript inline event
@@ -81,14 +90,22 @@ class ContentSecurityPolicy extends BaseConfig
      *
      * @var list<string>|string
      */
-    public $styleSrc = 'self';
+    public $styleSrc = [
+        'self',
+        'https://fonts.googleapis.com',
+        'unsafe-inline',
+    ];
 
     /**
      * Specifies valid sources for stylesheets <link> elements.
      *
      * @var list<string>|string
      */
-    public array|string $styleSrcElem = 'self';
+    public array|string $styleSrcElem = [
+        'self',
+        'https://fonts.googleapis.com',
+        'unsafe-inline',
+    ];
 
     /**
      * Specifies valid sources for stylesheets inline
@@ -96,14 +113,21 @@ class ContentSecurityPolicy extends BaseConfig
      *
      * @var list<string>|string
      */
-    public array|string $styleSrcAttr = 'self';
+    public array|string $styleSrcAttr = [
+        'self',
+        'unsafe-inline',
+    ];
 
     /**
      * Defines the origins from which images can be loaded.
      *
      * @var list<string>|string
      */
-    public $imageSrc = 'self';
+    public $imageSrc = [
+        'self',
+        'data:',
+        'https:',
+    ];
 
     /**
      * Restricts the URLs that can appear in a page's `<base>` element.
@@ -112,14 +136,18 @@ class ContentSecurityPolicy extends BaseConfig
      *
      * @var list<string>|string|null
      */
-    public $baseURI;
+    public $baseURI = 'self';
 
     /**
      * Lists the URLs for workers and embedded frame contents
      *
      * @var list<string>|string
      */
-    public $childSrc = 'self';
+    public $childSrc = [
+        'self',
+        'https://app.midtrans.com',
+        'https://app.sandbox.midtrans.com',
+    ];
 
     /**
      * Limits the origins that you can connect to (via XHR,
@@ -127,14 +155,22 @@ class ContentSecurityPolicy extends BaseConfig
      *
      * @var list<string>|string
      */
-    public $connectSrc = 'self';
+    public $connectSrc = [
+        'self',
+        'https://app.midtrans.com',
+        'https://app.sandbox.midtrans.com',
+    ];
 
     /**
      * Specifies the origins that can serve web fonts.
      *
      * @var list<string>|string
      */
-    public $fontSrc;
+    public $fontSrc = [
+        'self',
+        'https://fonts.gstatic.com',
+        'data:',
+    ];
 
     /**
      * Lists valid endpoints for submission from `<form>` tags.
@@ -151,7 +187,7 @@ class ContentSecurityPolicy extends BaseConfig
      *
      * @var list<string>|string|null
      */
-    public $frameAncestors;
+    public $frameAncestors = 'self';
 
     /**
      * The frame-src directive restricts the URLs which may
@@ -159,7 +195,11 @@ class ContentSecurityPolicy extends BaseConfig
      *
      * @var list<string>|string|null
      */
-    public $frameSrc;
+    public $frameSrc = [
+        'self',
+        'https://app.midtrans.com',
+        'https://app.sandbox.midtrans.com',
+    ];
 
     /**
      * Restricts the origins allowed to deliver video and audio.

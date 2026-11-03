@@ -1,0 +1,17 @@
+# Logrotate configuration for A2 Topup Game
+# Path: /etc/logrotate.d/a2topup
+
+/var/www/a2topup/writable/logs/*.log
+/var/log/a2topup/*.log
+/var/log/php/a2topup-*.log
+{
+    daily
+    missingok
+    rotate 14
+    compress
+    delaycompress
+    notifempty
+    create 0640 www-data www-data
+    sharedscripts
+    copytruncate
+}

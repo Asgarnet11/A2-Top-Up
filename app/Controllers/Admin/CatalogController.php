@@ -103,6 +103,8 @@ class CatalogController extends BaseController
 
         $id = $this->gameModel->insert($data);
 
+        (new \App\Services\CatalogService())->purgeCache($data['slug']);
+
         $this->auditLogService->log(
             'game.create',
             'game',
@@ -179,6 +181,8 @@ class CatalogController extends BaseController
         ];
 
         $this->gameModel->update($id, $data);
+
+        (new \App\Services\CatalogService())->purgeCache($data['slug']);
 
         $this->auditLogService->log(
             'game.update',
@@ -313,6 +317,8 @@ class CatalogController extends BaseController
 
         $id = $this->productModel->insert($data);
 
+        (new \App\Services\CatalogService())->purgeCache($game['slug'] ?? null);
+
         $this->auditLogService->log(
             'product.create',
             'product',
@@ -425,6 +431,9 @@ class CatalogController extends BaseController
         ];
 
         $this->productModel->update($id, $data);
+
+        $game = $this->gameModel->find((int) $product['game_id']);
+        (new \App\Services\CatalogService())->purgeCache($game['slug'] ?? null);
 
         // Record price history if price changed
         if ((float) $product['sell_price'] !== $sellPrice || (float) $product['base_price'] !== $basePrice) {
