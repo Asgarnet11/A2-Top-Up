@@ -50,7 +50,13 @@
   --color-plum-700: #521636;
   --color-plum-600: #6b1d45;
 
+  /* Permukaan Admin & Komponen Surface */
+  --color-surface-dark: #08090d;
+  --color-surface-card: #0f1118;
+  --color-surface-base: #171923;
+
   /* Aksen utama (crimson) */
+  --color-brand-300: #fa6d8d;
   --color-brand-400: #f2476a;
   --color-brand-500: #e2203c;
   --color-brand-600: #c4162f;
@@ -108,4 +114,9 @@
 .skew-card {
   clip-path: polygon(14% 0, 100% 0, 86% 100%, 0 100%);
 }
+
+html.dark {
+  color-scheme: dark;
+}
+
 
