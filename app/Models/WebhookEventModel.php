@@ -36,3 +36,4 @@ class WebhookEventModel extends Model
         return $this->where('hash', $hash)->first();
     }
 }
+

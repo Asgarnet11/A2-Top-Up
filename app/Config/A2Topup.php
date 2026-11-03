@@ -33,3 +33,4 @@ class A2Topup extends BaseConfig
      */
     public int $pendingCheckWindowMinutes = 2;
 }
+

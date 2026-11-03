@@ -44,3 +44,4 @@ class ProviderTransactionModel extends Model
         return $this->where('order_id', $orderId)->orderBy('id', 'DESC')->first();
     }
 }
+

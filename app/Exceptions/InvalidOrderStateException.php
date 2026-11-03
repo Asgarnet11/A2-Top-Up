@@ -9,3 +9,4 @@ use RuntimeException;
 class InvalidOrderStateException extends RuntimeException
 {
 }
+

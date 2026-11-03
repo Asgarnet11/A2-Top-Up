@@ -47,3 +47,4 @@ class CheckPendingOrdersCommand extends BaseCommand
         CLI::write('Pemeriksaan status pending selesai.', 'green');
     }
 }
+

@@ -36,3 +36,4 @@ class OrderStatusLogModel extends Model
             ->findAll();
     }
 }
+

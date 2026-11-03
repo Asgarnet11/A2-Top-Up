@@ -42,3 +42,4 @@ class PaymentModel extends Model
         return $this->where('gateway_ref', $ref)->first();
     }
 }
+

@@ -98,3 +98,4 @@ final class PricingServiceTest extends CIUnitTestCase
         $service->calculate(13);
     }
 }
+

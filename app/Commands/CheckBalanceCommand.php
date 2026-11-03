@@ -51,3 +51,4 @@ class CheckBalanceCommand extends BaseCommand
         }
     }
 }
+

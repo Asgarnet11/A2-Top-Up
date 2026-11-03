@@ -29,5 +29,18 @@ $routes->post('order/(:segment)', 'Order::show/$1');
 $routes->post('webhook/midtrans', 'Webhook::midtrans');
 $routes->post('webhook/digiflazz', 'Webhook::digiflazz');
 
+// Customer Protected Dashboard Routes (Shield Session Auth Filter)
+$routes->group('dashboard', ['filter' => 'session'], static function ($routes) {
+    $routes->get('/', 'Dashboard::index');
+    $routes->get('games', 'Dashboard::games');
+    $routes->get('transaksi', 'Dashboard::transactions');
+    $routes->get('transaksi/(:segment)', 'Dashboard::transactionDetail/$1');
+    $routes->get('pembayaran', 'Dashboard::payments');
+    $routes->get('notifikasi', 'Dashboard::notifications');
+    $routes->get('favorit', 'Dashboard::favorites');
+    $routes->post('favorit', 'Dashboard::addFavorite');
+    $routes->post('favorit/delete/(:num)', 'Dashboard::deleteFavorite/$1');
+});
+
 // CodeIgniter Shield Authentication Routes
 service('auth')->routes($routes);

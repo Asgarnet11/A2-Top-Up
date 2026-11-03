@@ -62,4 +62,26 @@ class OrderModel extends Model
     {
         return $this->where('idempotency_key', $key)->first();
     }
+
+    /**
+     * Link previous guest orders to newly registered / logged in user by matching contact.
+     */
+    public function linkGuestOrders(int $userId, string $email, ?string $phone = null): int
+    {
+        $builder = $this->builder();
+        $builder->where('user_id IS NULL', null, false);
+        $builder->groupStart();
+        $builder->where('contact', $email);
+        if (!empty($phone)) {
+            $builder->orWhere('contact', $phone);
+        }
+        $builder->groupEnd();
+        $builder->update([
+            'user_id'    => $userId,
+            'updated_at' => date('Y-m-d H:i:s'),
+        ]);
+
+        return $this->db->affectedRows();
+    }
 }
+

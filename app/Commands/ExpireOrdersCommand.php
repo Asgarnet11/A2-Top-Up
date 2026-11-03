@@ -54,3 +54,4 @@ class ExpireOrdersCommand extends BaseCommand
         CLI::write(sprintf('Selesai! %d pesanan berhasil diubah menjadi EXPIRED.', $successCount), 'green');
     }
 }
+

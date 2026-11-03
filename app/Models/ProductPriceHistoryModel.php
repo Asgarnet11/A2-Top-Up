@@ -26,3 +26,4 @@ class ProductPriceHistoryModel extends Model
 
     protected $useTimestamps = false;
 }
+
