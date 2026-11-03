@@ -53,8 +53,22 @@ class Cookie extends BaseConfig
      * --------------------------------------------------------------------------
      *
      * Cookie will only be set if a secure HTTPS connection exists.
+     * In development over plain HTTP, this is dynamically false to prevent
+     * SecurityException, while in production or over HTTPS it is strictly true.
      */
-    public bool $secure = true;
+    public bool $secure = false;
+
+    public function __construct()
+    {
+        parent::__construct();
+
+        if (ENVIRONMENT === 'production'
+            || (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on')
+            || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https')
+        ) {
+            $this->secure = true;
+        }
+    }
 
     /**
      * --------------------------------------------------------------------------
