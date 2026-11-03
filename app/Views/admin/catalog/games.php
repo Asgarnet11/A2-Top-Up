@@ -51,7 +51,14 @@
                                 </td>
                                 <td class="py-3.5 px-4">
                                     <div class="flex items-center gap-3">
-                                        <img src="<?= esc($game['icon']) ?>" alt="<?= esc($game['name']) ?>" class="w-9 h-9 rounded-xl object-cover bg-surface-base border border-white/10 shrink-0">
+                                        <?php $imgUrl = $game['image'] ?? $game['icon'] ?? null; ?>
+                                        <?php if (! empty($imgUrl)): ?>
+                                            <img src="<?= esc($imgUrl) ?>" alt="<?= esc($game['name']) ?>" class="w-9 h-9 rounded-xl object-cover bg-surface-base border border-white/10 shrink-0">
+                                        <?php else: ?>
+                                            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-ink-800 text-white flex items-center justify-center font-display font-bold text-xs shrink-0 border border-white/10">
+                                                <?= esc(strtoupper(substr($game['name'] ?? 'G', 0, 2))) ?>
+                                            </div>
+                                        <?php endif; ?>
                                         <div>
                                             <div class="font-bold text-text-strong flex items-center gap-2">
                                                 <span><?= esc($game['name']) ?></span>
@@ -68,8 +75,8 @@
                                 </td>
                                 <td class="py-3.5 px-4 text-[11px] text-text-muted">
                                     <div><?= esc($game['user_id_label']) ?></div>
-                                    <?php if (! empty($game['has_zone_id'])): ?>
-                                        <div class="text-brand-400 font-mono text-[10px]">+ <?= esc($game['zone_label']) ?></div>
+                                    <?php if (! empty($game['has_zone']) || ! empty($game['has_zone_id'])): ?>
+                                        <div class="text-brand-400 font-mono text-[10px]">+ <?= esc($game['zone_label'] ?? 'Server / Zone ID') ?></div>
                                     <?php endif; ?>
                                 </td>
                                 <td class="py-3.5 px-4 font-mono font-semibold text-text-strong">

@@ -336,4 +336,46 @@ class AdminCatalogMarginGuardAndAuditTest extends CIUnitTestCase
         $count = $this->auditLogService->countLogs('test.action.custom', 'test.action.custom');
         $this->assertGreaterThanOrEqual(1, $count);
     }
+
+    public function testGamesListViewRendersWithoutError(): void
+    {
+        /** @var \CodeIgniter\Shield\Models\UserModel $userModel */
+        $userModel = model('CodeIgniter\Shield\Models\UserModel');
+        $owner = $userModel->findByCredentials(['email' => 'owner@a2topup.com']);
+        auth()->logout();
+        session()->destroy();
+        auth()->login($owner);
+
+        $controller = new CatalogController();
+        $controller->initController(service('request'), service('response'), service('logger'));
+
+        $output = $controller->games();
+        $this->assertIsString($output);
+        $this->assertStringContainsString('Katalog', $output);
+        $this->assertStringContainsString('Game', $output);
+    }
+
+    public function testCreateAndEditGameFormRender(): void
+    {
+        /** @var \CodeIgniter\Shield\Models\UserModel $userModel */
+        $userModel = model('CodeIgniter\Shield\Models\UserModel');
+        $owner = $userModel->findByCredentials(['email' => 'owner@a2topup.com']);
+        auth()->logout();
+        session()->destroy();
+        auth()->login($owner);
+
+        $controller = new CatalogController();
+        $controller->initController(service('request'), service('response'), service('logger'));
+
+        $createOutput = $controller->createGame();
+        $this->assertIsString($createOutput);
+        $this->assertStringContainsString('Tambah', $createOutput);
+
+        $firstGame = $this->gameModel->first();
+        $this->assertNotNull($firstGame);
+
+        $editOutput = $controller->editGame((int) $firstGame['id']);
+        $this->assertIsString($editOutput);
+        $this->assertStringContainsString('Edit Game', $editOutput);
+    }
 }

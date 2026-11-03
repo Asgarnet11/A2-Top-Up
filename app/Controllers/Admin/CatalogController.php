@@ -73,7 +73,6 @@ class CatalogController extends BaseController
             'slug'             => 'required|alpha_dash|is_unique[games.slug]',
             'category'         => 'required|max_length[50]',
             'user_id_label'    => 'required|max_length[50]',
-            'has_zone_id'      => 'in_list[0,1]',
             'status'           => 'in_list[active,inactive]',
         ];
 
@@ -82,23 +81,21 @@ class CatalogController extends BaseController
         }
 
         $data = [
-            'name'             => trim((string) $this->request->getPost('name')),
-            'slug'             => strtolower(trim((string) $this->request->getPost('slug'))),
-            'category'         => trim((string) $this->request->getPost('category')),
-            'developer'        => trim((string) $this->request->getPost('developer')) ?: null,
-            'publisher'        => trim((string) $this->request->getPost('publisher')) ?: null,
-            'icon'             => trim((string) $this->request->getPost('icon')) ?: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=200&q=80',
-            'poster'           => trim((string) $this->request->getPost('poster')) ?: null,
-            'has_zone_id'      => (int) $this->request->getPost('has_zone_id'),
-            'zone_label'       => trim((string) $this->request->getPost('zone_label')) ?: 'Server / Zone ID',
-            'user_id_label'    => trim((string) $this->request->getPost('user_id_label')) ?: 'User ID',
-            'validation_regex' => trim((string) $this->request->getPost('validation_regex')) ?: '^[0-9]{5,12}$',
-            'instructions'     => trim((string) $this->request->getPost('instructions')) ?: null,
-            'status'           => (string) $this->request->getPost('status'),
-            'is_popular'       => (int) $this->request->getPost('is_popular'),
-            'sort_order'       => (int) $this->request->getPost('sort_order'),
-            'created_at'       => date('Y-m-d H:i:s'),
-            'updated_at'       => date('Y-m-d H:i:s'),
+            'name'          => trim((string) $this->request->getPost('name')),
+            'slug'          => strtolower(trim((string) $this->request->getPost('slug'))),
+            'category'      => trim((string) $this->request->getPost('category')),
+            'publisher'     => trim((string) $this->request->getPost('publisher')) ?: null,
+            'image'         => trim((string) ($this->request->getPost('image') ?: $this->request->getPost('icon'))) ?: null,
+            'has_zone'      => (int) ($this->request->getPost('has_zone') ?? $this->request->getPost('has_zone_id') ?? 0),
+            'zone_label'    => trim((string) $this->request->getPost('zone_label')) ?: 'Server / Zone ID',
+            'user_id_label' => trim((string) $this->request->getPost('user_id_label')) ?: 'User ID',
+            'rules_regex'   => trim((string) ($this->request->getPost('rules_regex') ?: $this->request->getPost('validation_regex'))) ?: '^[0-9]{4,12}$',
+            'instructions'  => trim((string) $this->request->getPost('instructions')) ?: null,
+            'status'        => (string) ($this->request->getPost('status') ?? 'active'),
+            'is_popular'    => (int) ($this->request->getPost('is_popular') ?? 0),
+            'sort_order'    => (int) ($this->request->getPost('sort_order') ?? 0),
+            'created_at'    => date('Y-m-d H:i:s'),
+            'updated_at'    => date('Y-m-d H:i:s'),
         ];
 
         $id = $this->gameModel->insert($data);
@@ -153,7 +150,6 @@ class CatalogController extends BaseController
             'slug'          => "required|alpha_dash|is_unique[games.slug,id,{$id}]",
             'category'      => 'required|max_length[50]',
             'user_id_label' => 'required|max_length[50]',
-            'has_zone_id'   => 'in_list[0,1]',
             'status'        => 'in_list[active,inactive]',
         ];
 
@@ -162,22 +158,20 @@ class CatalogController extends BaseController
         }
 
         $data = [
-            'name'             => trim((string) $this->request->getPost('name')),
-            'slug'             => strtolower(trim((string) $this->request->getPost('slug'))),
-            'category'         => trim((string) $this->request->getPost('category')),
-            'developer'        => trim((string) $this->request->getPost('developer')) ?: null,
-            'publisher'        => trim((string) $this->request->getPost('publisher')) ?: null,
-            'icon'             => trim((string) $this->request->getPost('icon')) ?: $game['icon'],
-            'poster'           => trim((string) $this->request->getPost('poster')) ?: $game['poster'],
-            'has_zone_id'      => (int) $this->request->getPost('has_zone_id'),
-            'zone_label'       => trim((string) $this->request->getPost('zone_label')) ?: 'Server / Zone ID',
-            'user_id_label'    => trim((string) $this->request->getPost('user_id_label')) ?: 'User ID',
-            'validation_regex' => trim((string) $this->request->getPost('validation_regex')) ?: $game['validation_regex'],
-            'instructions'     => trim((string) $this->request->getPost('instructions')) ?: null,
-            'status'           => (string) $this->request->getPost('status'),
-            'is_popular'       => (int) $this->request->getPost('is_popular'),
-            'sort_order'       => (int) $this->request->getPost('sort_order'),
-            'updated_at'       => date('Y-m-d H:i:s'),
+            'name'          => trim((string) $this->request->getPost('name')),
+            'slug'          => strtolower(trim((string) $this->request->getPost('slug'))),
+            'category'      => trim((string) $this->request->getPost('category')),
+            'publisher'     => trim((string) $this->request->getPost('publisher')) ?: null,
+            'image'         => trim((string) ($this->request->getPost('image') ?: $this->request->getPost('icon'))) ?: ($game['image'] ?? null),
+            'has_zone'      => (int) ($this->request->getPost('has_zone') ?? $this->request->getPost('has_zone_id') ?? ($game['has_zone'] ?? 0)),
+            'zone_label'    => trim((string) $this->request->getPost('zone_label')) ?: 'Server / Zone ID',
+            'user_id_label' => trim((string) $this->request->getPost('user_id_label')) ?: 'User ID',
+            'rules_regex'   => trim((string) ($this->request->getPost('rules_regex') ?: $this->request->getPost('validation_regex'))) ?: ($game['rules_regex'] ?? '^[0-9]{4,12}$'),
+            'instructions'  => trim((string) $this->request->getPost('instructions')) ?: null,
+            'status'        => (string) ($this->request->getPost('status') ?? 'active'),
+            'is_popular'    => (int) ($this->request->getPost('is_popular') ?? 0),
+            'sort_order'    => (int) ($this->request->getPost('sort_order') ?? 0),
+            'updated_at'    => date('Y-m-d H:i:s'),
         ];
 
         $this->gameModel->update($id, $data);

@@ -33,28 +33,20 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <!-- Category -->
                 <div>
                     <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1.5">Kategori *</label>
-                    <input type="text" name="category" value="<?= old('category', $game['category'] ?? 'MOBA') ?>" required
-                        placeholder="MOBA, Battle Royale, RPG..."
-                        class="w-full px-3.5 py-2.5 bg-surface-base border border-white/10 rounded-xl text-xs text-text-strong focus:outline-none focus:border-brand-500">
-                </div>
-
-                <!-- Developer -->
-                <div>
-                    <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1.5">Developer</label>
-                    <input type="text" name="developer" value="<?= old('developer', $game['developer'] ?? '') ?>"
-                        placeholder="Moonton, Garena, Riot..."
+                    <input type="text" name="category" value="<?= old('category', $game['category'] ?? 'game') ?>" required
+                        placeholder="game, voucher, entertainment..."
                         class="w-full px-3.5 py-2.5 bg-surface-base border border-white/10 rounded-xl text-xs text-text-strong focus:outline-none focus:border-brand-500">
                 </div>
 
                 <!-- Publisher -->
                 <div>
-                    <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1.5">Publisher</label>
+                    <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1.5">Publisher / Developer</label>
                     <input type="text" name="publisher" value="<?= old('publisher', $game['publisher'] ?? '') ?>"
-                        placeholder="Tencent, Level Infinite..."
+                        placeholder="Moonton, Garena, Riot Games, HoYoverse..."
                         class="w-full px-3.5 py-2.5 bg-surface-base border border-white/10 rounded-xl text-xs text-text-strong focus:outline-none focus:border-brand-500">
                 </div>
             </div>
@@ -72,7 +64,7 @@
 
                     <div>
                         <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1">Validasi Regex User ID</label>
-                        <input type="text" name="validation_regex" value="<?= old('validation_regex', $game['validation_regex'] ?? '^[0-9]{5,12}$') ?>"
+                        <input type="text" name="rules_regex" value="<?= old('rules_regex', $game['rules_regex'] ?? $game['validation_regex'] ?? '^[0-9]{4,12}$') ?>"
                             class="w-full px-3 py-2 bg-surface-card border border-white/10 rounded-xl text-xs font-mono text-text-strong focus:outline-none focus:border-brand-500">
                     </div>
                 </div>
@@ -80,9 +72,9 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
                     <div>
                         <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1">Perlu Zone / Server ID?</label>
-                        <select name="has_zone_id" class="w-full px-3 py-2 bg-surface-card border border-white/10 rounded-xl text-xs text-text-strong focus:outline-none focus:border-brand-500">
-                            <option value="0" <?= old('has_zone_id', $game['has_zone_id'] ?? 0) == 0 ? 'selected' : '' ?>>Tidak (Hanya User ID)</option>
-                            <option value="1" <?= old('has_zone_id', $game['has_zone_id'] ?? 0) == 1 ? 'selected' : '' ?>>Ya (Memerlukan Zone/Server ID)</option>
+                        <select name="has_zone" class="w-full px-3 py-2 bg-surface-card border border-white/10 rounded-xl text-xs text-text-strong focus:outline-none focus:border-brand-500">
+                            <option value="0" <?= old('has_zone', $game['has_zone'] ?? $game['has_zone_id'] ?? 0) == 0 ? 'selected' : '' ?>>Tidak (Hanya User ID)</option>
+                            <option value="1" <?= old('has_zone', $game['has_zone'] ?? $game['has_zone_id'] ?? 0) == 1 ? 'selected' : '' ?>>Ya (Memerlukan Zone/Server ID)</option>
                         </select>
                     </div>
 
@@ -95,20 +87,11 @@
             </div>
 
             <!-- Media URLs -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                    <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1.5">URL Icon Game *</label>
-                    <input type="url" name="icon" value="<?= old('icon', $game['icon'] ?? '') ?>" required
-                        placeholder="https://..."
-                        class="w-full px-3.5 py-2.5 bg-surface-base border border-white/10 rounded-xl text-xs text-text-strong focus:outline-none focus:border-brand-500">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1.5">URL Poster / Banner Game</label>
-                    <input type="url" name="poster" value="<?= old('poster', $game['poster'] ?? '') ?>"
-                        placeholder="https://..."
-                        class="w-full px-3.5 py-2.5 bg-surface-base border border-white/10 rounded-xl text-xs text-text-strong focus:outline-none focus:border-brand-500">
-                </div>
+            <div>
+                <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1.5">URL Gambar / Poster Game</label>
+                <input type="url" name="image" value="<?= old('image', $game['image'] ?? $game['icon'] ?? '') ?>"
+                    placeholder="https://... atau /assets/img/game.jpg"
+                    class="w-full px-3.5 py-2.5 bg-surface-base border border-white/10 rounded-xl text-xs text-text-strong focus:outline-none focus:border-brand-500">
             </div>
 
             <!-- Instructions -->
