@@ -273,7 +273,7 @@ class AdminOrderManagementTest extends CIUnitTestCase
         auth()->login($owner);
 
         $invoice = 'INV' . date('YmdHis') . strtoupper(bin2hex(random_bytes(2)));
-        $orderId = $this->orderModel->insert([
+        $orderId = (int) $this->orderModel->insert([
             'invoice_no'       => $invoice,
             'user_id'          => null,
             'idempotency_key'  => bin2hex(random_bytes(16)),
@@ -296,6 +296,42 @@ class AdminOrderManagementTest extends CIUnitTestCase
             'updated_at'       => date('Y-m-d H:i:s'),
         ]);
 
+        // Seed logs, payments, and provider transactions to verify rendering
+        $this->statusLogModel->insert([
+            'order_id'        => $orderId,
+            'previous_status' => 'PENDING_PAYMENT',
+            'new_status'      => 'PAID',
+            'source'          => 'gateway_webhook',
+            'payload'         => json_encode(['note' => 'Pembayaran via QRIS berhasil diverifikasi']),
+            'ip_address'      => '127.0.0.1',
+            'created_at'      => date('Y-m-d H:i:s'),
+        ]);
+
+        $paymentModel = new \App\Models\PaymentModel();
+        $paymentModel->insert([
+            'order_id'    => $orderId,
+            'gateway'     => 'tripay',
+            'gateway_ref' => 'TRX-' . bin2hex(random_bytes(4)),
+            'method'      => 'QRIS',
+            'amount'      => 22000,
+            'status'      => 'PAID',
+            'payload'     => json_encode(['status' => 'PAID']),
+        ]);
+
+        $providerTrxModel = new \App\Models\ProviderTransactionModel();
+        $providerTrxModel->insert([
+            'order_id'         => $orderId,
+            'provider'         => 'digiflazz',
+            'ref_id'           => $invoice,
+            'buyer_sku_code'   => 'MLBB86',
+            'customer_no'      => '12345678',
+            'status'           => 'SUCCESS',
+            'rc'               => '00',
+            'sn'               => 'SN1234567890',
+            'message'          => 'Topup berhasil',
+            'response_payload' => json_encode(['rc' => '00', 'status' => 'Sukses']),
+        ]);
+
         $controller = new \App\Controllers\Admin\OrderController();
         $controller->initController(service('request'), service('response'), service('logger'));
 
@@ -304,5 +340,9 @@ class AdminOrderManagementTest extends CIUnitTestCase
         $this->assertStringContainsString($invoice, $output);
         $this->assertStringContainsString('Mobile Legends', $output);
         $this->assertStringContainsString('Informasi Pesanan', $output);
+        $this->assertStringContainsString('digiflazz', strtolower($output));
+        $this->assertStringContainsString('tripay', strtolower($output));
+        $this->assertStringContainsString('SN1234567890', $output);
+        $this->assertStringContainsString('Pembayaran via QRIS berhasil diverifikasi', $output);
     }
 }

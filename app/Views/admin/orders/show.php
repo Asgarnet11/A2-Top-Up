@@ -170,17 +170,25 @@
         <?php else: ?>
             <div class="space-y-3">
                 <?php foreach ($providerTransactions as $pt): ?>
+                    <?php
+                        $rawResp = $pt['response_payload'] ?? $pt['raw_response'] ?? null;
+                        if (is_array($rawResp)) {
+                            $rawResp = json_encode($rawResp, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+                        }
+                    ?>
                     <div class="p-4 bg-surface-base rounded-2xl border border-white/5 space-y-3 text-xs">
                         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/5 pb-2.5">
                             <div class="flex items-center gap-3">
-                                <span class="font-mono text-brand-400 font-bold"><?= esc($pt['provider_code']) ?></span>
+                                <span class="font-mono text-brand-400 font-bold uppercase"><?= esc($pt['provider'] ?? $pt['provider_code'] ?? 'PROVIDER') ?></span>
                                 <span class="text-text-muted">Ref ID: <code class="text-text-strong font-mono"><?= esc($pt['ref_id']) ?></code></span>
-                                <?php if (! empty($pt['trx_id'])): ?>
+                                <?php if (! empty($pt['buyer_sku_code'])): ?>
+                                    <span class="text-text-muted">SKU: <code class="text-text-strong font-mono"><?= esc($pt['buyer_sku_code']) ?></code></span>
+                                <?php elseif (! empty($pt['trx_id'])): ?>
                                     <span class="text-text-muted">Trx ID: <code class="text-text-strong font-mono"><?= esc($pt['trx_id']) ?></code></span>
                                 <?php endif; ?>
                             </div>
-                            <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-semibold <?= $pt['status'] === 'SUCCESS' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : ($pt['status'] === 'PENDING' ? 'bg-amber-500/10 text-amber-400 border-amber-500/30' : 'bg-rose-500/10 text-rose-400 border-rose-500/30') ?>">
-                                <?= esc($pt['status']) ?> (RC: <?= esc($pt['rc'] ?? '-') ?>)
+                            <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-semibold <?= ($pt['status'] ?? '') === 'SUCCESS' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : (($pt['status'] ?? '') === 'PENDING' ? 'bg-amber-500/10 text-amber-400 border-amber-500/30' : 'bg-rose-500/10 text-rose-400 border-rose-500/30') ?>">
+                                <?= esc($pt['status'] ?? '-') ?> (RC: <?= esc($pt['rc'] ?? '-') ?>)
                             </span>
                         </div>
 
@@ -195,10 +203,10 @@
                             </div>
                         </div>
 
-                        <?php if (! empty($pt['raw_response'])): ?>
+                        <?php if (! empty($rawResp)): ?>
                             <details class="text-[11px] text-text-muted">
                                 <summary class="cursor-pointer hover:text-text-strong font-mono">Lihat Raw Response Provider</summary>
-                                <pre class="mt-2 p-3 bg-surface-dark border border-white/5 rounded-xl font-mono text-[10px] overflow-x-auto text-cyan-300"><?= esc($pt['raw_response']) ?></pre>
+                                <pre class="mt-2 p-3 bg-surface-dark border border-white/5 rounded-xl font-mono text-[10px] overflow-x-auto text-cyan-300"><?= esc($rawResp) ?></pre>
                             </details>
                         <?php endif; ?>
                     </div>
@@ -250,19 +258,26 @@
 
         <div class="relative pl-6 space-y-5 before:content-[''] before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-white/10">
             <?php foreach ($logs as $log): ?>
+                <?php
+                    $note = $log['note'] ?? null;
+                    if (empty($note) && ! empty($log['payload'])) {
+                        $payload = is_string($log['payload']) ? json_decode($log['payload'], true) : $log['payload'];
+                        $note = is_array($payload) ? ($payload['note'] ?? json_encode($payload, JSON_UNESCAPED_UNICODE)) : (string) $log['payload'];
+                    }
+                ?>
                 <div class="relative text-xs">
                     <div class="absolute -left-6 top-1 w-3 h-3 rounded-full bg-brand-500 border-2 border-surface-card"></div>
                     <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] text-text-muted font-mono">
                         <span class="font-bold text-brand-400"><?= esc($log['created_at']) ?></span>
-                        <span class="bg-white/5 px-2 py-0.5 rounded text-text-muted">Pemicu: <?= esc($log['trigger_by'] ?? '-') ?></span>
+                        <span class="bg-white/5 px-2 py-0.5 rounded text-text-muted">Pemicu: <?= esc($log['source'] ?? $log['trigger_by'] ?? '-') ?></span>
                     </div>
                     <div class="mt-1 font-semibold text-text-strong">
-                        <span class="font-mono text-text-muted"><?= esc($log['from_status']) ?></span>
+                        <span class="font-mono text-text-muted"><?= esc($log['previous_status'] ?? $log['from_status'] ?? '-') ?></span>
                         <span class="text-brand-400 mx-1">&rarr;</span>
-                        <span class="font-mono text-emerald-400"><?= esc($log['to_status']) ?></span>
+                        <span class="font-mono text-emerald-400"><?= esc($log['new_status'] ?? $log['to_status'] ?? '-') ?></span>
                     </div>
-                    <?php if (! empty($log['note'])): ?>
-                        <div class="mt-1 text-text-muted leading-relaxed"><?= esc($log['note']) ?></div>
+                    <?php if (! empty($note)): ?>
+                        <div class="mt-1 text-text-muted leading-relaxed"><?= esc($note) ?></div>
                     <?php endif; ?>
                 </div>
             <?php endforeach; ?>

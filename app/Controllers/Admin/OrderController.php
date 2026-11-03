@@ -129,7 +129,7 @@ class OrderController extends BaseController
      */
     public function show(string $invoice)
     {
-        $db = \Config\Database::connect();
+        $db = $this->orderModel->db;
         $order = $db->table('orders')
             ->select('orders.*, games.name as game_name, games.image as game_icon, products.name as product_name, products.provider_sku')
             ->join('games', 'games.id = orders.game_id', 'left')
