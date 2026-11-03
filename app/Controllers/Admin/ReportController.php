@@ -177,3 +177,4 @@ class ReportController extends BaseController
         return $value;
     }
 }
+

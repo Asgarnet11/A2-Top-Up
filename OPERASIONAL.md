@@ -262,3 +262,4 @@ Sesuai `docs/SECURITY.md` Bagian 9, seluruh 13 item berikut wajib diverifikasi s
 - [x] **11. Pemantauan & Peringatan**: Alert otomatis untuk saldo provider rendah, kegagalan transaksi, margin negatif, dan lonjakan order tidak wajar siap dikirim ke kontak owner.
 - [x] **12. Saklar Darurat**: Saklar darurat pemeliharaan situs dan penghentian pemenuhan otomatis berfungsi baik lewat panel admin maupun CLI spark.
 - [x] **13. Legalitas & Halaman Publik**: Halaman Kebijakan Privasi, Syarat & Ketentuan, Panduan Cara Order, dan Kontak Layanan Pelanggan tayang dan lengkap.
+

@@ -113,3 +113,4 @@ class AuditLogService
         return $builder->countAllResults();
     }
 }
+

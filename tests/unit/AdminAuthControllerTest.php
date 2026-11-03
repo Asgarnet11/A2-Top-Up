@@ -202,4 +202,36 @@ class AdminAuthControllerTest extends CIUnitTestCase
             ->first();
         $this->assertNotNull($log);
     }
+
+    public function testAdminTwoFactorDoesNotThrowLogicExceptionWhenAlreadyLoggedIn(): void
+    {
+        /** @var \CodeIgniter\Shield\Models\UserModel $userModel */
+        $userModel = model('CodeIgniter\Shield\Models\UserModel');
+        $owner = $userModel->findByCredentials(['email' => 'owner@a2topup.com']);
+
+        // Simulate user already having active user info in session
+        auth()->login($owner);
+        $this->assertTrue(auth()->loggedIn());
+
+        $secret = 'JBSWY3DPEHPK3PXP';
+        $this->adminAuthService->setTotpSecret((int) $owner->id, $secret);
+
+        session()->set('admin_2fa_user_id', $owner->id);
+        $validCode = $this->totpService->getOtp($secret);
+
+        $controller = new AuthController();
+        service('request')->setMethod('POST');
+        service('request')->setGlobal('request', ['totp_code' => $validCode]);
+        service('request')->setGlobal('post', ['totp_code' => $validCode]);
+        $controller->initController(service('request'), service('response'), service('logger'));
+
+        // This must NOT throw LogicException: The user has User Info in Session
+        $response = $controller->twoFactor();
+
+        $this->assertSame(302, $response->getStatusCode());
+        $this->assertTrue(auth()->loggedIn());
+        $this->assertSame((int) $owner->id, (int) auth()->id());
+        $this->assertTrue(session()->get('admin_2fa_verified'));
+    }
 }
+

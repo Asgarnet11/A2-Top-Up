@@ -29,3 +29,4 @@ class AuditLogModel extends Model
     protected $useTimestamps = false;
     protected $dateFormat    = 'datetime';
 }
+

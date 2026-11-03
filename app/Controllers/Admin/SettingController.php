@@ -95,3 +95,4 @@ class SettingController extends BaseController
             ->with('message', 'Pengaturan sistem dan saklar darurat berhasil diperbarui.');
     }
 }
+

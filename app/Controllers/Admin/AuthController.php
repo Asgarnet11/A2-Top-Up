@@ -78,6 +78,11 @@ class AuthController extends BaseController
                 return redirect()->back()->withInput()->with('error', 'Akses ditolak: Akun Anda tidak memiliki hak akses administrator.');
             }
 
+            // If another session was active or unverified, clear Shield session cleanly first
+            if (auth()->loggedIn()) {
+                auth()->logout();
+            }
+
             // Regenerate session to prevent session fixation
             session()->regenerate();
             session()->set('admin_2fa_user_id', $user->id);
@@ -144,8 +149,18 @@ class AuthController extends BaseController
                 session()->remove('admin_2fa_pending_secret');
             }
 
-            // Complete Shield login
-            auth()->loginById($userId);
+            // Complete Shield login (handling pre-existing session state safely)
+            $sessionField = setting('Auth.sessionConfig')['field'] ?? 'user';
+            if (auth()->loggedIn()) {
+                if ((int) auth()->id() !== (int) $userId) {
+                    session()->remove($sessionField);
+                    auth()->loginById($userId);
+                }
+            } else {
+                session()->remove($sessionField);
+                auth()->loginById($userId);
+            }
+
             session()->regenerate();
             session()->set('admin_2fa_verified', true);
             session()->set('admin_last_activity', time());
@@ -205,3 +220,4 @@ class AuthController extends BaseController
             ->with('message', 'Anda telah berhasil logout.');
     }
 }
+

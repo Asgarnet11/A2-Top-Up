@@ -48,3 +48,4 @@ class AuditLogController extends BaseController
         ]);
     }
 }
+

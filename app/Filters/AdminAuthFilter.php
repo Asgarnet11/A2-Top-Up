@@ -79,3 +79,4 @@ class AdminAuthFilter implements FilterInterface
         // No action needed after request
     }
 }
+

@@ -27,3 +27,4 @@ PROJECT_DIR=/var/www/a2topup
 
 # 6. Daily Encrypted Database Backup (daily at 03:00 WIB)
 0 3 * * * www-data /var/www/a2topup/deploy/backup/backup.sh >> /var/log/a2topup/backup.log 2>&1
+
