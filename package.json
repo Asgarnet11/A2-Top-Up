@@ -1,0 +1,23 @@
+{
+  "name": "a2-top-up",
+  "version": "1.0.0",
+  "description": "CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure. More information can be found at the [official site](https://codeigniter.com).",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "build:css": "npx @tailwindcss/cli -i resources/css/app.css -o public/assets/css/app.css --minify",
+    "watch:css": "npx @tailwindcss/cli -i resources/css/app.css -o public/assets/css/app.css --watch"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.4",
+    "tailwindcss": "^4.3.4"
+  },
+  "dependencies": {
+    "alpinejs": "^3.17.5"
+  }
+}
