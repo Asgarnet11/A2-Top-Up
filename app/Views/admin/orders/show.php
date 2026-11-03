@@ -224,17 +224,17 @@
                     <div class="p-4 bg-surface-base rounded-2xl border border-white/5 space-y-2 text-xs">
                         <div class="flex items-center justify-between border-b border-white/5 pb-2">
                             <div class="flex items-center gap-3">
-                                <span class="font-mono text-brand-400 font-bold uppercase"><?= esc($pay['payment_gateway']) ?></span>
-                                <span class="text-text-muted font-mono"><?= esc($pay['payment_type'] ?? '-') ?></span>
-                                <span class="text-text-muted">ID: <code class="text-text-strong font-mono"><?= esc($pay['transaction_id'] ?? '-') ?></code></span>
+                                <span class="font-mono text-brand-400 font-bold uppercase"><?= esc($pay['gateway'] ?? $pay['payment_gateway'] ?? 'GATEWAY') ?></span>
+                                <span class="text-text-muted font-mono uppercase"><?= esc($pay['method'] ?? $pay['payment_type'] ?? '-') ?></span>
+                                <span class="text-text-muted">Ref: <code class="text-text-strong font-mono"><?= esc($pay['gateway_ref'] ?? $pay['transaction_id'] ?? '-') ?></code></span>
                             </div>
                             <span class="font-mono font-bold text-text-strong">
-                                Rp <?= number_format((float) $pay['gross_amount'], 0, ',', '.') ?>
+                                Rp <?= number_format((float) ($pay['amount'] ?? $pay['gross_amount'] ?? 0), 0, ',', '.') ?>
                             </span>
                         </div>
                         <div class="flex items-center justify-between text-[11px] text-text-muted">
-                            <span>Status Gateway: <strong class="text-text-strong"><?= esc($pay['transaction_status'] ?? '-') ?></strong></span>
-                            <span>Dibayar pada: <?= esc($pay['paid_at'] ?: $pay['created_at']) ?></span>
+                            <span>Status Gateway: <strong class="text-text-strong"><?= esc($pay['status'] ?? $pay['transaction_status'] ?? '-') ?></strong></span>
+                            <span>Waktu: <?= esc($pay['updated_at'] ?? $pay['created_at'] ?? '-') ?></span>
                         </div>
                     </div>
                 <?php endforeach; ?>

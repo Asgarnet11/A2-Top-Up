@@ -25,11 +25,16 @@
         <div class="absolute -right-16 -top-16 w-80 h-80 bg-brand-600/15 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-6">
-            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-ink-800 border border-brand-500/40 p-2 shrink-0 flex items-center justify-center shadow-card">
-                <span class="font-display font-black text-2xl text-brand-400 uppercase tracking-wider text-center">
-                    <?= esc(substr($game['name'], 0, 3)) ?>
-                </span>
-            </div>
+            <?php $gameImage = $game['image'] ?? $game['icon'] ?? null; ?>
+            <?php if (! empty($gameImage)): ?>
+                <img src="<?= esc($gameImage) ?>" alt="<?= esc($game['name']) ?>" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover bg-ink-800 border border-brand-500/40 p-1 shrink-0 shadow-card">
+            <?php else: ?>
+                <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-ink-800 border border-brand-500/40 p-2 shrink-0 flex items-center justify-center shadow-card">
+                    <span class="font-display font-black text-2xl text-brand-400 uppercase tracking-wider text-center">
+                        <?= esc(substr($game['name'], 0, 3)) ?>
+                    </span>
+                </div>
+            <?php endif; ?>
 
             <div class="space-y-1.5 flex-1">
                 <div class="flex flex-wrap items-center gap-2">

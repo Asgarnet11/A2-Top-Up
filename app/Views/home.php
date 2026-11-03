@@ -54,13 +54,18 @@
             <?php foreach ($games as $game): ?>
                 <a href="/game/<?= esc($game['slug']) ?>" class="group block bg-ink-900 border border-white/5 hover:border-brand-500/50 rounded-2xl p-4 transition-all hover:-translate-y-1 hover:shadow-card">
                     <div class="aspect-[3/4] bg-ink-800 rounded-xl mb-3 overflow-hidden relative flex flex-col justify-end p-3 border border-white/5">
-                        <!-- Game Poster Graphic Placeholder -->
-                        <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/40 to-transparent z-10"></div>
-                        <div class="absolute inset-0 bg-gradient-to-br from-brand-900/30 to-ink-900 flex items-center justify-center">
-                            <span class="font-display font-bold text-xl text-text-muted/30 uppercase tracking-widest text-center px-2">
-                                <?= esc($game['publisher'] ?? 'Game') ?>
-                            </span>
-                        </div>
+                        <?php if (! empty($game['image'])): ?>
+                            <img src="<?= esc($game['image']) ?>" alt="<?= esc($game['name']) ?>" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/40 to-transparent z-10"></div>
+                        <?php else: ?>
+                            <!-- Game Poster Graphic Placeholder -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/40 to-transparent z-10"></div>
+                            <div class="absolute inset-0 bg-gradient-to-br from-brand-900/30 to-ink-900 flex items-center justify-center">
+                                <span class="font-display font-bold text-xl text-text-muted/30 uppercase tracking-widest text-center px-2">
+                                    <?= esc($game['publisher'] ?? 'Game') ?>
+                                </span>
+                            </div>
+                        <?php endif; ?>
 
                         <?php if ($game['is_popular']): ?>
                             <span class="absolute top-2.5 right-2.5 z-20 px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-500 text-white uppercase tracking-wider shadow">

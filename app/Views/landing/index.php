@@ -11,6 +11,38 @@
         'categories' => $categories,
     ]) ?>
 
+    <!-- 3b. Promotional Banners Showcase -->
+    <?php if (! empty($banners)): ?>
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <?php foreach ($banners as $banner): ?>
+                    <a href="<?= esc($banner['target_url'] ?: '/game') ?>" class="group block relative rounded-2xl overflow-hidden border border-white/5 hover:border-brand-500/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-card min-h-[160px] bg-ink-900">
+                        <?php if (! empty($banner['image'])): ?>
+                            <img src="<?= esc($banner['image']) ?>" alt="<?= esc($banner['title']) ?>" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/70 to-ink-950/20"></div>
+                        <?php else: ?>
+                            <div class="absolute inset-0 bg-gradient-to-br from-brand-900/30 via-ink-900 to-ink-950"></div>
+                        <?php endif; ?>
+
+                        <div class="relative z-10 p-5 flex flex-col justify-between h-full min-h-[160px]">
+                            <span class="inline-block px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-brand-500 text-white w-fit shadow">
+                                <?= esc($banner['badge'] ?: 'Promo') ?>
+                            </span>
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-text-strong uppercase tracking-wide group-hover:text-brand-400 transition-colors line-clamp-1">
+                                    <?= esc($banner['title']) ?>
+                                </h3>
+                                <?php if (! empty($banner['subtitle'])): ?>
+                                    <p class="text-xs text-text-muted line-clamp-1 mt-0.5"><?= esc($banner['subtitle']) ?></p>
+                                <?php endif; ?>
+                            </div>
+                        </div>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+        </section>
+    <?php endif; ?>
+
     <!-- 4. Four Value Cards -->
     <?= view('landing/sections/features', [
         'features' => $features,

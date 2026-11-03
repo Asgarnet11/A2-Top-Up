@@ -54,49 +54,65 @@
             </div>
         </div>
 
-        <!-- Right Side Promo Card (Referencing the Season Card on Reference Image) -->
+        <!-- Right Side Promo Card (Dynamic Promotional Banner) -->
         <div class="lg:col-span-4 flex justify-center lg:justify-end">
-            <div class="relative w-full max-w-sm">
+            <div class="relative w-full max-w-sm" x-data="{
+                active: 0,
+                banners: <?= esc(json_encode(! empty($banners) ? array_values($banners) : [
+                    [
+                        'badge'      => 'Event Musim Baru',
+                        'title'      => 'Mobile Legends Season Pass',
+                        'subtitle'   => 'Dapatkan Weekly Diamond Pass termurah dengan pengiriman instan langsung ke akun.',
+                        'image'      => null,
+                        'target_url' => '/game/mobile-legends',
+                    ]
+                ]), 'html') ?>,
+                init() {
+                    if (this.banners.length > 1) {
+                        setInterval(() => {
+                            this.active = (this.active + 1) % this.banners.length;
+                        }, 5000);
+                    }
+                }
+            }">
                 <!-- Red Corner Accents -->
-                <div class="absolute -top-2 -left-2 w-6 h-6 border-t-2 border-l-2 border-brand-500 z-20"></div>
-                <div class="absolute -bottom-2 -right-2 w-6 h-6 border-b-2 border-r-2 border-brand-500 z-20"></div>
+                <div class="absolute -top-2 -left-2 w-6 h-6 border-t-2 border-l-2 border-brand-500 z-30 pointer-events-none"></div>
+                <div class="absolute -bottom-2 -right-2 w-6 h-6 border-b-2 border-r-2 border-brand-500 z-30 pointer-events-none"></div>
 
-                <div class="cut-corner bg-ink-900/90 border border-brand-600/50 p-6 sm:p-7 shadow-2xl relative overflow-hidden backdrop-blur-sm">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-600/10 rounded-full blur-2xl"></div>
+                <template x-for="(b, idx) in banners" :key="idx">
+                    <div x-show="active === idx" x-transition.opacity.duration.300ms class="cut-corner bg-ink-900/90 border border-brand-600/50 p-6 sm:p-7 shadow-2xl relative overflow-hidden backdrop-blur-sm min-h-[300px] flex flex-col justify-between">
+                        <!-- Background Banner Graphic if set -->
+                        <template x-if="b.image">
+                            <img :src="b.image" :alt="b.title" class="absolute inset-0 w-full h-full object-cover opacity-35">
+                        </template>
+                        <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/85 to-transparent"></div>
 
-                    <div class="relative z-10 space-y-4">
-                        <div class="flex items-center justify-between">
-                            <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-brand-500 text-white">
-                                Event Musim Baru
-                            </span>
-                            <span class="text-xs font-mono font-semibold text-brand-400">
-                                Diskon s/d 20%
-                            </span>
-                        </div>
-
-                        <div>
-                            <h2 class="font-display font-black text-2xl text-text-strong uppercase tracking-tight">
-                                Mobile Legends Season Pass
-                            </h2>
-                            <p class="text-xs text-text-muted mt-1 leading-relaxed">
-                                Dapatkan Weekly Diamond Pass termurah dengan pengiriman instan langsung ke akun.
-                            </p>
-                        </div>
-
-                        <div class="pt-2 border-t border-white/10 flex items-center justify-between">
-                            <div>
-                                <span class="text-[10px] text-text-muted uppercase">Mulai Dari</span>
-                                <div class="font-display font-bold text-lg text-text-strong">
-                                    Rp 29.000
+                        <div class="relative z-10 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-brand-500 text-white" x-text="b.badge || 'PROMO'"></span>
+                                <!-- Pagination dots -->
+                                <div class="flex items-center gap-1.5" x-show="banners.length > 1">
+                                    <template x-for="(item, dotIdx) in banners" :key="dotIdx">
+                                        <button type="button" @click="active = dotIdx" class="w-2 h-2 rounded-full transition-colors cursor-pointer" :class="active === dotIdx ? 'bg-brand-500' : 'bg-white/20'"></button>
+                                    </template>
                                 </div>
                             </div>
-                            <a href="/game/mobile-legends" class="text-xs font-bold uppercase tracking-wider text-brand-400 hover:text-brand-300 flex items-center gap-1 group">
-                                <span>Beli Sekarang</span>
+
+                            <div>
+                                <h2 class="font-display font-black text-2xl text-text-strong uppercase tracking-tight" x-text="b.title"></h2>
+                                <p class="text-xs text-text-muted mt-1 leading-relaxed" x-text="b.subtitle || ''"></p>
+                            </div>
+                        </div>
+
+                        <div class="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between">
+                            <span class="text-xs font-mono font-semibold text-brand-400">Promo Spesial</span>
+                            <a :href="b.target_url || '/game'" class="text-xs font-bold uppercase tracking-wider text-brand-400 hover:text-brand-300 flex items-center gap-1 group">
+                                <span>Lihat Promo</span>
                                 <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
                             </a>
                         </div>
                     </div>
-                </div>
+                </template>
             </div>
         </div>
     </div>
