@@ -17,6 +17,9 @@
     <!-- Tailwind CSS 4 -->
     <link rel="stylesheet" href="/assets/css/app.css?v=<?= file_exists(FCPATH . 'assets/css/app.css') ? filemtime(FCPATH . 'assets/css/app.css') : '1.0' ?>">
 
+    <!-- Alpine.js -->
+    <script src="/assets/js/alpine.min.js" defer></script>
+
     <!-- CSRF Token Meta -->
     <meta name="csrf-token-name" content="<?= csrf_token() ?>">
     <meta name="csrf-hash" content="<?= csrf_hash() ?>">

@@ -13,7 +13,7 @@ $firstGame = $allGames[0] ?? [
     'has_zone' => 1,
     'image'    => null,
 ];
-$gamesJson = json_encode(array_map(static function($g) {
+$gamesJson = json_encode(array_values(array_map(static function($g) {
     return [
         'id'       => (int) $g['id'],
         'name'     => (string) $g['name'],
@@ -21,44 +21,10 @@ $gamesJson = json_encode(array_map(static function($g) {
         'image'    => $g['image'] ?? null,
         'has_zone' => ! empty($g['has_zone']),
     ];
-}, $allGames), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+}, $allGames)), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 ?>
-<section class="relative py-10 sm:py-16 lg:py-20 flex items-center overflow-hidden bg-ink-950 border-b border-white/5" x-data="{
-    selectedGameId: <?= (int) ($firstGame['id'] ?? 1) ?>,
-    selectedGameSlug: '<?= esc($firstGame['slug'] ?? 'mobile-legends', 'js') ?>',
-    selectedGameName: '<?= esc($firstGame['name'] ?? 'Mobile Legends', 'js') ?>',
-    hasZone: <?= ! empty($firstGame['has_zone']) ? 'true' : 'false' ?>,
-    userId: '',
-    zoneId: '',
-    searchQuery: '',
-    dropdownOpen: false,
-    games: <?= $gamesJson ?>,
-    selectGame(g) {
-        this.selectedGameId = g.id;
-        this.selectedGameSlug = g.slug;
-        this.selectedGameName = g.name;
-        this.hasZone = g.has_zone;
-        this.dropdownOpen = false;
-        this.searchQuery = '';
-    },
-    get filteredGames() {
-        if (! this.searchQuery.trim()) return this.games;
-        const q = this.searchQuery.toLowerCase();
-        return this.games.filter(g => g.name.toLowerCase().includes(q));
-    },
-    get selectedGame() {
-        return this.games.find(g => g.id == this.selectedGameId) || this.games[0] || null;
-    },
-    goToCheckout() {
-        if (! this.selectedGameSlug) return;
-        let url = '/game/' + encodeURIComponent(this.selectedGameSlug);
-        let params = [];
-        if (this.userId.trim()) params.push('user_id=' + encodeURIComponent(this.userId.trim()));
-        if (this.hasZone && this.zoneId.trim()) params.push('zone_id=' + encodeURIComponent(this.zoneId.trim()));
-        if (params.length) url += '?' + params.join('&');
-        window.location.href = url;
-    }
-}">
+
+<section class="relative py-10 sm:py-16 lg:py-20 flex items-center overflow-hidden bg-ink-950 border-b border-white/5" x-data="heroQuickTopup()">
     <!-- Red Dynamic Slash Background -->
     <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
         <div class="absolute -top-24 left-1/3 w-96 h-[130%] bg-gradient-to-b from-brand-600/20 via-brand-700/10 to-transparent rotate-[-28deg] blur-2xl"></div>
@@ -116,20 +82,20 @@ $gamesJson = json_encode(array_map(static function($g) {
                     <!-- Step 1: Select Game -->
                     <div class="relative">
                         <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1">1. Pilih Game</label>
-                        <button type="button" @click="dropdownOpen = !dropdownOpen" class="w-full flex items-center justify-between px-3 py-2 bg-ink-950 border border-white/15 rounded-xl text-left text-xs text-text-strong hover:border-brand-500/50 transition-colors">
+                        <button type="button" @click="mobileDropdownOpen = !mobileDropdownOpen" class="w-full flex items-center justify-between px-3 py-2 bg-ink-950 border border-white/15 rounded-xl text-left text-xs text-text-strong hover:border-brand-500/50 transition-colors cursor-pointer">
                             <div class="flex items-center gap-2 truncate">
                                 <template x-if="selectedGame && selectedGame.image">
                                     <img :src="selectedGame.image" :alt="selectedGameName" class="w-6 h-6 rounded-lg object-cover border border-white/10 shrink-0">
                                 </template>
                                 <span class="font-bold truncate" x-text="selectedGameName"></span>
                             </div>
-                            <svg class="w-4 h-4 text-text-muted shrink-0 transition-transform" :class="dropdownOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 text-text-muted shrink-0 transition-transform" :class="mobileDropdownOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
 
                         <!-- Dropdown with Live Search (B3) -->
-                        <div x-show="dropdownOpen" @click.away="dropdownOpen = false" x-transition.opacity.duration.150ms class="absolute z-50 left-0 right-0 mt-1 bg-ink-950 border border-brand-500/40 rounded-xl shadow-2xl p-2 max-h-56 overflow-y-auto space-y-1">
+                        <div x-show="mobileDropdownOpen" @click.away="mobileDropdownOpen = false" x-transition.opacity.duration.150ms class="absolute z-50 left-0 right-0 mt-1 bg-ink-950 border border-brand-500/40 rounded-xl shadow-2xl p-2 max-h-56 overflow-y-auto space-y-1">
                             <input type="text" x-model="searchQuery" placeholder="Cari nama game..." class="w-full px-2.5 py-1.5 bg-ink-900 border border-white/10 rounded-lg text-xs text-text-strong placeholder:text-text-muted/60 focus:outline-none focus:border-brand-500 mb-1">
                             <template x-for="g in filteredGames" :key="g.id">
                                 <button type="button" @click="selectGame(g)" class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-left text-xs hover:bg-brand-500/10 hover:text-brand-300 transition-colors cursor-pointer" :class="selectedGameId === g.id ? 'bg-brand-500/20 text-brand-400 font-bold' : 'text-text-strong'">
@@ -260,7 +226,7 @@ $gamesJson = json_encode(array_map(static function($g) {
                         <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1.5">
                             1. Pilih Game Favorit
                         </label>
-                        <button type="button" @click="dropdownOpen = !dropdownOpen" class="w-full flex items-center justify-between px-3.5 py-2.5 bg-ink-950 border border-white/15 rounded-xl text-left text-xs text-text-strong hover:border-brand-500/50 transition-colors cursor-pointer">
+                        <button type="button" @click="desktopDropdownOpen = !desktopDropdownOpen" class="w-full flex items-center justify-between px-3.5 py-2.5 bg-ink-950 border border-white/15 rounded-xl text-left text-xs text-text-strong hover:border-brand-500/50 transition-colors cursor-pointer">
                             <div class="flex items-center gap-2.5 truncate">
                                 <template x-if="selectedGame && selectedGame.image">
                                     <img :src="selectedGame.image" :alt="selectedGameName" class="w-7 h-7 rounded-lg object-cover border border-white/10 shrink-0">
@@ -270,13 +236,13 @@ $gamesJson = json_encode(array_map(static function($g) {
                                     <div class="text-[10px] font-mono text-text-muted uppercase">Pilihan Aktif</div>
                                 </div>
                             </div>
-                            <svg class="w-4 h-4 text-text-muted shrink-0 transition-transform" :class="dropdownOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 text-text-muted shrink-0 transition-transform" :class="desktopDropdownOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </button>
 
                         <!-- Dropdown list with autocomplete search -->
-                        <div x-show="dropdownOpen" @click.away="dropdownOpen = false" x-transition.opacity.duration.150ms class="absolute z-50 left-0 right-0 mt-1 bg-ink-950 border border-brand-500/40 rounded-xl shadow-2xl p-2.5 max-h-64 overflow-y-auto space-y-1">
+                        <div x-show="desktopDropdownOpen" @click.away="desktopDropdownOpen = false" x-transition.opacity.duration.150ms class="absolute z-50 left-0 right-0 mt-1 bg-ink-950 border border-brand-500/40 rounded-xl shadow-2xl p-2.5 max-h-64 overflow-y-auto space-y-1">
                             <div class="relative mb-2">
                                 <input type="text" x-model="searchQuery" placeholder="Ketik nama game..." class="w-full px-3 py-1.5 pl-8 bg-ink-900 border border-white/15 rounded-lg text-xs text-text-strong placeholder:text-text-muted/60 focus:outline-none focus:border-brand-500">
                                 <svg class="w-3.5 h-3.5 text-text-muted absolute left-2.5 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -332,3 +298,51 @@ $gamesJson = json_encode(array_map(static function($g) {
         </div>
     </div>
 </section>
+
+<script {csp-script-nonce}>
+function initHeroQuickTopup() {
+    if (window.Alpine) {
+        Alpine.data('heroQuickTopup', () => ({
+            selectedGameId: <?= (int) ($firstGame['id'] ?? 1) ?>,
+            selectedGameSlug: <?= json_encode((string) ($firstGame['slug'] ?? 'mobile-legends')) ?>,
+            selectedGameName: <?= json_encode((string) ($firstGame['name'] ?? 'Mobile Legends')) ?>,
+            hasZone: <?= ! empty($firstGame['has_zone']) ? 'true' : 'false' ?>,
+            userId: '',
+            zoneId: '',
+            searchQuery: '',
+            mobileDropdownOpen: false,
+            desktopDropdownOpen: false,
+            games: <?= $gamesJson ?>,
+            selectGame(g) {
+                this.selectedGameId = g.id;
+                this.selectedGameSlug = g.slug;
+                this.selectedGameName = g.name;
+                this.hasZone = g.has_zone;
+                this.mobileDropdownOpen = false;
+                this.desktopDropdownOpen = false;
+                this.searchQuery = '';
+            },
+            get filteredGames() {
+                if (! this.searchQuery || ! this.searchQuery.trim()) return this.games;
+                const q = this.searchQuery.toLowerCase().trim();
+                return this.games.filter(g => g.name.toLowerCase().includes(q));
+            },
+            get selectedGame() {
+                return this.games.find(g => g.id == this.selectedGameId) || this.games[0] || null;
+            },
+            goToCheckout() {
+                if (! this.selectedGameSlug) return;
+                let url = '/game/' + encodeURIComponent(this.selectedGameSlug);
+                let params = [];
+                if (this.userId && this.userId.trim()) params.push('user_id=' + encodeURIComponent(this.userId.trim()));
+                if (this.hasZone && this.zoneId && this.zoneId.trim()) params.push('zone_id=' + encodeURIComponent(this.zoneId.trim()));
+                if (params.length) url += '?' + params.join('&');
+                window.location.href = url;
+            }
+        }));
+    } else {
+        document.addEventListener('alpine:init', initHeroQuickTopup);
+    }
+}
+initHeroQuickTopup();
+</script>
