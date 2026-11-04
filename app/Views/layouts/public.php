@@ -78,7 +78,7 @@ if (! $isBot) {
 
     <!-- Top Navigation Bar (C1, C2, C3) -->
     <header
-        x-data="{ mobileMenuOpen: false, userMenuOpen: false, isScrolled: false }"
+        x-data="{ userMenuOpen: false, isScrolled: false }"
         @scroll.window="isScrolled = (window.pageYOffset > 15)"
         class="sticky top-0 z-50 transition-all duration-200"
         :class="isScrolled ? 'bg-ink-950/95 backdrop-blur-md border-b border-brand-500/20 shadow-lg py-1' : 'bg-ink-950/90 backdrop-blur-md border-b border-white/5 py-2'"
@@ -186,96 +186,6 @@ if (! $isBot) {
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
                     </svg>
                 </a>
-
-                <!-- Mobile Hamburger Button (C1) -->
-                <button
-                    type="button"
-                    @click="mobileMenuOpen = true"
-                    aria-label="Buka Menu Navigasi"
-                    class="md:hidden p-2 rounded-xl text-text-strong bg-white/5 border border-white/10 hover:border-brand-500/50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
-                >
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                    </svg>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Drawer Menu Modal (C1) -->
-        <div x-show="mobileMenuOpen" x-transition.opacity class="fixed inset-0 bg-ink-950/80 backdrop-blur-sm z-50 md:hidden" style="display: none;"></div>
-        <div
-            x-show="mobileMenuOpen"
-            @click.away="mobileMenuOpen = false"
-            x-transition:enter="transition ease-out duration-250 transform"
-            x-transition:enter-start="translate-x-full"
-            x-transition:enter-end="translate-x-0"
-            x-transition:leave="transition ease-in duration-200 transform"
-            x-transition:leave-start="translate-x-0"
-            x-transition:leave-end="translate-x-full"
-            class="fixed inset-y-0 right-0 w-72 max-w-[85vw] bg-ink-900 border-l border-white/10 p-5 z-50 flex flex-col justify-between md:hidden shadow-2xl"
-            style="display: none;"
-        >
-            <div class="space-y-6">
-                <div class="flex items-center justify-between pb-4 border-b border-white/10">
-                    <div class="flex items-center gap-2.5">
-                        <img src="/assets/img/icon.svg" alt="A2 Topup" class="w-7 h-7">
-                        <span class="font-sans font-bold text-lg text-text-strong uppercase tracking-tight">
-                            A2 <span class="text-brand-500">TOPUP</span>
-                        </span>
-                    </div>
-                    <button type="button" @click="mobileMenuOpen = false" aria-label="Tutup Menu" class="p-1.5 rounded-lg text-text-muted hover:text-text-strong cursor-pointer">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                    </button>
-                </div>
-
-                <!-- Navigation List -->
-                <nav class="space-y-1 text-sm font-semibold">
-                    <a href="/" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl <?= $currentPath === '' ? 'bg-brand-500 text-white font-bold' : 'text-text-strong hover:bg-white/5' ?>">
-                        <span>Beranda</span>
-                    </a>
-                    <a href="/game" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl <?= str_starts_with($currentPath, 'game') ? 'bg-brand-500 text-white font-bold' : 'text-text-strong hover:bg-white/5' ?>">
-                        <span>Daftar Game</span>
-                    </a>
-                    <a href="/order/check" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl <?= str_starts_with($currentPath, 'order/check') ? 'bg-brand-500 text-white font-bold' : 'text-text-strong hover:bg-white/5' ?>">
-                        <span>Lacak Pesanan</span>
-                    </a>
-                    <a href="/cara-order" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl <?= str_starts_with($currentPath, 'cara-order') ? 'bg-brand-500 text-white font-bold' : 'text-text-strong hover:bg-white/5' ?>">
-                        <span>Cara Order</span>
-                    </a>
-                    <a href="/faq" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl <?= str_starts_with($currentPath, 'faq') ? 'bg-brand-500 text-white font-bold' : 'text-text-strong hover:bg-white/5' ?>">
-                        <span>Bantuan (FAQ)</span>
-                    </a>
-                    <a href="/kontak" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl <?= str_starts_with($currentPath, 'kontak') ? 'bg-brand-500 text-white font-bold' : 'text-text-strong hover:bg-white/5' ?>">
-                        <span>Kontak CS 24 Jam</span>
-                    </a>
-                </nav>
-            </div>
-
-            <!-- Drawer Bottom Panel -->
-            <div class="pt-4 border-t border-white/10 space-y-2">
-                <?php if ($user): ?>
-                    <div class="px-2 py-1 text-xs text-text-muted">
-                        Masuk sebagai <strong class="text-text-strong"><?= esc($user->username ?? 'Pengguna') ?></strong>
-                    </div>
-                    <a href="/dashboard" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-text-strong">
-                        Buka Dashboard
-                    </a>
-                    <?php if ($isAdmin): ?>
-                        <a href="/admin-cp" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-brand-500/20 border border-brand-500/40 text-xs font-bold text-brand-400">
-                            Panel Admin
-                        </a>
-                    <?php endif; ?>
-                    <a href="/logout" class="block text-center text-xs text-rose-400 py-1">
-                        Keluar Akun
-                    </a>
-                <?php else: ?>
-                    <a href="/login" class="flex items-center justify-center w-full py-2.5 rounded-xl bg-brand-500 text-white font-sans font-bold uppercase tracking-wider text-xs shadow-glow-brand">
-                        Masuk Akun
-                    </a>
-                    <a href="/register" class="flex items-center justify-center w-full py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-text-strong">
-                        Daftar Baru
-                    </a>
-                <?php endif; ?>
             </div>
         </div>
     </header>
