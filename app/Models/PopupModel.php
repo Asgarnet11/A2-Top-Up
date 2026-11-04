@@ -84,3 +84,4 @@ class PopupModel extends Model
         return null;
     }
 }
+

@@ -95,3 +95,4 @@ class CreatePopupsTable extends Migration
         $this->forge->dropTable('popups', true);
     }
 }
+
