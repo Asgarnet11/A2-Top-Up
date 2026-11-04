@@ -12,7 +12,14 @@ $gamesData = array_values(array_map(static function($g) {
     $minPrice = ! empty($g['min_price']) ? (float) $g['min_price'] : null;
     $isPromo = ! empty($g['promo_count']) && (int) $g['promo_count'] > 0;
     $name = (string) $g['name'];
-    $displayName = $g['short_name'] ?? (str_contains($name, ':') ? explode(':', $name)[0] : $name);
+    $shortMap = [
+        'Mobile Legends: Bang Bang'     => 'Mobile Legends',
+        'Honkai: Star Rail'             => 'Honkai: Star Rail',
+        'EA Sports FC Mobile'           => 'FC Mobile',
+        'Arena of Valor'                => 'Arena of Valor',
+        'PlayerUnknown\'s Battlegrounds' => 'PUBG Mobile',
+    ];
+    $displayName = $g['short_name'] ?? ($shortMap[$name] ?? (str_replace(': Bang Bang', '', $name)));
     return [
         'id'          => (int) $g['id'],
         'name'        => $name,
@@ -184,14 +191,14 @@ $gamesJson = json_encode($gamesData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLA
                             ></span>
                         </div>
 
-                        <!-- Content at Bottom -->
-                        <div class="absolute bottom-3.5 inset-x-4 sm:inset-x-5 z-20 text-left">
+                        <!-- Content at Bottom (Padded safely away from 14% skew cut) -->
+                        <div class="absolute bottom-3.5 left-4 right-8 sm:left-4.5 sm:right-9 z-20 text-left">
                             <span class="inline-block text-[10px] uppercase font-mono font-bold tracking-wider text-brand-400 bg-black/70 px-2 py-0.5 rounded border border-brand-500/30 mb-1" x-text="g.category"></span>
                             <h3 class="font-display font-black text-base sm:text-lg text-text-strong uppercase tracking-tight leading-snug group-hover:text-brand-400 transition-colors line-clamp-1" :title="g.name" x-text="g.displayName"></h3>
                             <div class="flex items-center justify-between text-[11px] mt-1 pt-1 border-t border-white/10 font-mono">
                                 <span class="text-text-muted text-[10px] uppercase truncate mr-2" x-text="g.publisher"></span>
                                 <template x-if="g.min_price">
-                                    <span class="font-bold text-brand-400 shrink-0" x-text="'Rp ' + Number(g.min_price).toLocaleString('id-ID')"></span>
+                                    <span class="font-bold text-brand-400 shrink-0 tabular-nums" x-text="'Rp ' + Number(g.min_price).toLocaleString('id-ID')"></span>
                                 </template>
                             </div>
                         </div>

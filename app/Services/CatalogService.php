@@ -78,31 +78,40 @@ class CatalogService
             ],
         ];
 
-        // Promo and News items
+        // Promo and News items with authentic artwork and highlights
+        $gameImagesBySlug = array_column($allGames, 'image', 'slug');
         $news = [
             [
-                'tag'   => 'EVENT',
-                'title' => 'Mobile Legends Season Reset: Promo Diamond Cashback 10%',
-                'date'  => date('d M Y'),
-                'link'  => '/game/mobile-legends',
+                'tag'       => 'EVENT',
+                'title'     => 'Mobile Legends Season Reset: Promo Diamond Cashback 10%',
+                'date'      => date('d M Y'),
+                'link'      => '/game/mobile-legends',
+                'image'     => $gameImagesBySlug['mobile-legends'] ?? '/assets/img/banners/banner-1.webp',
+                'highlight' => 'Cashback 10%',
             ],
             [
-                'tag'   => 'PROMO',
-                'title' => 'Diskon Kilat Free Fire Membership Mingguan Spesial Akhir Pekan',
-                'date'  => date('d M Y'),
-                'link'  => '/game/free-fire',
+                'tag'       => 'PROMO',
+                'title'     => 'Diskon Kilat Free Fire Membership Mingguan Spesial Akhir Pekan',
+                'date'      => date('d M Y'),
+                'link'      => '/game/free-fire',
+                'image'     => $gameImagesBySlug['free-fire'] ?? '/assets/img/banners/banner-2.webp',
+                'highlight' => 'Diskon Kilat',
             ],
             [
-                'tag'   => 'UPDATE',
-                'title' => 'Metode Pembayaran QRIS Dinamis Kini Lebih Cepat Terverifikasi',
-                'date'  => date('d M Y'),
-                'link'  => '/faq',
+                'tag'       => 'UPDATE',
+                'title'     => 'Metode Pembayaran QRIS Dinamis Kini Lebih Cepat Terverifikasi',
+                'date'      => date('d M Y'),
+                'link'      => '/faq',
+                'image'     => '/assets/img/banners/banner-1.webp',
+                'highlight' => 'Sistem Kilat',
             ],
             [
-                'tag'   => 'PROMO',
-                'title' => 'Bonus Welkin Moon Genshin Impact untuk Seluruh Pengguna Baru',
-                'date'  => date('d M Y'),
-                'link'  => '/game/genshin-impact',
+                'tag'       => 'PROMO',
+                'title'     => 'Bonus Welkin Moon Genshin Impact untuk Seluruh Pengguna Baru',
+                'date'      => date('d M Y'),
+                'link'      => '/game/genshin-impact',
+                'image'     => $gameImagesBySlug['genshin-impact'] ?? '/assets/img/banners/banner-3.webp',
+                'highlight' => 'Bonus Welkin',
             ],
         ];
 
