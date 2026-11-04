@@ -340,13 +340,37 @@ $isAdmin = $user && $user->inGroup('owner', 'operator');
                     <p class="text-xs text-text-muted mb-3 leading-relaxed">
                         Transaksi terenkripsi 256-bit dan diawasi oleh gateway resmi berlisensi Bank Indonesia.
                     </p>
-                    <div class="flex flex-wrap gap-2 text-[11px] font-mono font-bold text-text-strong">
-                        <span class="px-2.5 py-1 bg-ink-800 rounded border border-white/10">QRIS</span>
-                        <span class="px-2.5 py-1 bg-ink-800 rounded border border-white/10">BCA VA</span>
-                        <span class="px-2.5 py-1 bg-ink-800 rounded border border-white/10">Mandiri VA</span>
-                        <span class="px-2.5 py-1 bg-ink-800 rounded border border-white/10">BNI VA</span>
-                        <span class="px-2.5 py-1 bg-ink-800 rounded border border-white/10">GoPay</span>
-                        <span class="px-2.5 py-1 bg-ink-800 rounded border border-white/10">DANA</span>
+                    <div class="flex flex-wrap gap-2 items-center">
+                        <span class="h-6 px-1.5 rounded bg-white flex items-center justify-center border border-white/10 shadow-sm" title="QRIS">
+                            <img src="/assets/img/payments/qris.svg" alt="QRIS" class="h-3 w-auto object-contain">
+                        </span>
+                        <span class="h-6 px-1.5 rounded bg-white flex items-center justify-center border border-white/10 shadow-sm" title="BCA Virtual Account">
+                            <img src="/assets/img/payments/bca.svg" alt="BCA" class="h-3 w-auto object-contain">
+                        </span>
+                        <span class="h-6 px-1.5 rounded bg-white flex items-center justify-center border border-white/10 shadow-sm" title="Mandiri Virtual Account">
+                            <img src="/assets/img/payments/mandiri.svg" alt="Mandiri" class="h-3 w-auto object-contain">
+                        </span>
+                        <span class="h-6 px-1.5 rounded bg-white flex items-center justify-center border border-white/10 shadow-sm" title="BNI Virtual Account">
+                            <img src="/assets/img/payments/bni.svg" alt="BNI" class="h-3 w-auto object-contain">
+                        </span>
+                        <span class="h-6 px-1.5 rounded bg-white flex items-center justify-center border border-white/10 shadow-sm" title="BRI Virtual Account">
+                            <img src="/assets/img/payments/bri.svg" alt="BRI" class="h-3 w-auto object-contain">
+                        </span>
+                        <span class="h-6 px-1.5 rounded bg-white flex items-center justify-center border border-white/10 shadow-sm" title="GoPay">
+                            <img src="/assets/img/payments/gopay.svg" alt="GoPay" class="h-3.5 w-auto object-contain">
+                        </span>
+                        <span class="h-6 px-1.5 rounded bg-white flex items-center justify-center border border-white/10 shadow-sm" title="DANA">
+                            <img src="/assets/img/payments/dana.svg" alt="DANA" class="h-3.5 w-auto object-contain">
+                        </span>
+                        <span class="h-6 px-1.5 rounded bg-white flex items-center justify-center border border-white/10 shadow-sm" title="OVO">
+                            <img src="/assets/img/payments/ovo.svg" alt="OVO" class="h-3.5 w-auto object-contain">
+                        </span>
+                        <span class="h-6 px-1.5 rounded bg-white flex items-center justify-center border border-white/10 shadow-sm" title="ShopeePay">
+                            <img src="/assets/img/payments/shopeepay.svg" alt="ShopeePay" class="h-3.5 w-auto object-contain">
+                        </span>
+                        <span class="h-6 px-1.5 rounded bg-white flex items-center justify-center border border-white/10 shadow-sm" title="Visa / Mastercard">
+                            <img src="/assets/img/payments/visa.svg" alt="Visa" class="h-3 w-auto object-contain">
+                        </span>
                     </div>
                 </div>
             </div>
