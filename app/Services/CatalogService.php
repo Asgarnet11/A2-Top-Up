@@ -31,7 +31,7 @@ class CatalogService
     public function getLandingData(): array
     {
         $cache = service('cache');
-        $cacheKey = 'landing_page_data_v3';
+        $cacheKey = 'landing_page_data_v4';
 
         $cached = $cache->get($cacheKey);
         if ($cached !== null && is_array($cached)) {
@@ -39,7 +39,7 @@ class CatalogService
         }
 
         $banners = $this->bannerModel->getActiveBanners('hero');
-        $popularGames = $this->gameModel->getPopularGames(8);
+        $popularGames = $this->gameModel->getPopularGames(12);
         $allGames = $this->gameModel->getActiveGames();
 
         $categories = [

@@ -13,11 +13,16 @@ $gamesData = array_values(array_map(static function($g) {
     $isPromo = ! empty($g['promo_count']) && (int) $g['promo_count'] > 0;
     $name = (string) $g['name'];
     $shortMap = [
-        'Mobile Legends: Bang Bang'     => 'Mobile Legends',
-        'Honkai: Star Rail'             => 'Honkai: Star Rail',
-        'EA Sports FC Mobile'           => 'FC Mobile',
-        'Arena of Valor'                => 'Arena of Valor',
-        'PlayerUnknown\'s Battlegrounds' => 'PUBG Mobile',
+        'Mobile Legends: Bang Bang'          => 'Mobile Legends',
+        'Honkai: Star Rail'                  => 'Honkai: Star Rail',
+        'EA Sports FC Mobile'                => 'FC Mobile',
+        'Arena of Valor'                     => 'Arena of Valor',
+        'PlayerUnknown\'s Battlegrounds'     => 'PUBG Mobile',
+        'Call of Duty: Mobile'               => 'COD Mobile',
+        'Steam Wallet Code IDR'              => 'Steam Wallet',
+        'Google Play Voucher IDR'            => 'Google Play',
+        'PlayStation Network (PSN) Card IDR' => 'PSN Card',
+        'Spotify Premium'                    => 'Spotify',
     ];
     $displayName = $g['short_name'] ?? ($shortMap[$name] ?? (str_replace(': Bang Bang', '', $name)));
     return [
