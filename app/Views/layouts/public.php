@@ -2,6 +2,19 @@
 $currentPath = trim(service('request')->getUri()->getPath(), '/');
 $user = auth()->loggedIn() ? auth()->user() : null;
 $isAdmin = $user && $user->inGroup('owner', 'operator');
+
+$userAgent = service('request')->getUserAgent()->getAgentString();
+$isBot = (bool) preg_match('/(bot|crawl|spider|slurp|facebookexternalhit|whatsapp|googlebot|bingbot|lighthouse)/i', $userAgent);
+
+$activePromoPopup = null;
+if (! $isBot) {
+    try {
+        $popupModel = new \App\Models\PopupModel();
+        $activePromoPopup = $popupModel->getActivePopupForRoute($currentPath);
+    } catch (\Throwable $e) {
+        log_message('error', 'Error fetching active promo popup: ' . $e->getMessage());
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="id" class="dark scroll-smooth">
@@ -448,6 +461,11 @@ $isAdmin = $user && $user->inGroup('owner', 'operator');
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
         </svg>
     </button>
+
+    <!-- Promotional Popup Banner Modal (PRD 4.5) -->
+    <?php if ($activePromoPopup): ?>
+        <?= view('components/promo_modal', ['popup' => $activePromoPopup]) ?>
+    <?php endif; ?>
 
     <?= $this->renderSection('scripts') ?>
 </body>

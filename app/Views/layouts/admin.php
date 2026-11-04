@@ -94,6 +94,14 @@
                     <span>Banner &amp; Promo</span>
                 </a>
 
+                <!-- Pop-up Promo Modal (PRD 4.5) -->
+                <a href="/<?= $adminPath ?>/konten/popup" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all <?= str_starts_with($currentUri, $adminPath . '/konten/popup') ? 'bg-brand-500/15 text-brand-400 font-bold border border-brand-500/30' : 'text-text-muted hover:text-text-strong hover:bg-white/5' ?>">
+                    <svg class="w-4 h-4 shrink-0 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
+                    </svg>
+                    <span>Pop-up Promo</span>
+                </a>
+
                 <!-- FAQs -->
                 <a href="/<?= $adminPath ?>/konten/faq" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all <?= str_starts_with($currentUri, $adminPath . '/konten/faq') ? 'bg-brand-500/15 text-brand-400 font-bold border border-brand-500/30' : 'text-text-muted hover:text-text-strong hover:bg-white/5' ?>">
                     <svg class="w-4 h-4 shrink-0 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">

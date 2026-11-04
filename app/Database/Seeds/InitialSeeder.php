@@ -738,6 +738,29 @@ class InitialSeeder extends Seeder
                 $db->table('faqs')->insert($faq);
             }
         }
+
+        // 6. SEED SAMPLE PROMO POPUP (NON-PRODUCTION ONLY, LABELED "[Contoh]")
+        if (ENVIRONMENT !== 'production') {
+            $hasSamplePopup = $db->table('popups')->like('title', '[Contoh]')->countAllResults();
+            if ($hasSamplePopup === 0) {
+                $db->table('popups')->insert([
+                    'title'         => '[Contoh] Promo Kilat Mobile Legends Weekend Cash',
+                    'image_desktop' => '/assets/img/banners/banner-1.webp',
+                    'image_mobile'  => '/assets/img/banners/banner-1.webp',
+                    'alt_text'      => 'Promo Kilat Mobile Legends Weekend Cash Diskon Spesial',
+                    'target_url'    => '/game/mobile-legends',
+                    'button_text'   => 'Klaim Promo',
+                    'start_at'      => date('Y-m-d H:i:s', strtotime('-1 day')),
+                    'end_at'        => date('Y-m-d H:i:s', strtotime('+30 days')),
+                    'is_active'     => 1,
+                    'priority'      => 10,
+                    'show_on'       => json_encode(['/', '/game']),
+                    'frequency'     => 'once_per_session',
+                    'created_at'    => $now,
+                    'updated_at'    => $now,
+                ]);
+            }
+        }
     }
 
     /**

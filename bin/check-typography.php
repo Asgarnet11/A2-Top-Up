@@ -113,3 +113,4 @@ if (!empty($errors)) {
 
 echo "PASSED: All views adhere to typography & font size constraints (0 violations).\n";
 exit(0);
+

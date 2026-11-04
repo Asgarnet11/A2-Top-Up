@@ -65,3 +65,4 @@ for f in view_files:
         changed_files += 1
 
 print(f'Successfully updated {changed_files} files.')
+

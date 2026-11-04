@@ -101,6 +101,15 @@ $routes->group($adminPath, ['filter' => 'admin_auth'], static function ($routes)
     $routes->get('konten/faq/(:num)/edit', 'Admin\ContentController::editFaq/$1');
     $routes->post('konten/faq/(:num)/edit', 'Admin\ContentController::updateFaq/$1');
     $routes->post('konten/faq/(:num)/delete', 'Admin\ContentController::deleteFaq/$1');
+
+    // Content: Promotional Pop-up Modal (PRD 4.5)
+    $routes->get('konten/popup', 'Admin\ContentController::popups');
+    $routes->get('konten/popup/tambah', 'Admin\ContentController::createPopup');
+    $routes->post('konten/popup/tambah', 'Admin\ContentController::storePopup');
+    $routes->get('konten/popup/(:num)/edit', 'Admin\ContentController::editPopup/$1');
+    $routes->post('konten/popup/(:num)/edit', 'Admin\ContentController::updatePopup/$1');
+    $routes->post('konten/popup/(:num)/delete', 'Admin\ContentController::deletePopup/$1');
+    $routes->post('konten/popup/(:num)/toggle', 'Admin\ContentController::togglePopup/$1');
 });
 
 // Owner-Only Protected Admin Routes
