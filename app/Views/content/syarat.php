@@ -16,7 +16,7 @@
 
     <div class="space-y-8 text-xs sm:text-sm text-text-body leading-relaxed bg-ink-900 border border-white/5 rounded-3xl p-6 sm:p-10">
         <section class="space-y-3">
-            <h2 class="font-display font-bold text-lg uppercase tracking-wide text-text-strong text-brand-400">
+            <h2 class="font-sans font-bold text-lg uppercase tracking-wide text-text-strong text-brand-400">
                 1. Ketentuan Umum
             </h2>
             <p>
@@ -25,7 +25,7 @@
         </section>
 
         <section class="space-y-3">
-            <h2 class="font-display font-bold text-lg uppercase tracking-wide text-text-strong text-brand-400">
+            <h2 class="font-sans font-bold text-lg uppercase tracking-wide text-text-strong text-brand-400">
                 2. Tanggung Jawab Data Akun
             </h2>
             <p>
@@ -34,7 +34,7 @@
         </section>
 
         <section class="space-y-3">
-            <h2 class="font-display font-bold text-lg uppercase tracking-wide text-text-strong text-brand-400">
+            <h2 class="font-sans font-bold text-lg uppercase tracking-wide text-text-strong text-brand-400">
                 3. Pembayaran dan Batas Waktu
             </h2>
             <p>
@@ -43,7 +43,7 @@
         </section>
 
         <section class="space-y-3">
-            <h2 class="font-display font-bold text-lg uppercase tracking-wide text-text-strong text-brand-400">
+            <h2 class="font-sans font-bold text-lg uppercase tracking-wide text-text-strong text-brand-400">
                 4. Kebijakan Pengembalian Dana (Refund)
             </h2>
             <p>
@@ -52,7 +52,7 @@
         </section>
 
         <section class="space-y-3">
-            <h2 class="font-display font-bold text-lg uppercase tracking-wide text-text-strong text-brand-400">
+            <h2 class="font-sans font-bold text-lg uppercase tracking-wide text-text-strong text-brand-400">
                 5. Batasan Tanggung Jawab
             </h2>
             <p>

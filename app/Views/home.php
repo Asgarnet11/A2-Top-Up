@@ -19,7 +19,7 @@
             </p>
 
             <div class="flex flex-wrap items-center gap-4 pt-2">
-                <a href="#games" class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-display font-bold tracking-wider text-base px-6 py-3 uppercase shadow-glow-brand transition-all flex items-center gap-2">
+                <a href="#games" class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-sans font-bold tracking-wider text-base px-6 py-3 uppercase shadow-glow-brand transition-all flex items-center gap-2">
                     <span>Mulai Top Up</span>
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
@@ -68,16 +68,16 @@
                         <?php endif; ?>
 
                         <?php if ($game['is_popular']): ?>
-                            <span class="absolute top-2.5 right-2.5 z-20 px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-500 text-white uppercase tracking-wider shadow">
+                            <span class="absolute top-2.5 right-2.5 z-20 px-2 py-0.5 rounded-full text-xs font-bold bg-brand-500 text-white uppercase tracking-wider shadow">
                                 Populer
                             </span>
                         <?php endif; ?>
 
                         <div class="relative z-20">
-                            <span class="text-[10px] uppercase font-semibold text-brand-400 tracking-wider">
+                            <span class="text-xs uppercase font-semibold text-brand-400 tracking-wider">
                                 <?= esc($game['publisher'] ?? 'Official') ?>
                             </span>
-                            <h3 class="font-display font-bold text-base text-text-strong uppercase tracking-wide group-hover:text-brand-400 transition-colors line-clamp-1">
+                            <h3 class="font-sans font-bold text-base text-text-strong uppercase tracking-wide group-hover:text-brand-400 transition-colors">
                                 <?= esc($game['name']) ?>
                             </h3>
                         </div>

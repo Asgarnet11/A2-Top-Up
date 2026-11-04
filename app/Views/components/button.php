@@ -16,7 +16,7 @@ $class = $class ?? '';
 $href = $href ?? null;
 $disabled = $disabled ?? false;
 
-$baseStyles = "inline-flex items-center justify-center font-display font-bold uppercase tracking-wider transition-all focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-ink-950";
+$baseStyles = "inline-flex items-center justify-center font-sans font-bold uppercase tracking-wider transition-all focus:outline-none focus:ring-2 focus:ring-brand-400 focus:ring-offset-2 focus:ring-offset-ink-950";
 
 $variantStyles = match ($variant) {
     'primary'   => 'cut-corner bg-brand-500 hover:bg-brand-600 text-white shadow-glow-brand px-6 py-3 text-sm sm:text-base hover:translate-y-[-1px]',

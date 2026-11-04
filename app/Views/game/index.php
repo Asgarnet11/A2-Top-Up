@@ -65,7 +65,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                 </svg>
             </div>
-            <h2 class="font-display font-bold text-lg uppercase text-text-strong">Game Tidak Ditemukan</h2>
+            <h2 class="font-sans font-bold text-lg uppercase text-text-strong">Game Tidak Ditemukan</h2>
             <p class="text-xs text-text-muted">
                 Tidak ada hasil untuk kata kunci "<?= esc($search) ?>". Coba gunakan nama game lain atau pilih kategori lain.
             </p>

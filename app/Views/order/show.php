@@ -72,9 +72,9 @@
         <div>
             <nav class="flex items-center gap-2 text-xs text-text-muted mb-1.5" aria-label="Breadcrumb">
                 <a href="<?= base_url() ?>" class="hover:text-brand-400 transition-colors">Beranda</a>
-                <span class="text-white/20">/</span>
+                <span class="text-text-muted">/</span>
                 <a href="<?= base_url('order/check') ?>" class="hover:text-brand-400 transition-colors">Lacak Pesanan</a>
-                <span class="text-white/20">/</span>
+                <span class="text-text-muted">/</span>
                 <span class="text-brand-400 font-mono font-bold"><?= esc($order['invoice_no']) ?></span>
             </nav>
             <div class="flex items-center gap-2 sm:gap-3">
@@ -89,7 +89,7 @@
                     title="Salin Nomor Invoice"
                 >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                    <span x-show="invoiceCopied" x-cloak class="absolute -top-7 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-emerald-500 text-black font-bold text-[10px] font-mono whitespace-nowrap shadow">
+                    <span x-show="invoiceCopied" x-cloak class="absolute -top-7 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded bg-emerald-500 text-black font-bold text-xs font-mono whitespace-nowrap shadow">
                         Tersalin!
                     </span>
                 </button>
@@ -109,7 +109,7 @@
                 <div class="w-7 h-7 sm:w-8 sm:h-8 mx-auto rounded-full bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center border border-emerald-500/40">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                 </div>
-                <div class="font-bold text-text-strong text-[11px] sm:text-xs">Pesanan Dibuat</div>
+                <div class="font-bold text-text-strong text-xs sm:text-xs">Pesanan Dibuat</div>
             </div>
 
             <!-- Step 2: Bayar -->
@@ -122,7 +122,7 @@
                         <span>2</span>
                     <?php endif; ?>
                 </div>
-                <div class="font-bold text-[11px] sm:text-xs <?= $status === 'PENDING_PAYMENT' ? 'text-brand-400' : ($isStep2Done ? 'text-text-strong' : 'text-text-muted') ?>">
+                <div class="font-bold text-xs sm:text-xs <?= $status === 'PENDING_PAYMENT' ? 'text-brand-400' : ($isStep2Done ? 'text-text-strong' : 'text-text-muted') ?>">
                     Pembayaran
                 </div>
             </div>
@@ -139,7 +139,7 @@
                         <span>3</span>
                     <?php endif; ?>
                 </div>
-                <div class="font-bold text-[11px] sm:text-xs <?= $isStep3Active ? 'text-cyan-400' : ($isStep3Done ? 'text-text-strong' : 'text-text-muted') ?>">
+                <div class="font-bold text-xs sm:text-xs <?= $isStep3Active ? 'text-cyan-400' : ($isStep3Done ? 'text-text-strong' : 'text-text-muted') ?>">
                     Fulfillment
                 </div>
             </div>
@@ -153,7 +153,7 @@
                         <span>4</span>
                     <?php endif; ?>
                 </div>
-                <div class="font-bold text-[11px] sm:text-xs <?= $status === 'SUCCESS' ? 'text-emerald-400' : 'text-text-muted' ?>">
+                <div class="font-bold text-xs sm:text-xs <?= $status === 'SUCCESS' ? 'text-emerald-400' : 'text-text-muted' ?>">
                     Selesai
                 </div>
             </div>
@@ -183,7 +183,7 @@
 
             <!-- Auto-polling radar indicator if pending -->
             <template x-if="isPolling">
-                <div class="mt-2.5 inline-flex items-center gap-2 text-[11px] font-mono text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-full border border-cyan-500/20">
+                <div class="mt-2.5 inline-flex items-center gap-2 text-xs font-mono text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-full border border-cyan-500/20">
                     <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
                     <span>Mengecek status pembayaran otomatis real-time...</span>
                 </div>
@@ -198,7 +198,7 @@
             <!-- Order Details Card -->
             <div class="bg-ink-900 border border-white/10 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
                 <div class="flex items-center justify-between border-b border-white/10 pb-4">
-                    <h3 class="text-base font-display font-black uppercase tracking-wider text-text-strong">
+                    <h3 class="text-base font-sans font-black uppercase tracking-wider text-text-strong">
                         Rincian Pesanan
                     </h3>
                     <span class="text-xs font-mono text-text-muted"><?= date('d M Y, H:i', strtotime((string) $order['created_at'])) ?> WIB</span>
@@ -206,34 +206,34 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
                     <div class="space-y-1">
-                        <span class="text-[11px] uppercase tracking-wider text-text-muted font-mono">Judul Game</span>
+                        <span class="text-xs uppercase tracking-wider text-text-muted font-mono">Judul Game</span>
                         <p class="text-text-strong font-bold text-sm sm:text-base"><?= esc($order['game_name']) ?></p>
                     </div>
 
                     <div class="space-y-1">
-                        <span class="text-[11px] uppercase tracking-wider text-text-muted font-mono">Item / Nominal</span>
+                        <span class="text-xs uppercase tracking-wider text-text-muted font-mono">Item / Nominal</span>
                         <p class="text-brand-400 font-bold text-sm sm:text-base"><?= esc($order['product_name']) ?></p>
                     </div>
 
                     <div class="space-y-1">
-                        <span class="text-[11px] uppercase tracking-wider text-text-muted font-mono">ID Akun Tujuan</span>
+                        <span class="text-xs uppercase tracking-wider text-text-muted font-mono">ID Akun Tujuan</span>
                         <p class="text-text-strong font-mono font-bold text-sm"><?= esc($order['customer_no']) ?></p>
                     </div>
 
                     <?php if (! empty($order['zone_id'])): ?>
                     <div class="space-y-1">
-                        <span class="text-[11px] uppercase tracking-wider text-text-muted font-mono">Server / Zone ID</span>
+                        <span class="text-xs uppercase tracking-wider text-text-muted font-mono">Server / Zone ID</span>
                         <p class="text-text-strong font-mono font-bold text-sm"><?= esc($order['zone_id']) ?></p>
                     </div>
                     <?php endif; ?>
 
                     <div class="space-y-1">
-                        <span class="text-[11px] uppercase tracking-wider text-text-muted font-mono">Metode Pembayaran</span>
+                        <span class="text-xs uppercase tracking-wider text-text-muted font-mono">Metode Pembayaran</span>
                         <p class="text-text-strong font-semibold uppercase font-mono"><?= esc($order['payment_method']) ?></p>
                     </div>
 
                     <div class="space-y-1">
-                        <span class="text-[11px] uppercase tracking-wider text-text-muted font-mono">Kontak Pembeli</span>
+                        <span class="text-xs uppercase tracking-wider text-text-muted font-mono">Kontak Pembeli</span>
                         <p class="text-text-strong font-mono"><?= esc($order['contact']) ?></p>
                     </div>
                 </div>
@@ -242,22 +242,22 @@
                 <div class="border-t border-white/10 pt-4 space-y-2 text-xs">
                     <div class="flex justify-between text-text-muted">
                         <span>Harga Produk</span>
-                        <span class="font-mono">Rp <?= number_format((float) $order['sell_price'], 0, ',', '.') ?></span>
+                        <span class="font-mono tabular-nums">Rp <?= number_format((float) $order['sell_price'], 0, ',', '.') ?></span>
                     </div>
                     <div class="flex justify-between text-text-muted">
                         <span>Biaya Layanan Payment</span>
-                        <span class="font-mono">Rp <?= number_format((float) $order['fee'], 0, ',', '.') ?></span>
+                        <span class="font-mono tabular-nums">Rp <?= number_format((float) $order['fee'], 0, ',', '.') ?></span>
                     </div>
                     <div class="flex justify-between text-text-strong font-bold text-sm pt-2 border-t border-white/5">
                         <span>Total Pembayaran</span>
-                        <span class="text-brand-400 text-base font-display font-black tabular-nums">Rp <?= number_format((float) $order['total'], 0, ',', '.') ?></span>
+                        <span class="text-brand-400 text-base font-sans font-black tabular-nums">Rp <?= number_format((float) $order['total'], 0, ',', '.') ?></span>
                     </div>
                 </div>
             </div>
 
             <!-- Status Transition History Timeline -->
             <div class="bg-ink-900 border border-white/10 rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
-                <h3 class="text-base font-display font-black uppercase tracking-wider text-text-strong border-b border-white/10 pb-3">
+                <h3 class="text-base font-sans font-black uppercase tracking-wider text-text-strong border-b border-white/10 pb-3">
                     Riwayat Transaksi
                 </h3>
 
@@ -271,9 +271,9 @@
                                 <div class="space-y-0.5">
                                     <div class="flex items-center gap-2">
                                         <span class="text-xs font-bold text-text-strong font-mono uppercase"><?= esc($log['new_status']) ?></span>
-                                        <span class="text-[11px] text-text-muted font-mono">&bull; <?= esc($log['source']) ?></span>
+                                        <span class="text-xs text-text-muted font-mono">&bull; <?= esc($log['source']) ?></span>
                                     </div>
-                                    <p class="text-[11px] text-text-muted font-mono"><?= date('d M Y, H:i:s', strtotime((string) $log['created_at'])) ?> WIB</p>
+                                    <p class="text-xs text-text-muted font-mono"><?= date('d M Y, H:i:s', strtotime((string) $log['created_at'])) ?> WIB</p>
                                 </div>
                             </div>
                         <?php endforeach; ?>
@@ -292,7 +292,7 @@
 
                     <!-- Expiry Timer Countdown -->
                     <div class="p-3 rounded-xl bg-ink-950 border border-white/10 text-center space-y-1">
-                        <span class="text-[10px] font-mono uppercase tracking-wider text-text-muted">Batas Waktu Pembayaran</span>
+                        <span class="text-xs font-mono uppercase tracking-wider text-text-muted">Batas Waktu Pembayaran</span>
                         <div class="font-mono font-bold text-base text-brand-400" x-text="countdownText">
                             23:59:59
                         </div>
@@ -300,14 +300,14 @@
 
                     <!-- Nominal Amount with Copy Button -->
                     <div class="p-4 rounded-xl bg-ink-950 border border-white/10 text-center space-y-1 relative">
-                        <span class="text-[11px] uppercase text-text-muted font-mono block">Total Nominal Transfer</span>
+                        <span class="text-xs uppercase text-text-muted font-mono block">Total Nominal Transfer</span>
                         <div class="text-2xl font-display font-black text-brand-400 tabular-nums">
                             Rp <?= number_format((float) $order['total'], 0, ',', '.') ?>
                         </div>
                         <button
                             type="button"
                             @click="copyText('<?= (int) $order['total'] ?>', 'amountCopied')"
-                            class="text-[10px] font-mono text-text-muted hover:text-white inline-flex items-center gap-1 mt-1 cursor-pointer transition-colors"
+                            class="text-xs font-mono text-text-muted hover:text-white inline-flex items-center gap-1 mt-1 cursor-pointer transition-colors"
                         >
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                             <span x-text="amountCopied ? 'Nominal Tersalin!' : 'Salin Nominal'">Salin Nominal</span>
@@ -319,7 +319,7 @@
                         <a
                             href="<?= esc($payment['snap_redirect_url']) ?>"
                             target="_blank"
-                            class="cut-corner w-full block py-3.5 px-4 bg-brand-500 hover:bg-brand-600 text-white font-display font-bold rounded-xl text-center shadow-glow-brand transition-all text-sm uppercase tracking-wider cursor-pointer"
+                            class="cut-corner w-full block py-3.5 px-4 bg-brand-500 hover:bg-brand-600 text-white font-sans font-bold rounded-xl text-center shadow-glow-brand transition-all text-sm uppercase tracking-wider cursor-pointer"
                         >
                             Bayar Sekarang &rarr;
                         </a>
@@ -328,7 +328,7 @@
                     <!-- Local Testing Simulation Trigger (if Fake gateway) -->
                     <?php if (($payment['gateway'] ?? '') === 'fake'): ?>
                         <div class="pt-4 border-t border-white/10 space-y-2">
-                            <span class="text-[11px] font-mono uppercase tracking-wider text-amber-400 block font-bold">Simulator Pengujian Sandbox</span>
+                            <span class="text-xs font-mono uppercase tracking-wider text-amber-400 block font-bold">Simulator Pengujian Sandbox</span>
                             <form action="<?= base_url('webhook/midtrans') ?>" method="post" class="space-y-2" onsubmit="setTimeout(() => window.location.reload(), 600)">
                                 <input type="hidden" name="order_id" value="<?= esc($order['invoice_no']) ?>">
                                 <input type="hidden" name="status_code" value="200">

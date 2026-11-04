@@ -55,7 +55,7 @@
                                         <?php if (! empty($imgUrl)): ?>
                                             <img src="<?= esc($imgUrl) ?>" alt="<?= esc($game['name']) ?>" class="w-9 h-9 rounded-xl object-cover bg-surface-base border border-white/10 shrink-0">
                                         <?php else: ?>
-                                            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-ink-800 text-white flex items-center justify-center font-display font-bold text-xs shrink-0 border border-white/10">
+                                            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-ink-800 text-white flex items-center justify-center font-sans font-bold text-xs shrink-0 border border-white/10">
                                                 <?= esc(strtoupper(substr($game['name'] ?? 'G', 0, 2))) ?>
                                             </div>
                                         <?php endif; ?>
@@ -63,27 +63,27 @@
                                             <div class="font-bold text-text-strong flex items-center gap-2">
                                                 <span><?= esc($game['name']) ?></span>
                                                 <?php if (! empty($game['is_popular'])): ?>
-                                                    <span class="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 text-[9px] font-mono uppercase">Populer</span>
+                                                    <span class="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs font-mono uppercase">Populer</span>
                                                 <?php endif; ?>
                                             </div>
-                                            <div class="text-[11px] text-text-muted font-mono"><?= esc($game['slug']) ?></div>
+                                            <div class="text-xs text-text-muted font-mono"><?= esc($game['slug']) ?></div>
                                         </div>
                                     </div>
                                 </td>
                                 <td class="py-3.5 px-4 text-text-muted">
                                     <?= esc($game['category']) ?>
                                 </td>
-                                <td class="py-3.5 px-4 text-[11px] text-text-muted">
+                                <td class="py-3.5 px-4 text-xs text-text-muted">
                                     <div><?= esc($game['user_id_label']) ?></div>
                                     <?php if (! empty($game['has_zone']) || ! empty($game['has_zone_id'])): ?>
-                                        <div class="text-brand-400 font-mono text-[10px]">+ <?= esc($game['zone_label'] ?? 'Server / Zone ID') ?></div>
+                                        <div class="text-brand-400 font-mono text-xs">+ <?= esc($game['zone_label'] ?? 'Server / Zone ID') ?></div>
                                     <?php endif; ?>
                                 </td>
                                 <td class="py-3.5 px-4 font-mono font-semibold text-text-strong">
                                     <?= (int) $game['product_count'] ?> item
                                 </td>
                                 <td class="py-3.5 px-4">
-                                    <span class="inline-block px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-semibold <?= $game['status'] === 'active' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : 'bg-rose-500/10 text-rose-400 border-rose-500/30' ?>">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full border text-xs font-mono font-semibold <?= $game['status'] === 'active' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : 'bg-rose-500/10 text-rose-400 border-rose-500/30' ?>">
                                         <?= strtoupper(esc($game['status'])) ?>
                                     </span>
                                 </td>

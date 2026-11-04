@@ -49,7 +49,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                     <!-- Base Price -->
                     <div>
-                        <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1">Harga Modal (Rp) *</label>
+                        <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1">Harga Modal (Rp) *</label>
                         <input type="number" id="base_price" name="base_price" step="0.01" min="0" value="<?= old('base_price', $product['base_price'] ?? 0) ?>" required
                             class="w-full px-3 py-2 bg-surface-card border border-white/10 rounded-xl text-xs font-mono text-text-strong focus:outline-none focus:border-brand-500"
                             oninput="recalculateSellPrice()">
@@ -57,7 +57,7 @@
 
                     <!-- Margin Type -->
                     <div>
-                        <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1">Tipe Margin</label>
+                        <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1">Tipe Margin</label>
                         <select id="margin_type" name="margin_type" class="w-full px-3 py-2 bg-surface-card border border-white/10 rounded-xl text-xs text-text-strong focus:outline-none focus:border-brand-500"
                             onchange="recalculateSellPrice()">
                             <option value="percentage" <?= old('margin_type', $product['margin_type'] ?? 'percentage') === 'percentage' ? 'selected' : '' ?>>Persentase (%)</option>
@@ -67,7 +67,7 @@
 
                     <!-- Margin Value -->
                     <div>
-                        <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1">Nilai Margin *</label>
+                        <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1">Nilai Margin *</label>
                         <input type="number" id="margin_value" name="margin_value" step="0.01" value="<?= old('margin_value', $product['margin_value'] ?? 5) ?>" required
                             class="w-full px-3 py-2 bg-surface-card border border-white/10 rounded-xl text-xs font-mono text-text-strong focus:outline-none focus:border-brand-500"
                             oninput="recalculateSellPrice()">
@@ -78,7 +78,7 @@
                 <div class="p-3 bg-surface-dark border border-white/5 rounded-xl flex items-center justify-between text-xs">
                     <div>
                         <span class="text-text-muted">Estimasi Harga Jual:</span>
-                        <span id="preview_sell_price" class="font-mono font-bold text-emerald-400 text-sm ml-1">Rp 0</span>
+                        <span id="preview_sell_price" class="font-mono font-bold text-emerald-400 text-sm ml-1 tabular-nums">Rp 0</span>
                     </div>
                     <div id="preview_margin_guard_status">
                         <!-- Filled by JS -->
@@ -137,10 +137,10 @@ function recalculateSellPrice() {
 
     const statusEl = document.getElementById('preview_margin_guard_status');
     if (sell < base) {
-        statusEl.innerHTML = '<span class="text-rose-400 font-mono text-[11px] font-bold">⚠️ MARGIN NEGATIF! Akan otomatis dinonaktifkan</span>';
+        statusEl.innerHTML = '<span class="text-rose-400 font-mono text-xs font-bold">⚠️ MARGIN NEGATIF! Akan otomatis dinonaktifkan</span>';
     } else {
         const profit = sell - base;
-        statusEl.innerHTML = '<span class="text-emerald-400 font-mono text-[11px] font-semibold">+Rp ' + profit.toLocaleString('id-ID') + ' margin laba</span>';
+        statusEl.innerHTML = '<span class="text-emerald-400 font-mono text-xs font-semibold tabular-nums">+Rp ' + profit.toLocaleString('id-ID') + ' margin laba</span>';
     }
 }
 document.addEventListener('DOMContentLoaded', recalculateSellPrice);

@@ -18,7 +18,7 @@
             <!-- Section 1: Emergency Kill-Switches -->
             <div class="space-y-4">
                 <div class="border-b border-white/5 pb-2">
-                    <h2 class="font-display font-bold text-base text-rose-400 uppercase tracking-wide flex items-center gap-2">
+                    <h2 class="font-sans font-bold text-base text-rose-400 uppercase tracking-wide flex items-center gap-2">
                         <svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                         </svg>
@@ -33,7 +33,7 @@
                 <div class="p-4 bg-surface-base rounded-2xl border border-white/5 flex items-start justify-between gap-4">
                     <div>
                         <div class="text-xs font-semibold text-text-strong">Matikan Checkout Publik Secara Global</div>
-                        <div class="text-[11px] text-text-muted mt-0.5 leading-relaxed">
+                        <div class="text-xs text-text-muted mt-0.5 leading-relaxed">
                             Bila diaktifkan, endpoint pemesanan <code class="font-mono text-brand-400">POST /order</code> akan mengembalikan HTTP 503 Service Unavailable dan menolak semua pesanan baru dari publik.
                         </div>
                     </div>
@@ -47,7 +47,7 @@
                 <div class="p-4 bg-surface-base rounded-2xl border border-white/5 flex items-start justify-between gap-4">
                     <div>
                         <div class="text-xs font-semibold text-text-strong">Matikan Pengiriman Otomatis ke Provider (Digiflazz)</div>
-                        <div class="text-[11px] text-text-muted mt-0.5 leading-relaxed">
+                        <div class="text-xs text-text-muted mt-0.5 leading-relaxed">
                             Bila diaktifkan, pembayaran tetap diterima tetapi pesanan ditahan pada status <code class="font-mono text-cyan-400">PAID</code> dan tidak dikirim ke Digiflazz sampai saklar dimatikan atau diproses manual.
                         </div>
                     </div>
@@ -61,7 +61,7 @@
             <!-- Section 2: Alert Thresholds -->
             <div class="space-y-4 pt-4 border-t border-white/5">
                 <div class="border-b border-white/5 pb-2">
-                    <h2 class="font-display font-bold text-base text-text-strong uppercase tracking-wide">
+                    <h2 class="font-sans font-bold text-base text-text-strong uppercase tracking-wide">
                         Ambang Batas Peringatan Saldo
                     </h2>
                 </div>
@@ -72,7 +72,7 @@
                     </label>
                     <input type="number" step="1000" name="low_balance_threshold" value="<?= (float) $lowBalanceThreshold ?>" required
                         class="w-full px-3.5 py-2.5 bg-surface-base border border-white/10 rounded-xl text-xs font-mono text-text-strong focus:outline-none focus:border-brand-500">
-                    <p class="text-[11px] text-text-muted mt-1">
+                    <p class="text-xs text-text-muted mt-1">
                         Cron job <code class="font-mono text-brand-400">a2:check-balance</code> akan mengirim alert jika saldo provider berada di bawah nominal ini.
                     </p>
                 </div>

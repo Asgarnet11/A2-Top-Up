@@ -10,7 +10,7 @@
         <div class="text-center max-w-xl mx-auto mb-8">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/30 mb-2">
                 <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
-                <span class="font-display font-bold uppercase tracking-widest text-[11px] text-brand-400">
+                <span class="font-sans font-bold uppercase tracking-widest text-xs text-brand-400">
                     Status Real-Time
                 </span>
             </div>
@@ -35,7 +35,7 @@
                         name="invoice_no"
                         required
                         placeholder="Contoh: INV20261103..."
-                        class="w-full px-4 py-3 bg-ink-950 border border-white/15 rounded-xl text-xs sm:text-sm text-text-strong placeholder:text-text-muted/50 focus:outline-none focus:border-brand-500 font-mono focus:ring-1 focus:ring-brand-500 transition-colors"
+                        class="w-full px-4 py-3 bg-ink-950 border border-white/15 rounded-xl text-xs sm:text-sm text-text-strong placeholder:text-text-muted focus:outline-none focus:border-brand-500 font-mono focus:ring-1 focus:ring-brand-500 transition-colors"
                     >
                 </div>
                 <div>
@@ -47,7 +47,7 @@
                         name="contact"
                         required
                         placeholder="Contoh: 081234567890"
-                        class="w-full px-4 py-3 bg-ink-950 border border-white/15 rounded-xl text-xs sm:text-sm text-text-strong placeholder:text-text-muted/50 focus:outline-none focus:border-brand-500 font-mono focus:ring-1 focus:ring-brand-500 transition-colors"
+                        class="w-full px-4 py-3 bg-ink-950 border border-white/15 rounded-xl text-xs sm:text-sm text-text-strong placeholder:text-text-muted focus:outline-none focus:border-brand-500 font-mono focus:ring-1 focus:ring-brand-500 transition-colors"
                     >
                 </div>
             </div>
@@ -55,7 +55,7 @@
             <div class="pt-2">
                 <button
                     type="submit"
-                    class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-display font-bold uppercase tracking-wider text-xs sm:text-sm py-3.5 w-full shadow-glow-brand transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-sans font-bold uppercase tracking-wider text-xs sm:text-sm py-3.5 w-full shadow-glow-brand transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -65,7 +65,7 @@
             </div>
         </form>
 
-        <p class="text-[11px] text-text-muted/70 text-center mt-4 font-mono">
+        <p class="text-xs text-text-muted/70 text-center mt-4 font-mono">
             Sistem memverifikasi status pembayaran dan pengiriman secara otomatis setiap 5 detik.
         </p>
     </div>

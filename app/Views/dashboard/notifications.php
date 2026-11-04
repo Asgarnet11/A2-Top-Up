@@ -25,10 +25,10 @@
                 ?>
                 <div class="glass p-5 rounded-2xl border-l-4 <?= $theme['border'] ?> space-y-2 hover:bg-white/5 transition-all">
                     <div class="flex items-center justify-between gap-3">
-                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider <?= $theme['badge'] ?>">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider <?= $theme['badge'] ?>">
                             <?= esc($status) ?>
                         </span>
-                        <span class="text-[11px] text-text-muted font-mono">
+                        <span class="text-xs text-text-muted font-mono">
                             <?= date('d M Y, H:i', strtotime((string)$n['created_at'])) ?> WIB
                         </span>
                     </div>

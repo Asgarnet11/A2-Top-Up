@@ -60,21 +60,21 @@
                                     <div class="flex items-center gap-2">
                                         <span><?= esc($p['name']) ?></span>
                                         <?php if (! empty($p['is_promo'])): ?>
-                                            <span class="px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-400 border border-rose-500/20 text-[9px] font-mono uppercase">Promo</span>
+                                            <span class="px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-400 border border-rose-500/20 text-xs font-mono uppercase">Promo</span>
                                         <?php endif; ?>
                                     </div>
                                 </td>
-                                <td class="py-3.5 px-4 font-mono text-[11px] text-brand-400">
+                                <td class="py-3.5 px-4 font-mono text-xs text-brand-400">
                                     <?= esc($p['provider_sku']) ?>
                                 </td>
                                 <td class="py-3.5 px-4 font-mono text-text-muted">
                                     Rp <?= number_format($base, 0, ',', '.') ?>
                                 </td>
-                                <td class="py-3.5 px-4 font-mono text-[11px]">
+                                <td class="py-3.5 px-4 font-mono text-xs">
                                     <?php if ($p['margin_type'] === 'percentage'): ?>
                                         <span class="text-cyan-400">+<?= (float) $p['margin_value'] ?>%</span>
                                     <?php else: ?>
-                                        <span class="text-cyan-400">+Rp <?= number_format((float) $p['margin_value'], 0, ',', '.') ?></span>
+                                        <span class="text-cyan-400 tabular-nums">+Rp <?= number_format((float) $p['margin_value'], 0, ',', '.') ?></span>
                                     <?php endif; ?>
                                 </td>
                                 <td class="py-3.5 px-4 font-mono font-bold text-text-strong">
@@ -82,9 +82,9 @@
                                 </td>
                                 <td class="py-3.5 px-4 font-mono font-semibold">
                                     <?php if ($isNegativeMargin): ?>
-                                        <span class="text-rose-400">Rp <?= number_format($marginRp, 0, ',', '.') ?> (MINUS!)</span>
+                                        <span class="text-rose-400 tabular-nums">Rp <?= number_format($marginRp, 0, ',', '.') ?> (MINUS!)</span>
                                     <?php else: ?>
-                                        <span class="text-emerald-400">+Rp <?= number_format($marginRp, 0, ',', '.') ?></span>
+                                        <span class="text-emerald-400 tabular-nums">+Rp <?= number_format($marginRp, 0, ',', '.') ?></span>
                                     <?php endif; ?>
                                 </td>
                                 <td class="py-3.5 px-4">
@@ -95,7 +95,7 @@
                                             default => 'bg-rose-500/10 text-rose-400 border-rose-500/30',
                                         };
                                     ?>
-                                    <span class="inline-block px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-semibold <?= $statusClass ?>">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full border text-xs font-mono font-semibold <?= $statusClass ?>">
                                         <?= strtoupper(esc($p['status'])) ?>
                                     </span>
                                 </td>

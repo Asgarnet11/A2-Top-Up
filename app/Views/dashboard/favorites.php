@@ -31,7 +31,7 @@
 
     <!-- Form: Add Saved Game Account -->
     <div class="glass p-6 sm:p-8 rounded-3xl border border-white/10 space-y-5 shadow-card">
-        <h3 class="font-display font-bold text-base uppercase tracking-wider text-text-strong flex items-center gap-2">
+        <h3 class="font-sans font-bold text-base uppercase tracking-wider text-text-strong flex items-center gap-2">
             <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
             </svg>
@@ -105,7 +105,7 @@
             <div class="sm:col-span-2 pt-2">
                 <button
                     type="submit"
-                    class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-display font-bold tracking-wider text-sm px-6 py-3 uppercase shadow-glow-brand transition-all"
+                    class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-sans font-bold tracking-wider text-sm px-6 py-3 uppercase shadow-glow-brand transition-all"
                 >
                     Simpan Akun
                 </button>
@@ -115,7 +115,7 @@
 
     <!-- Saved Accounts List -->
     <div class="space-y-4">
-        <h3 class="font-display font-bold text-base uppercase tracking-wider text-text-strong">
+        <h3 class="font-sans font-bold text-base uppercase tracking-wider text-text-strong">
             Daftar ID Tersimpan
         </h3>
 
@@ -125,7 +125,7 @@
                     <div class="glass p-5 rounded-2xl border border-white/10 space-y-3 relative group">
                         <div class="flex items-start justify-between gap-3">
                             <div>
-                                <span class="text-[10px] uppercase font-bold text-brand-400 tracking-wider block">
+                                <span class="text-xs uppercase font-bold text-brand-400 tracking-wider block">
                                     <?= esc($acc['game_name']) ?>
                                 </span>
                                 <h4 class="text-base font-bold text-white font-mono">
@@ -155,7 +155,7 @@
                         </div>
 
                         <div class="pt-2 border-t border-white/5 flex justify-between items-center text-xs">
-                            <span class="text-text-muted/60 text-[11px]">Tersimpan: <?= date('d M Y', strtotime((string)$acc['created_at'])) ?></span>
+                            <span class="text-text-muted text-xs">Tersimpan: <?= date('d M Y', strtotime((string)$acc['created_at'])) ?></span>
                             <a href="/game/<?= esc($acc['game_slug']) ?>" class="font-bold text-brand-400 hover:underline">
                                 Top Up Game Ini &rarr;
                             </a>
@@ -166,7 +166,7 @@
         <?php else: ?>
             <div class="glass p-8 rounded-2xl text-center space-y-2">
                 <p class="text-xs text-text-muted">Belum ada ID game yang tersimpan.</p>
-                <p class="text-[11px] text-text-muted/60">Gunakan form di atas untuk menyimpan ID game favoritmu.</p>
+                <p class="text-xs text-text-muted">Gunakan form di atas untuk menyimpan ID game favoritmu.</p>
             </div>
         <?php endif; ?>
     </div>

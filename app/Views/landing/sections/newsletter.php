@@ -8,7 +8,7 @@
             <div class="lg:col-span-6 space-y-2">
                 <div class="flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full bg-brand-500"></span>
-                    <span class="font-display font-bold uppercase tracking-wider text-xs text-brand-400">
+                    <span class="font-sans font-bold uppercase tracking-wider text-xs text-brand-400">
                         Notifikasi Promo &amp; Diskon
                     </span>
                 </div>
@@ -28,13 +28,13 @@
                         type="email"
                         required
                         placeholder="Masukkan alamat email aktif..."
-                        class="flex-1 bg-ink-950 border border-white/15 rounded-xl px-4 py-3 text-xs sm:text-sm text-text-strong placeholder:text-text-muted/60 focus:outline-none focus:border-brand-500 transition-colors"
+                        class="flex-1 bg-ink-950 border border-white/15 rounded-xl px-4 py-3 text-xs sm:text-sm text-text-strong placeholder:text-text-muted focus:outline-none focus:border-brand-500 transition-colors"
                     >
-                    <button type="submit" class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-display font-bold tracking-wider text-xs sm:text-sm px-6 py-3 uppercase shadow-glow-brand transition-all shrink-0 cursor-pointer">
+                    <button type="submit" class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-sans font-bold tracking-wider text-xs sm:text-sm px-6 py-3 uppercase shadow-glow-brand transition-all shrink-0 cursor-pointer">
                         Langganan &rarr;
                     </button>
                 </form>
-                <p class="text-[10px] text-text-muted/60 mt-1.5 font-mono">
+                <p class="text-xs text-text-muted mt-1.5 font-mono">
                     Bebas berhenti berlangganan kapan saja. Privasi email Anda terjamin 100%.
                 </p>
             </div>

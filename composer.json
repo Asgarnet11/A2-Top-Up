@@ -43,6 +43,7 @@
         }
     },
     "scripts": {
-        "test": "phpunit"
+        "test": "phpunit",
+        "check:typography": "php bin/check-typography.php"
     }
 }

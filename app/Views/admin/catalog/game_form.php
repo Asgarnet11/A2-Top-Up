@@ -57,13 +57,13 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1">Label Input User ID *</label>
+                        <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1">Label Input User ID *</label>
                         <input type="text" name="user_id_label" value="<?= old('user_id_label', $game['user_id_label'] ?? 'User ID') ?>" required
                             class="w-full px-3 py-2 bg-surface-card border border-white/10 rounded-xl text-xs text-text-strong focus:outline-none focus:border-brand-500">
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1">Validasi Regex User ID</label>
+                        <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1">Validasi Regex User ID</label>
                         <input type="text" name="rules_regex" value="<?= old('rules_regex', $game['rules_regex'] ?? $game['validation_regex'] ?? '^[0-9]{4,12}$') ?>"
                             class="w-full px-3 py-2 bg-surface-card border border-white/10 rounded-xl text-xs font-mono text-text-strong focus:outline-none focus:border-brand-500">
                     </div>
@@ -71,7 +71,7 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
                     <div>
-                        <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1">Perlu Zone / Server ID?</label>
+                        <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1">Perlu Zone / Server ID?</label>
                         <select name="has_zone" class="w-full px-3 py-2 bg-surface-card border border-white/10 rounded-xl text-xs text-text-strong focus:outline-none focus:border-brand-500">
                             <option value="0" <?= old('has_zone', $game['has_zone'] ?? $game['has_zone_id'] ?? 0) == 0 ? 'selected' : '' ?>>Tidak (Hanya User ID)</option>
                             <option value="1" <?= old('has_zone', $game['has_zone'] ?? $game['has_zone_id'] ?? 0) == 1 ? 'selected' : '' ?>>Ya (Memerlukan Zone/Server ID)</option>
@@ -79,7 +79,7 @@
                     </div>
 
                     <div>
-                        <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1">Label Zone ID</label>
+                        <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1">Label Zone ID</label>
                         <input type="text" name="zone_label" value="<?= old('zone_label', $game['zone_label'] ?? 'Server / Zone ID') ?>"
                             class="w-full px-3 py-2 bg-surface-card border border-white/10 rounded-xl text-xs text-text-strong focus:outline-none focus:border-brand-500">
                     </div>

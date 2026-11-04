@@ -30,26 +30,26 @@
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="glass p-5 rounded-2xl space-y-1">
             <span class="text-xs uppercase tracking-wider text-text-muted">Total Transaksi</span>
-            <div class="font-display font-black text-2xl text-text-strong"><?= number_format($totalOrders) ?></div>
-            <div class="text-[11px] text-text-muted/60">Sepanjang waktu</div>
+            <div class="font-display font-black text-2xl text-text-strong tabular-nums"><?= number_format($totalOrders) ?></div>
+            <div class="text-xs text-text-muted">Sepanjang waktu</div>
         </div>
 
         <div class="glass p-5 rounded-2xl space-y-1">
             <span class="text-xs uppercase tracking-wider text-text-muted">Transaksi Sukses</span>
-            <div class="font-display font-black text-2xl text-emerald-400"><?= number_format($totalSuccess) ?></div>
-            <div class="text-[11px] text-emerald-400/60">Terkonfirmasi otomatis</div>
+            <div class="font-display font-black text-2xl text-emerald-400 tabular-nums"><?= number_format($totalSuccess) ?></div>
+            <div class="text-xs text-emerald-400/60">Terkonfirmasi otomatis</div>
         </div>
 
         <div class="glass p-5 rounded-2xl space-y-1">
             <span class="text-xs uppercase tracking-wider text-text-muted">Total Belanja</span>
-            <div class="font-display font-black text-2xl text-brand-400">Rp <?= number_format($totalSpend, 0, ',', '.') ?></div>
-            <div class="text-[11px] text-text-muted/60">Akumulasi pengisian</div>
+            <div class="font-display font-black text-2xl text-brand-400 tabular-nums">Rp <?= number_format($totalSpend, 0, ',', '.') ?></div>
+            <div class="text-xs text-text-muted">Akumulasi pengisian</div>
         </div>
 
         <div class="glass p-5 rounded-2xl space-y-1">
             <span class="text-xs uppercase tracking-wider text-text-muted">Akun Game Tersimpan</span>
             <div class="font-display font-black text-2xl text-text-strong"><?= number_format($savedAccountsCount) ?></div>
-            <div class="text-[11px] text-text-muted/60">ID siap checkout</div>
+            <div class="text-xs text-text-muted">ID siap checkout</div>
         </div>
     </div>
 
@@ -62,7 +62,7 @@
 
                 <div class="relative z-10 space-y-4 max-w-xl">
                     <div class="flex items-center gap-2">
-                        <span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-brand-500 text-white shadow-glow-brand">
+                        <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-500 text-white shadow-glow-brand">
                             Populer Hari Ini
                         </span>
                         <span class="text-xs text-text-muted font-medium">
@@ -80,7 +80,7 @@
                 </div>
 
                 <div class="relative z-10 pt-6 flex flex-wrap items-center justify-between gap-4">
-                    <a href="/game" class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-display font-bold tracking-wider text-sm px-6 py-3 uppercase shadow-glow-brand transition-all flex items-center gap-2">
+                    <a href="/game" class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-sans font-bold tracking-wider text-sm px-6 py-3 uppercase shadow-glow-brand transition-all flex items-center gap-2">
                         <span>Jelajahi Semua Game</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
@@ -105,7 +105,7 @@
         <!-- Right: Recent Purchases Panel (4 Cols) -->
         <div class="lg:col-span-4 glass rounded-3xl p-6 space-y-5 border border-white/10 shadow-card">
             <div class="flex items-center justify-between border-b border-white/5 pb-4">
-                <h3 class="font-display font-bold text-base uppercase tracking-wider text-text-strong flex items-center gap-2">
+                <h3 class="font-sans font-bold text-base uppercase tracking-wider text-text-strong flex items-center gap-2">
                     <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
@@ -127,7 +127,7 @@
                                 <div class="text-xs text-brand-400 font-medium truncate">
                                     <?= esc($order['product_name']) ?>
                                 </div>
-                                <div class="text-[10px] text-text-muted font-mono">
+                                <div class="text-xs text-text-muted font-mono">
                                     <?= esc($order['invoice_no']) ?>
                                 </div>
                             </div>

@@ -23,7 +23,7 @@
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-2 border-b border-white/10">
         <div>
             <div class="flex items-center gap-2 mb-1">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 font-mono text-[11px] font-semibold uppercase tracking-wider">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 font-mono text-xs font-semibold uppercase tracking-wider">
                     <span class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></span>
                     <span>Pusat Kontrol Operasional</span>
                 </span>
@@ -44,7 +44,7 @@
                 <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
                 <span>Antrean Transaksi</span>
                 <?php if ($pendingCount > 0): ?>
-                    <span class="px-1.5 py-0.2 rounded-full bg-brand-500/20 text-brand-400 font-mono text-[10px] font-bold"><?= $pendingCount ?></span>
+                    <span class="px-1.5 py-0.2 rounded-full bg-brand-500/20 text-brand-400 font-mono text-xs font-bold"><?= $pendingCount ?></span>
                 <?php endif; ?>
             </a>
 
@@ -134,7 +134,7 @@
                     <span class="text-cyan-400 font-semibold">Proteksi Aktif</span>
                 </div>
             </div>
-            <span class="text-[11px] text-text-muted/60">Semua servis beroperasi optimal</span>
+            <span class="text-xs text-text-muted">Semua servis beroperasi optimal</span>
         </div>
     <?php endif; ?>
 
@@ -144,7 +144,7 @@
         <div class="p-5 rounded-2xl bg-[#0d0e15] border border-white/10 space-y-2 hover:border-white/20 transition-colors">
             <div class="flex items-center justify-between text-xs font-mono text-text-muted uppercase">
                 <span>Omzet Hari Ini</span>
-                <span class="text-[10px] text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded">Sukses</span>
+                <span class="text-xs text-emerald-400 font-bold bg-emerald-500/10 px-2 py-0.5 rounded">Sukses</span>
             </div>
             <div class="text-2xl sm:text-3xl font-display font-black text-text-strong tracking-tight tabular-nums">
                 Rp <?= number_format($todayOmzet, 0, ',', '.') ?>
@@ -159,7 +159,7 @@
         <div class="p-5 rounded-2xl bg-[#0d0e15] border border-white/10 space-y-2 hover:border-white/20 transition-colors">
             <div class="flex items-center justify-between text-xs font-mono text-text-muted uppercase">
                 <span>Laba Kotor (Gross)</span>
-                <span class="text-[10px] text-brand-400 font-bold bg-brand-500/10 px-2 py-0.5 rounded">Margin</span>
+                <span class="text-xs text-brand-400 font-bold bg-brand-500/10 px-2 py-0.5 rounded">Margin</span>
             </div>
             <div class="text-2xl sm:text-3xl font-display font-black text-emerald-400 tracking-tight tabular-nums">
                 Rp <?= number_format($todayMargin, 0, ',', '.') ?>
@@ -176,7 +176,7 @@
         <div class="p-5 rounded-2xl bg-[#0d0e15] border border-white/10 space-y-2 hover:border-white/20 transition-colors">
             <div class="flex items-center justify-between text-xs font-mono text-text-muted uppercase">
                 <span>Antrean Berjalan</span>
-                <span class="text-[10px] text-cyan-400 font-bold bg-cyan-500/10 px-2 py-0.5 rounded">Antrean</span>
+                <span class="text-xs text-cyan-400 font-bold bg-cyan-500/10 px-2 py-0.5 rounded">Antrean</span>
             </div>
             <div class="text-2xl sm:text-3xl font-display font-black text-text-strong tracking-tight tabular-nums">
                 <?= $pendingCount ?>
@@ -193,7 +193,7 @@
         <div class="p-5 rounded-2xl bg-[#0d0e15] border border-white/10 space-y-2 hover:border-white/20 transition-colors">
             <div class="flex items-center justify-between text-xs font-mono text-text-muted uppercase">
                 <span>Perlu Tinjauan</span>
-                <span class="text-[10px] <?= $needsReviewCount > 0 ? 'text-amber-400 bg-amber-500/10 animate-pulse' : 'text-emerald-400 bg-emerald-500/10' ?> font-bold px-2 py-0.5 rounded">
+                <span class="text-xs <?= $needsReviewCount > 0 ? 'text-amber-400 bg-amber-500/10 animate-pulse' : 'text-emerald-400 bg-emerald-500/10' ?> font-bold px-2 py-0.5 rounded">
                     <?= $needsReviewCount > 0 ? 'Perlu Aksi' : 'Aman' ?>
                 </span>
             </div>
@@ -215,11 +215,11 @@
             <div>
                 <div class="flex items-center gap-2 mb-0.5">
                     <span class="w-2 h-2 rounded-full bg-brand-500"></span>
-                    <span class="font-display font-bold uppercase tracking-wider text-xs text-brand-400">
+                    <span class="font-sans font-bold uppercase tracking-wider text-xs text-brand-400">
                         Telemetri Performa
                     </span>
                 </div>
-                <h3 class="text-lg sm:text-xl font-display font-black text-text-strong uppercase tracking-tight">
+                <h3 class="text-lg sm:text-xl font-sans font-black text-text-strong uppercase tracking-tight">
                     Tren Transaksi 14 Hari Terakhir
                 </h3>
             </div>
@@ -248,7 +248,7 @@
         <!-- Clean SVG Chart Area -->
         <div class="relative w-full h-64 select-none pt-2">
             <!-- Discrete Faint Gridlines -->
-            <div class="absolute inset-x-0 inset-y-2 flex flex-col justify-between pointer-events-none text-[10px] font-mono text-text-muted/40">
+            <div class="absolute inset-x-0 inset-y-2 flex flex-col justify-between pointer-events-none text-xs font-mono text-text-muted">
                 <div class="border-b border-white/5 pb-0.5 flex justify-between">
                     <span x-text="activeGraphMetric === 'orders' ? 'Maks: ' + <?= $maxOrders ?> + ' order' : 'Maks: Rp ' + Number(<?= $maxRev ?>).toLocaleString('id-ID')"></span>
                     <span>100%</span>
@@ -262,7 +262,7 @@
                 <div class="border-b border-white/5 pb-0.5 flex justify-end">
                     <span>25%</span>
                 </div>
-                <div class="border-b border-white/10 pb-0.5 flex justify-between text-text-muted/60">
+                <div class="border-b border-white/10 pb-0.5 flex justify-between text-text-muted">
                     <span>0 (Dasar)</span>
                     <span>0%</span>
                 </div>
@@ -348,15 +348,15 @@
                     class="absolute z-20 p-3 rounded-xl bg-[#141520] border border-white/20 shadow-xl text-xs space-y-1 pointer-events-none transform -translate-x-1/2 -translate-y-full"
                     :style="'left: ' + ((hoveredPoint / <?= max(1, count($chartData) - 1) ?>) * 92 + 4) + '%; top: 38%;'"
                 >
-                    <div class="font-mono text-brand-400 font-bold text-[11px]" x-text="'Tanggal: ' + <?= json_encode(array_column($chartData, 'label')) ?>[hoveredPoint]"></div>
+                    <div class="font-mono text-brand-400 font-bold text-xs" x-text="'Tanggal: ' + <?= json_encode(array_column($chartData, 'label')) ?>[hoveredPoint]"></div>
                     <div class="text-text-strong font-bold" x-text="'Total Order: ' + <?= json_encode(array_column($chartData, 'orders')) ?>[hoveredPoint] + ' Transaksi'"></div>
-                    <div class="text-emerald-400 font-mono text-[11px]" x-text="'Omzet: Rp ' + Number(<?= json_encode(array_column($chartData, 'revenue')) ?>[hoveredPoint]).toLocaleString('id-ID')"></div>
+                    <div class="text-emerald-400 font-mono text-xs tabular-nums" x-text="'Omzet: Rp ' + Number(<?= json_encode(array_column($chartData, 'revenue')) ?>[hoveredPoint]).toLocaleString('id-ID')"></div>
                 </div>
             </template>
         </div>
 
         <!-- Date X-Axis Labels -->
-        <div class="flex items-center justify-between text-[10px] font-mono text-text-muted/60 pt-1 border-t border-white/5">
+        <div class="flex items-center justify-between text-xs font-mono text-text-muted pt-1 border-t border-white/5">
             <?php foreach ($chartData as $idx => $cd): ?>
                 <?php if ($idx % 2 === 0 || $idx === count($chartData) - 1): ?>
                     <span><?= esc($cd['label']) ?></span>
@@ -371,10 +371,10 @@
         <div class="lg:col-span-7 p-5 sm:p-6 rounded-2xl bg-[#0d0e15] border border-white/10 space-y-4">
             <div class="flex items-center justify-between border-b border-white/5 pb-3">
                 <div>
-                    <h3 class="text-base sm:text-lg font-display font-black text-text-strong uppercase tracking-wide">
+                    <h3 class="text-base sm:text-lg font-sans font-black text-text-strong uppercase tracking-wide">
                         Performa Game Teratas
                     </h3>
-                    <p class="text-xs text-text-muted mt-0.5">Kontribusi omzet dan total pesanan per judul game di etalase.</p>
+                    <p class="text-xs text-text-muted mt-0.5 tabular-nums">Kontribusi omzet dan total pesanan per judul game di etalase.</p>
                 </div>
                 <a href="/<?= esc($adminPath) ?>/katalog/game" class="text-xs font-semibold text-brand-400 hover:text-brand-300 transition-colors">
                     Kelola Game &rarr;
@@ -399,14 +399,14 @@
                                 <?php endif; ?>
                                 <div class="min-w-0 truncate">
                                     <div class="text-xs font-bold text-text-strong truncate"><?= esc($g['name']) ?></div>
-                                    <div class="text-[11px] text-text-muted font-mono truncate"><?= esc($g['publisher'] ?? 'Publisher') ?></div>
+                                    <div class="text-xs text-text-muted font-mono truncate"><?= esc($g['publisher'] ?? 'Publisher') ?></div>
                                 </div>
                             </div>
                             <div class="text-right shrink-0">
                                 <div class="text-xs font-mono font-bold text-text-strong">
                                     Rp <?= number_format($rev, 0, ',', '.') ?>
                                 </div>
-                                <div class="text-[10px] text-text-muted font-mono">
+                                <div class="text-xs text-text-muted font-mono">
                                     <?= (int) ($g['order_count'] ?? 0) ?> pesanan
                                 </div>
                             </div>
@@ -425,7 +425,7 @@
         <div class="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-[#0d0e15] border border-white/10 space-y-4 flex flex-col justify-between">
             <div class="space-y-4">
                 <div class="border-b border-white/5 pb-3">
-                    <h3 class="text-base sm:text-lg font-display font-black text-text-strong uppercase tracking-wide">
+                    <h3 class="text-base sm:text-lg font-sans font-black text-text-strong uppercase tracking-wide">
                         Konektivitas &amp; Integrasi
                     </h3>
                     <p class="text-xs text-text-muted mt-0.5">Status webhook gateway, provider API, dan proteksi margin.</p>
@@ -436,9 +436,9 @@
                     <div class="p-3.5 rounded-xl bg-[#141520] border border-white/5 space-y-1.5">
                         <div class="flex items-center justify-between text-xs">
                             <span class="font-bold text-text-strong">Payment Gateway (Midtrans)</span>
-                            <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-mono text-[10px] font-bold">200 OK</span>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-mono text-xs font-bold">200 OK</span>
                         </div>
-                        <p class="text-[11px] text-text-muted leading-relaxed">
+                        <p class="text-xs text-text-muted leading-relaxed">
                             QRIS Dinamis, Virtual Account Bank (BCA, Mandiri, BRI, BNI), dan E-Wallet terhubung via Sandbox.
                         </p>
                     </div>
@@ -447,9 +447,9 @@
                     <div class="p-3.5 rounded-xl bg-[#141520] border border-white/5 space-y-1.5">
                         <div class="flex items-center justify-between text-xs">
                             <span class="font-bold text-text-strong">Provider Fulfillment (Digiflazz)</span>
-                            <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-mono text-[10px] font-bold">Aktif</span>
+                            <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-mono text-xs font-bold">Aktif</span>
                         </div>
-                        <p class="text-[11px] text-text-muted leading-relaxed">
+                        <p class="text-xs text-text-muted leading-relaxed">
                             Injeksi otomatis 24 jam nonstop via API resmi dengan verifikasi status berkala.
                         </p>
                     </div>
@@ -458,9 +458,9 @@
                     <div class="p-3.5 rounded-xl bg-[#141520] border border-white/5 space-y-1.5">
                         <div class="flex items-center justify-between text-xs">
                             <span class="font-bold text-text-strong">Margin Guard &amp; Idempotensi</span>
-                            <span class="px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 font-mono text-[10px] font-bold">Enforced</span>
+                            <span class="px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 font-mono text-xs font-bold">Enforced</span>
                         </div>
-                        <p class="text-[11px] text-text-muted leading-relaxed">
+                        <p class="text-xs text-text-muted leading-relaxed">
                             Mencegah pesanan ganda (idempotency key), mendeteksi selisih kurs, dan menghentikan penjualan bila margin modal minus.
                         </p>
                     </div>
@@ -468,7 +468,7 @@
             </div>
 
             <div class="pt-3 border-t border-white/5 flex items-center justify-between">
-                <span class="text-[11px] font-mono text-text-muted">A2 Engine v4.7 &bull; PHP 8.4</span>
+                <span class="text-xs font-mono text-text-muted">A2 Engine v4.7 &bull; PHP 8.4</span>
                 <a href="/fake-payment/simulator" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition-colors">
                     Test Simulator &rarr;
                 </a>
@@ -480,7 +480,7 @@
     <div class="p-5 sm:p-6 rounded-2xl bg-[#0d0e15] border border-white/10 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/5 pb-3">
             <div>
-                <h3 class="text-base sm:text-lg font-display font-black text-text-strong uppercase tracking-wide">
+                <h3 class="text-base sm:text-lg font-sans font-black text-text-strong uppercase tracking-wide">
                     Transaksi Terbaru
                 </h3>
                 <p class="text-xs text-text-muted mt-0.5">Feed pesanan dan mutasi status pembayaran real-time.</p>
@@ -494,7 +494,7 @@
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs whitespace-nowrap">
                 <thead>
-                    <tr class="border-b border-white/10 text-text-muted font-mono uppercase text-[10px]">
+                    <tr class="border-b border-white/10 text-text-muted font-mono uppercase text-xs">
                         <th class="py-3 px-3">Invoice</th>
                         <th class="py-3 px-3">Game &amp; Paket</th>
                         <th class="py-3 px-3">Kontak</th>
@@ -519,7 +519,7 @@
                                 </td>
                                 <td class="py-3 px-3">
                                     <div class="font-bold text-text-strong"><?= esc($order['game_name'] ?? 'Game') ?></div>
-                                    <div class="text-[11px] text-text-muted font-mono"><?= esc($order['product_name'] ?? 'Paket') ?></div>
+                                    <div class="text-xs text-text-muted font-mono"><?= esc($order['product_name'] ?? 'Paket') ?></div>
                                 </td>
                                 <td class="py-3 px-3 font-mono text-text-muted">
                                     <?= esc($order['masked_contact'] ?? '-') ?>
@@ -543,12 +543,12 @@
                                             $badgeClass = 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20';
                                         }
                                     ?>
-                                    <span class="px-2 py-0.5 rounded-full border text-[10px] font-mono <?= $badgeClass ?>">
+                                    <span class="px-2 py-0.5 rounded-full border text-xs font-mono <?= $badgeClass ?>">
                                         <?= esc($st) ?>
                                     </span>
                                 </td>
                                 <td class="py-3 px-3 text-right">
-                                    <a href="/<?= esc($adminPath) ?>/transaksi/<?= esc($order['invoice_no']) ?>" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-semibold text-text-strong transition-colors">
+                                    <a href="/<?= esc($adminPath) ?>/transaksi/<?= esc($order['invoice_no']) ?>" class="px-3 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-semibold text-text-strong transition-colors">
                                         Detail &rarr;
                                     </a>
                                 </td>

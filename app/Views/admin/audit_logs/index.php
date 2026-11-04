@@ -18,13 +18,13 @@
     <div class="bg-surface-card border border-white/5 rounded-2xl p-5">
         <form action="/<?= esc($adminPath) ?>/audit-log" method="get" class="flex flex-wrap items-end gap-3.5">
             <div class="flex-1 min-w-[200px]">
-                <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1.5">Pencarian</label>
+                <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1.5">Pencarian</label>
                 <input type="text" name="search" value="<?= esc($search) ?>" placeholder="Aksi / Entitas / Username / IP"
                     class="w-full px-3.5 py-2 bg-surface-base border border-white/10 rounded-xl text-xs text-text-strong focus:outline-none focus:border-brand-500">
             </div>
 
             <div class="w-48">
-                <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1.5">Filter Aksi</label>
+                <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1.5">Filter Aksi</label>
                 <input type="text" name="action" value="<?= esc($action) ?>" placeholder="Contoh: order.refund"
                     class="w-full px-3.5 py-2 bg-surface-base border border-white/10 rounded-xl text-xs font-mono text-text-strong focus:outline-none focus:border-brand-500">
             </div>
@@ -66,40 +66,40 @@
                     <?php else: ?>
                         <?php foreach ($logs as $log): ?>
                             <tr class="hover:bg-white/[0.02] transition-colors">
-                                <td class="py-3.5 px-4 font-mono text-[11px] text-text-muted whitespace-nowrap">
+                                <td class="py-3.5 px-4 font-mono text-xs text-text-muted whitespace-nowrap">
                                     <?= esc($log['created_at']) ?>
                                 </td>
                                 <td class="py-3.5 px-4">
                                     <div class="font-semibold text-text-strong"><?= esc($log['admin_username'] ?? 'User #' . ($log['user_id'] ?? '?')) ?></div>
-                                    <div class="text-[11px] text-text-muted font-mono"><?= esc($log['admin_email'] ?? '-') ?></div>
+                                    <div class="text-xs text-text-muted font-mono"><?= esc($log['admin_email'] ?? '-') ?></div>
                                 </td>
                                 <td class="py-3.5 px-4">
                                     <?php
                                         $isAlert = str_starts_with($log['action'], 'alert.');
                                         $isFailed = str_contains($log['action'], 'failed') || str_contains($log['action'], 'rejected');
                                     ?>
-                                    <span class="inline-block px-2.5 py-0.5 rounded font-mono text-[11px] font-bold border <?= $isAlert || $isFailed ? 'bg-rose-500/10 text-rose-400 border-rose-500/30' : 'bg-brand-500/10 text-brand-400 border-brand-500/30' ?>">
+                                    <span class="inline-block px-2.5 py-0.5 rounded font-mono text-xs font-bold border <?= $isAlert || $isFailed ? 'bg-rose-500/10 text-rose-400 border-rose-500/30' : 'bg-brand-500/10 text-brand-400 border-brand-500/30' ?>">
                                         <?= esc($log['action']) ?>
                                     </span>
                                 </td>
-                                <td class="py-3.5 px-4 font-mono text-[11px] text-text-muted">
+                                <td class="py-3.5 px-4 font-mono text-xs text-text-muted">
                                     <?= esc($log['entity_type'] ?: '-') ?>
                                     <?= ! empty($log['entity_id']) ? '#' . esc($log['entity_id']) : '' ?>
                                 </td>
-                                <td class="py-3.5 px-4 text-[11px] text-text-muted max-w-[200px]">
+                                <td class="py-3.5 px-4 text-xs text-text-muted max-w-[200px]">
                                     <div class="font-mono text-cyan-400"><?= esc($log['ip_address'] ?: '-') ?></div>
-                                    <div class="truncate text-[10px]"><?= esc($log['user_agent'] ?: '-') ?></div>
+                                    <div class="truncate text-xs"><?= esc($log['user_agent'] ?: '-') ?></div>
                                 </td>
                                 <td class="py-3.5 px-4 text-right whitespace-nowrap">
                                     <?php if (! empty($log['old_values']) || ! empty($log['new_values'])): ?>
                                         <details class="inline-block text-left">
-                                            <summary class="px-2.5 py-1 bg-surface-base hover:bg-white/10 text-text-strong border border-white/10 rounded-lg text-[11px] font-medium transition-colors cursor-pointer">
+                                            <summary class="px-2.5 py-1 bg-surface-base hover:bg-white/10 text-text-strong border border-white/10 rounded-lg text-xs font-medium transition-colors cursor-pointer">
                                                 Diff Nilai
                                             </summary>
                                             <div class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) this.parentElement.removeAttribute('open');">
                                                 <div class="bg-surface-card border border-white/10 rounded-3xl p-6 max-w-xl w-full shadow-2xl space-y-4 max-h-[85vh] overflow-y-auto">
                                                     <div class="flex items-center justify-between border-b border-white/5 pb-3">
-                                                        <h3 class="font-display font-bold text-base text-text-strong uppercase tracking-wide">
+                                                        <h3 class="font-sans font-bold text-base text-text-strong uppercase tracking-wide">
                                                             Detail Perubahan: <span class="text-brand-400 font-mono"><?= esc($log['action']) ?></span>
                                                         </h3>
                                                         <button type="button" onclick="this.closest('details').removeAttribute('open');" class="text-text-muted hover:text-white text-xs">Tutup</button>
@@ -108,21 +108,21 @@
                                                     <?php if (! empty($log['old_values'])): ?>
                                                         <div>
                                                             <div class="text-xs font-semibold text-rose-400 mb-1">Nilai Sebelumnya (Old Values):</div>
-                                                            <pre class="p-3 bg-surface-dark border border-white/5 rounded-xl font-mono text-[10px] overflow-x-auto text-rose-300"><?= esc(json_encode(json_decode($log['old_values']), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)) ?></pre>
+                                                            <pre class="p-3 bg-surface-dark border border-white/5 rounded-xl font-mono text-xs overflow-x-auto text-rose-300"><?= esc(json_encode(json_decode($log['old_values']), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)) ?></pre>
                                                         </div>
                                                     <?php endif; ?>
 
                                                     <?php if (! empty($log['new_values'])): ?>
                                                         <div>
                                                             <div class="text-xs font-semibold text-emerald-400 mb-1">Nilai Sesudahnya (New Values):</div>
-                                                            <pre class="p-3 bg-surface-dark border border-white/5 rounded-xl font-mono text-[10px] overflow-x-auto text-emerald-300"><?= esc(json_encode(json_decode($log['new_values']), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)) ?></pre>
+                                                            <pre class="p-3 bg-surface-dark border border-white/5 rounded-xl font-mono text-xs overflow-x-auto text-emerald-300"><?= esc(json_encode(json_decode($log['new_values']), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)) ?></pre>
                                                         </div>
                                                     <?php endif; ?>
                                                 </div>
                                             </div>
                                         </details>
                                     <?php else: ?>
-                                        <span class="text-text-muted/40 font-mono text-[11px]">-</span>
+                                        <span class="text-text-muted font-mono text-xs">-</span>
                                     <?php endif; ?>
                                 </td>
                             </tr>

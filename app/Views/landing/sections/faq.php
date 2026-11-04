@@ -28,7 +28,7 @@ $schemaJson = json_encode([
     <div class="text-center mb-8 sm:mb-12">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/30 mb-3">
             <span class="w-2 h-2 rounded-full bg-brand-500"></span>
-            <span class="font-display font-bold uppercase tracking-widest text-[11px] sm:text-xs text-brand-400">
+            <span class="font-sans font-bold uppercase tracking-widest text-xs sm:text-xs text-brand-400">
                 Pusat Bantuan
             </span>
         </div>
@@ -50,7 +50,7 @@ $schemaJson = json_encode([
                     class="w-full flex items-center justify-between p-4 sm:p-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 transition-colors"
                     :class="activeIndex === <?= $idx ?> ? 'bg-white/[0.03]' : ''"
                 >
-                    <span class="font-display font-bold text-sm sm:text-base text-text-strong pr-4 flex items-center gap-3">
+                    <span class="font-sans font-bold text-sm sm:text-base text-text-strong pr-4 flex items-center gap-3">
                         <span class="font-mono text-xs text-brand-400 shrink-0">0<?= $idx + 1 ?></span>
                         <span><?= esc($faq['question']) ?></span>
                     </span>

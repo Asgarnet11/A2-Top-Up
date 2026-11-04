@@ -33,7 +33,7 @@
 
     <!-- Details Card -->
     <div class="glass p-6 sm:p-8 rounded-3xl border border-white/10 space-y-6 shadow-card">
-        <h3 class="font-display font-bold text-base uppercase tracking-wider text-text-strong border-b border-white/10 pb-4">
+        <h3 class="font-sans font-bold text-base uppercase tracking-wider text-text-strong border-b border-white/10 pb-4">
             Rincian Pesanan
         </h3>
 
@@ -83,14 +83,14 @@
             </div>
             <div class="flex justify-between text-white font-bold text-base pt-2 border-t border-white/5">
                 <span>Total Pembayaran</span>
-                <span class="text-brand-400 text-lg font-heading">Rp <?= number_format((float)$order['total'], 0, ',', '.') ?></span>
+                <span class="text-brand-400 text-lg font-heading tabular-nums">Rp <?= number_format((float)$order['total'], 0, ',', '.') ?></span>
             </div>
         </div>
     </div>
 
     <!-- Status Logs Timeline -->
     <div class="glass p-6 sm:p-8 rounded-3xl border border-white/10 space-y-5 shadow-card">
-        <h3 class="font-display font-bold text-base uppercase tracking-wider text-text-strong border-b border-white/10 pb-4">
+        <h3 class="font-sans font-bold text-base uppercase tracking-wider text-text-strong border-b border-white/10 pb-4">
             Riwayat Proses
         </h3>
 
@@ -104,7 +104,7 @@
                         <div>
                             <div class="flex items-center gap-2">
                                 <span class="text-sm font-semibold text-white font-mono"><?= esc($log['new_status']) ?></span>
-                                <span class="text-xs text-text-muted/60">• <?= esc($log['source']) ?></span>
+                                <span class="text-xs text-text-muted">• <?= esc($log['source']) ?></span>
                             </div>
                             <p class="text-xs text-text-muted mt-0.5"><?= date('d M Y, H:i:s', strtotime((string)$log['created_at'])) ?> WIB</p>
                         </div>

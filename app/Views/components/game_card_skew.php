@@ -59,21 +59,21 @@ if ($status === 'maintenance') {
 
         <!-- Status Badge Top Left -->
         <div class="absolute top-3 left-4 z-20">
-            <span class="inline-block text-[9px] uppercase font-mono tracking-wider px-2 py-0.5 rounded border shadow-sm <?= $badgeClass ?>">
+            <span class="inline-block text-xs uppercase font-mono tracking-wider px-2 py-0.5 rounded border shadow-sm <?= $badgeClass ?>">
                 <?= esc($badgeText) ?>
             </span>
         </div>
 
         <!-- Content at Bottom -->
         <div class="absolute bottom-3.5 inset-x-4 sm:inset-x-5 z-20 text-left">
-            <span class="inline-block text-[10px] uppercase font-mono font-bold tracking-wider text-brand-400 bg-black/70 px-2 py-0.5 rounded border border-brand-500/30 mb-1">
+            <span class="inline-block text-xs uppercase font-mono font-bold tracking-wider text-brand-400 bg-black/70 px-2 py-0.5 rounded border border-brand-500/30 mb-1">
                 <?= esc($category) ?>
             </span>
-            <h3 class="font-display font-black text-base sm:text-lg text-text-strong uppercase tracking-tight leading-snug group-hover:text-brand-400 transition-colors line-clamp-1" title="<?= esc($name) ?>">
+            <h3 class="font-sans font-black text-base sm:text-lg text-text-strong uppercase tracking-tight leading-snug group-hover:text-brand-400 transition-colors" title="<?= esc($name) ?>">
                 <?= esc($displayName) ?>
             </h3>
-            <div class="flex items-center justify-between text-[11px] mt-1 pt-1 border-t border-white/10 font-mono">
-                <span class="text-text-muted text-[10px] uppercase truncate mr-2"><?= esc($publisher) ?></span>
+            <div class="flex items-center justify-between text-xs mt-1 pt-1 border-t border-white/10 font-mono">
+                <span class="text-text-muted text-xs uppercase truncate mr-2"><?= esc($publisher) ?></span>
                 <?php if ($minPrice !== null): ?>
                     <span class="font-bold text-brand-400 shrink-0">
                         Rp <?= number_format($minPrice, 0, ',', '.') ?>

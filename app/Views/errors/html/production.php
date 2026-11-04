@@ -48,7 +48,7 @@
             </div>
         </div>
 
-        <p class="text-[11px] font-mono text-zinc-500">
+        <p class="text-xs font-mono text-text-muted">
             A2 Topup Service Gateway &bull; Operasional 24 Jam
         </p>
     </div>

@@ -55,7 +55,7 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <!-- Order Overview Card -->
         <div class="md:col-span-2 bg-surface-card border border-white/5 rounded-3xl p-6 space-y-4">
-            <h2 class="font-display font-bold text-base text-text-strong uppercase tracking-wide">
+            <h2 class="font-sans font-bold text-base text-text-strong uppercase tracking-wide">
                 Informasi Pesanan
             </h2>
 
@@ -89,11 +89,11 @@
                 </div>
                 <div>
                     <div class="text-text-muted">Harga Modal</div>
-                    <div class="font-mono text-text-strong mt-0.5">Rp <?= number_format((float) $order['base_price'], 0, ',', '.') ?></div>
+                    <div class="font-mono text-text-strong mt-0.5 tabular-nums">Rp <?= number_format((float) $order['base_price'], 0, ',', '.') ?></div>
                 </div>
                 <div>
                     <div class="text-text-muted">Harga Jual</div>
-                    <div class="font-mono text-text-strong mt-0.5">Rp <?= number_format((float) $order['sell_price'], 0, ',', '.') ?></div>
+                    <div class="font-mono text-text-strong mt-0.5 tabular-nums">Rp <?= number_format((float) $order['sell_price'], 0, ',', '.') ?></div>
                 </div>
                 <div>
                     <div class="text-text-muted">Laba Kotor (Margin)</div>
@@ -108,15 +108,15 @@
         <div class="bg-surface-card border border-white/5 rounded-3xl p-6 space-y-4 flex flex-col justify-between">
             <div>
                 <div class="flex items-center justify-between mb-3">
-                    <h2 class="font-display font-bold text-base text-text-strong uppercase tracking-wide">
+                    <h2 class="font-sans font-bold text-base text-text-strong uppercase tracking-wide">
                         Kontak Pembeli
                     </h2>
                     <?php if ($isOwner): ?>
-                        <span class="px-2 py-0.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-mono rounded">
+                        <span class="px-2 py-0.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono rounded">
                             Owner Unmasked
                         </span>
                     <?php else: ?>
-                        <span class="px-2 py-0.5 bg-white/5 border border-white/10 text-text-muted text-[10px] font-mono rounded">
+                        <span class="px-2 py-0.5 bg-white/5 border border-white/10 text-text-muted text-xs font-mono rounded">
                             Operator Masked
                         </span>
                     <?php endif; ?>
@@ -128,7 +128,7 @@
                         <?= esc($displayContact) ?>
                     </div>
                     <?php if (! $isOwner): ?>
-                        <div class="text-[10px] text-text-muted leading-tight">
+                        <div class="text-xs text-text-muted leading-tight">
                             Kontak disamarkan untuk privasi pembeli. Data penuh hanya dapat diakses oleh akun Owner.
                         </div>
                     <?php endif; ?>
@@ -158,7 +158,7 @@
 
     <!-- Provider Transactions Details -->
     <div class="bg-surface-card border border-white/5 rounded-3xl p-6 space-y-4">
-        <h2 class="font-display font-bold text-base text-text-strong uppercase tracking-wide flex items-center gap-2">
+        <h2 class="font-sans font-bold text-base text-text-strong uppercase tracking-wide flex items-center gap-2">
             <span>Transaksi Provider Digiflazz</span>
             <span class="text-xs text-text-muted font-normal font-sans">(<?= count($providerTransactions) ?> data tercatat)</span>
         </h2>
@@ -187,7 +187,7 @@
                                     <span class="text-text-muted">Trx ID: <code class="text-text-strong font-mono"><?= esc($pt['trx_id']) ?></code></span>
                                 <?php endif; ?>
                             </div>
-                            <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-semibold <?= ($pt['status'] ?? '') === 'SUCCESS' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : (($pt['status'] ?? '') === 'PENDING' ? 'bg-amber-500/10 text-amber-400 border-amber-500/30' : 'bg-rose-500/10 text-rose-400 border-rose-500/30') ?>">
+                            <span class="px-2.5 py-0.5 rounded-full border text-xs font-mono font-semibold <?= ($pt['status'] ?? '') === 'SUCCESS' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : (($pt['status'] ?? '') === 'PENDING' ? 'bg-amber-500/10 text-amber-400 border-amber-500/30' : 'bg-rose-500/10 text-rose-400 border-rose-500/30') ?>">
                                 <?= esc($pt['status'] ?? '-') ?> (RC: <?= esc($pt['rc'] ?? '-') ?>)
                             </span>
                         </div>
@@ -204,9 +204,9 @@
                         </div>
 
                         <?php if (! empty($rawResp)): ?>
-                            <details class="text-[11px] text-text-muted">
+                            <details class="text-xs text-text-muted">
                                 <summary class="cursor-pointer hover:text-text-strong font-mono">Lihat Raw Response Provider</summary>
-                                <pre class="mt-2 p-3 bg-surface-dark border border-white/5 rounded-xl font-mono text-[10px] overflow-x-auto text-cyan-300"><?= esc($rawResp) ?></pre>
+                                <pre class="mt-2 p-3 bg-surface-dark border border-white/5 rounded-xl font-mono text-xs overflow-x-auto text-cyan-300"><?= esc($rawResp) ?></pre>
                             </details>
                         <?php endif; ?>
                     </div>
@@ -217,7 +217,7 @@
 
     <!-- Payment Records Details -->
     <div class="bg-surface-card border border-white/5 rounded-3xl p-6 space-y-4">
-        <h2 class="font-display font-bold text-base text-text-strong uppercase tracking-wide flex items-center gap-2">
+        <h2 class="font-sans font-bold text-base text-text-strong uppercase tracking-wide flex items-center gap-2">
             <span>Log Pembayaran Gateway</span>
             <span class="text-xs text-text-muted font-normal font-sans">(<?= count($payments) ?> data tercatat)</span>
         </h2>
@@ -240,7 +240,7 @@
                                 Rp <?= number_format((float) ($pay['amount'] ?? $pay['gross_amount'] ?? 0), 0, ',', '.') ?>
                             </span>
                         </div>
-                        <div class="flex items-center justify-between text-[11px] text-text-muted">
+                        <div class="flex items-center justify-between text-xs text-text-muted">
                             <span>Status Gateway: <strong class="text-text-strong"><?= esc($pay['status'] ?? $pay['transaction_status'] ?? '-') ?></strong></span>
                             <span>Waktu: <?= esc($pay['updated_at'] ?? $pay['created_at'] ?? '-') ?></span>
                         </div>
@@ -252,7 +252,7 @@
 
     <!-- Complete Status Timeline Logs -->
     <div class="bg-surface-card border border-white/5 rounded-3xl p-6 space-y-4">
-        <h2 class="font-display font-bold text-base text-text-strong uppercase tracking-wide">
+        <h2 class="font-sans font-bold text-base text-text-strong uppercase tracking-wide">
             Riwayat Status Transaksi (Audit Timeline)
         </h2>
 
@@ -267,7 +267,7 @@
                 ?>
                 <div class="relative text-xs">
                     <div class="absolute -left-6 top-1 w-3 h-3 rounded-full bg-brand-500 border-2 border-surface-card"></div>
-                    <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] text-text-muted font-mono">
+                    <div class="flex flex-wrap items-center justify-between gap-1 text-xs text-text-muted font-mono">
                         <span class="font-bold text-brand-400"><?= esc($log['created_at']) ?></span>
                         <span class="bg-white/5 px-2 py-0.5 rounded text-text-muted">Pemicu: <?= esc($log['source'] ?? $log['trigger_by'] ?? '-') ?></span>
                     </div>
@@ -288,7 +288,7 @@
 <!-- Modal Refund (Requires Password Confirmation) -->
 <div id="refundModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-surface-card border border-white/10 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl relative">
-        <h3 class="font-display font-bold text-lg text-text-strong uppercase tracking-wide text-rose-400 flex items-center gap-2">
+        <h3 class="font-sans font-bold text-lg text-text-strong uppercase tracking-wide text-rose-400 flex items-center gap-2">
             <svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
             </svg>

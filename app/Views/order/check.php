@@ -52,7 +52,7 @@
                         placeholder="Contoh: INV20261103XXXX"
                         required
                         autofocus
-                        class="w-full bg-ink-950 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm text-text-strong placeholder:text-text-muted/60 focus:outline-none focus:ring-2 focus:ring-brand-400 transition-all font-mono"
+                        class="w-full bg-ink-950 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm text-text-strong placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-brand-400 transition-all font-mono"
                     >
                 </div>
             </div>
@@ -75,17 +75,17 @@
                         value="<?= old('contact') ?>"
                         placeholder="Nomor WhatsApp yang digunakan saat memesan"
                         required
-                        class="w-full bg-ink-950 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm text-text-strong placeholder:text-text-muted/60 focus:outline-none focus:ring-2 focus:ring-brand-400 transition-all font-mono"
+                        class="w-full bg-ink-950 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm text-text-strong placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-brand-400 transition-all font-mono"
                     >
                 </div>
-                <p class="text-[11px] text-text-muted/70">
+                <p class="text-xs text-text-muted/70">
                     Verifikasi nomor kontak diperlukan untuk melindungi privasi akun dan transaksi Anda.
                 </p>
             </div>
 
             <button
                 type="submit"
-                class="cut-corner w-full bg-brand-500 hover:bg-brand-600 text-white font-display font-bold tracking-wider text-base py-3.5 uppercase shadow-glow-brand transition-all flex items-center justify-center gap-2 cursor-pointer"
+                class="cut-corner w-full bg-brand-500 hover:bg-brand-600 text-white font-sans font-bold tracking-wider text-base py-3.5 uppercase shadow-glow-brand transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
                 <span>Lacak Pesanan</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -94,7 +94,7 @@
             </button>
         </form>
 
-        <div class="pt-4 border-t border-white/10 text-[11px] text-text-muted leading-relaxed text-center">
+        <div class="pt-4 border-t border-white/10 text-xs text-text-muted leading-relaxed text-center">
             Nomor invoice dikirimkan ke kontak WhatsApp atau email yang Anda masukkan saat checkout. Jika Anda mengalami kendala atau invoice hilang, silakan hubungi <a href="/kontak" class="text-brand-400 hover:underline">Customer Service</a> kami.
         </div>
     </div>

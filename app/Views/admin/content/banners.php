@@ -54,19 +54,19 @@
                                 </td>
                                 <td class="py-3.5 px-4">
                                     <div class="font-bold text-text-strong"><?= esc($b['title']) ?></div>
-                                    <div class="text-[11px] text-text-muted"><?= esc($b['subtitle'] ?: '-') ?></div>
+                                    <div class="text-xs text-text-muted"><?= esc($b['subtitle'] ?: '-') ?></div>
                                 </td>
                                 <td class="py-3.5 px-4">
-                                    <span class="px-2 py-0.5 rounded bg-brand-500/10 text-brand-400 border border-brand-500/20 text-[10px] font-mono">
+                                    <span class="px-2 py-0.5 rounded bg-brand-500/10 text-brand-400 border border-brand-500/20 text-xs font-mono">
                                         <?= esc($b['badge'] ?? 'Promo') ?>
                                     </span>
-                                    <span class="text-[10px] text-text-muted block mt-0.5 font-mono"><?= esc($b['position']) ?></span>
+                                    <span class="text-xs text-text-muted block mt-0.5 font-mono"><?= esc($b['position']) ?></span>
                                 </td>
-                                <td class="py-3.5 px-4 font-mono text-[11px] text-text-muted truncate max-w-[150px]">
+                                <td class="py-3.5 px-4 font-mono text-xs text-text-muted truncate max-w-[150px]">
                                     <?= esc($b['target_url'] ?: '-') ?>
                                 </td>
                                 <td class="py-3.5 px-4">
-                                    <span class="inline-block px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-semibold <?= $b['is_active'] ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : 'bg-rose-500/10 text-rose-400 border-rose-500/30' ?>">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full border text-xs font-mono font-semibold <?= $b['is_active'] ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : 'bg-rose-500/10 text-rose-400 border-rose-500/30' ?>">
                                         <?= $b['is_active'] ? 'AKTIF' : 'NONAKTIF' ?>
                                     </span>
                                 </td>

@@ -80,7 +80,7 @@
 
     <!-- CTA Box -->
     <div class="mt-12 text-center pt-8 border-t border-white/5">
-        <a href="/game" class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-display font-bold tracking-wider text-base px-8 py-3.5 uppercase shadow-glow-brand transition-all inline-flex items-center gap-2">
+        <a href="/game" class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-sans font-bold tracking-wider text-base px-8 py-3.5 uppercase shadow-glow-brand transition-all inline-flex items-center gap-2">
             <span>Mulai Top Up Sekarang</span>
             <span>&rarr;</span>
         </a>

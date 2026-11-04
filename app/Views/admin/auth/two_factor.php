@@ -5,8 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Verifikasi 2FA TOTP - A2 Topup Game</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/app.css?v=<?= file_exists(FCPATH . 'assets/css/app.css') ? filemtime(FCPATH . 'assets/css/app.css') : '1.0' ?>">
 </head>
 <body class="bg-surface-dark text-text-body font-sans antialiased selection:bg-brand-500 selection:text-white min-h-screen flex items-center justify-center p-4">
@@ -42,7 +40,7 @@
             <?php if ($isFirstTime): ?>
                 <!-- First Time Setup Instructions -->
                 <div class="mb-6 p-4 rounded-2xl bg-surface-base border border-brand-500/20 text-xs space-y-3">
-                    <div class="font-semibold text-brand-400 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                    <div class="font-semibold text-brand-400 uppercase tracking-wider text-xs flex items-center gap-1.5">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
@@ -55,13 +53,13 @@
                     <div class="p-3 bg-surface-dark border border-white/10 rounded-xl flex items-center justify-between">
                         <span class="font-mono text-sm tracking-widest text-brand-300 font-bold"><?= esc($formattedSecret) ?></span>
                         <button type="button" onclick="navigator.clipboard.writeText('<?= esc(str_replace(' ', '', $formattedSecret)) ?>'); alert('Kunci rahasia disalin!');"
-                            class="text-[11px] font-medium text-text-muted hover:text-white px-2 py-1 rounded bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
+                            class="text-xs font-medium text-text-muted hover:text-white px-2 py-1 rounded bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
                             Salin
                         </button>
                     </div>
 
-                    <div class="text-[11px] text-text-muted/80">
-                        Atau tautan TOTP URI: <code class="break-all font-mono text-[10px] text-brand-400"><?= esc($otpAuthUri) ?></code>
+                    <div class="text-xs text-text-muted/80">
+                        Atau tautan TOTP URI: <code class="break-all font-mono text-xs text-brand-400"><?= esc($otpAuthUri) ?></code>
                     </div>
                 </div>
             <?php endif; ?>

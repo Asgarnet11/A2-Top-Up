@@ -9,10 +9,6 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="alternate icon" href="/favicon.ico">
 
-    <!-- Fonts -->
-    <link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-
     <!-- Tailwind CSS 4 -->
     <link rel="stylesheet" href="/assets/css/app.css?v=<?= file_exists(FCPATH . 'assets/css/app.css') ? filemtime(FCPATH . 'assets/css/app.css') : '1.0' ?>">
 
@@ -32,7 +28,7 @@
                 <!-- Logo -->
                 <a href="/" class="flex items-center gap-3 px-2">
                     <img src="/assets/img/icon.svg" alt="A2 Topup" class="w-8 h-8">
-                    <span class="font-display font-bold text-lg text-text-strong uppercase tracking-tight">
+                    <span class="font-sans font-bold text-lg text-text-strong uppercase tracking-tight">
                         A2 <span class="text-brand-500">TOPUP</span>
                     </span>
                 </a>
@@ -145,7 +141,7 @@
                             <div class="text-xs font-semibold text-text-strong leading-tight">
                                 <?= esc(auth()->user()->username ?? 'Pengguna') ?>
                             </div>
-                            <div class="text-[11px] text-text-muted leading-tight">
+                            <div class="text-xs text-text-muted leading-tight">
                                 <?= esc(auth()->user()->email ?? '') ?>
                             </div>
                         </div>
@@ -162,14 +158,14 @@
 
     <!-- Mobile Bottom Navigation (5 icons) -->
     <nav class="md:hidden fixed bottom-0 inset-x-0 z-50 glass border-t border-white/10 px-4 py-2 flex justify-around items-center">
-        <a href="/dashboard" class="flex flex-col items-center gap-1 text-[11px] <?= service('uri')->getPath() === 'dashboard' ? 'text-brand-400 font-bold' : 'text-text-muted' ?>">
+        <a href="/dashboard" class="flex flex-col items-center gap-1 text-xs <?= service('uri')->getPath() === 'dashboard' ? 'text-brand-400 font-bold' : 'text-text-muted' ?>">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
             </svg>
             <span>Beranda</span>
         </a>
 
-        <a href="/game" class="flex flex-col items-center gap-1 text-[11px] text-text-muted">
+        <a href="/game" class="flex flex-col items-center gap-1 text-xs text-text-muted">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -177,21 +173,21 @@
             <span>Game</span>
         </a>
 
-        <a href="/dashboard/transaksi" class="flex flex-col items-center gap-1 text-[11px] text-text-muted">
+        <a href="/dashboard/transaksi" class="flex flex-col items-center gap-1 text-xs text-text-muted">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
             </svg>
             <span>Riwayat</span>
         </a>
 
-        <a href="/dashboard/notifikasi" class="flex flex-col items-center gap-1 text-[11px] text-text-muted">
+        <a href="/dashboard/notifikasi" class="flex flex-col items-center gap-1 text-xs text-text-muted">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
             </svg>
             <span>Notifikasi</span>
         </a>
 
-        <a href="/logout" class="flex flex-col items-center gap-1 text-[11px] text-text-muted">
+        <a href="/logout" class="flex flex-col items-center gap-1 text-xs text-text-muted">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
             </svg>

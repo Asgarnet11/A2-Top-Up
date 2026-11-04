@@ -24,13 +24,13 @@
                     </svg>
                 </div>
                 <div>
-                    <h2 class="font-display font-bold text-lg uppercase text-text-strong">WhatsApp Resmi</h2>
+                    <h2 class="font-sans font-bold text-lg uppercase text-text-strong">WhatsApp Resmi</h2>
                     <p class="text-xs text-text-muted mt-1 leading-relaxed">
                         Respon cepat untuk klaim kendala invoice dan bantuan verifikasi manual.
                     </p>
                 </div>
                 <div class="pt-2">
-                    <a href="https://wa.me/6281200000000" target="_blank" rel="noopener noreferrer" class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-display font-bold text-xs uppercase px-5 py-2.5 inline-flex items-center gap-2 shadow-glow-brand">
+                    <a href="https://wa.me/6281200000000" target="_blank" rel="noopener noreferrer" class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-sans font-bold text-xs uppercase px-5 py-2.5 inline-flex items-center gap-2 shadow-glow-brand">
                         <span>Chat WhatsApp</span>
                         <span>&rarr;</span>
                     </a>
@@ -44,7 +44,7 @@
                     </svg>
                 </div>
                 <div>
-                    <h2 class="font-display font-bold text-lg uppercase text-text-strong">Email Bantuan</h2>
+                    <h2 class="font-sans font-bold text-lg uppercase text-text-strong">Email Bantuan</h2>
                     <p class="text-xs text-text-muted mt-1 leading-relaxed">
                         Kirimkan pertanyaan resmi, kerja sama bisnis, atau laporan kendala sistem.
                     </p>

@@ -4,7 +4,7 @@
         <div>
             <div class="flex items-center gap-2 mb-1">
                 <span class="w-2 h-2 rounded-full bg-brand-500"></span>
-                <span class="font-display font-bold uppercase tracking-widest text-xs text-brand-400">
+                <span class="font-sans font-bold uppercase tracking-widest text-xs text-brand-400">
                     Kabar Terbaru
                 </span>
             </div>
@@ -14,7 +14,7 @@
         </div>
 
         <!-- Replace "Update Berkala" with "Semua Promo" link (D3) -->
-        <a href="/game" class="font-display font-bold uppercase tracking-wider text-xs sm:text-sm text-brand-400 hover:text-brand-300 flex items-center gap-1.5 group">
+        <a href="/game" class="font-sans font-bold uppercase tracking-wider text-xs sm:text-sm text-brand-400 hover:text-brand-300 flex items-center gap-1.5 group">
             <span>Semua Promo</span>
             <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
@@ -41,13 +41,13 @@
                     <?php endif; ?>
 
                     <!-- Tag Badge Top Left -->
-                    <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-brand-500 text-white shadow-glow-brand z-10">
+                    <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-brand-500 text-white shadow-glow-brand z-10">
                         <?= esc($item['tag']) ?>
                     </span>
 
                     <!-- Highlight Pill Bottom Right -->
                     <?php if (! empty($item['highlight'])): ?>
-                        <span class="absolute bottom-2.5 right-3 px-2 py-0.5 rounded text-[10px] font-mono font-bold uppercase tracking-wider bg-black/75 backdrop-blur-sm border border-brand-500/40 text-brand-300 z-10">
+                        <span class="absolute bottom-2.5 right-3 px-2 py-0.5 rounded text-xs font-mono font-bold uppercase tracking-wider bg-black/75 backdrop-blur-sm border border-brand-500/40 text-brand-300 z-10">
                             <?= esc($item['highlight']) ?>
                         </span>
                     <?php endif; ?>
@@ -56,13 +56,13 @@
                 <!-- Info Body -->
                 <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3 bg-ink-900/90">
                     <div class="space-y-1.5">
-                        <div class="flex items-center gap-1.5 text-[11px] font-mono text-text-muted">
+                        <div class="flex items-center gap-1.5 text-xs font-mono text-text-muted">
                             <svg class="w-3.5 h-3.5 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                             </svg>
                             <span><?= esc($item['date']) ?></span>
                         </div>
-                        <h3 class="font-display font-bold text-sm sm:text-base text-text-strong uppercase tracking-wide group-hover:text-brand-400 transition-colors line-clamp-2 leading-snug">
+                        <h3 class="font-sans font-bold text-sm sm:text-base text-text-strong tracking-normal group-hover:text-brand-400 transition-colors leading-snug">
                             <?= esc($item['title']) ?>
                         </h3>
                     </div>

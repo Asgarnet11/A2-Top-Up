@@ -48,7 +48,7 @@
             </div>
         </div>
 
-        <p class="text-[11px] font-mono text-zinc-500">
+        <p class="text-xs font-mono text-text-muted">
             Butuh bantuan transaksi? <a href="/kontak" class="underline hover:text-zinc-300">Hubungi Layanan CS 24 Jam</a>
         </p>
     </div>

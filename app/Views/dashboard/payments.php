@@ -34,7 +34,7 @@
                                 </td>
                                 <td class="py-4 px-6">
                                     <div class="font-bold text-white"><?= esc($p['game_name'] ?? 'Top Up') ?></div>
-                                    <div class="text-text-muted text-[11px]"><?= esc($p['product_name'] ?? '-') ?></div>
+                                    <div class="text-text-muted text-xs"><?= esc($p['product_name'] ?? '-') ?></div>
                                 </td>
                                 <td class="py-4 px-6 uppercase text-text-muted">
                                     <?= esc($p['gateway']) ?>
@@ -54,7 +54,7 @@
                                         default => 'bg-red-500/10 text-red-400 border-red-500/20',
                                     };
                                     ?>
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border <?= $stClass ?>">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider border <?= $stClass ?>">
                                         <?= esc($st) ?>
                                     </span>
                                 </td>

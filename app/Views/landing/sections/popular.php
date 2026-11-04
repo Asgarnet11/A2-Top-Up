@@ -48,7 +48,7 @@ $gamesJson = json_encode($gamesData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLA
         <div>
             <div class="flex items-center gap-2 mb-1">
                 <span class="w-2 h-2 rounded-full bg-brand-500"></span>
-                <span class="font-display font-bold uppercase tracking-widest text-xs text-brand-400">
+                <span class="font-sans font-bold uppercase tracking-widest text-xs text-brand-400">
                     Pilihan Utama
                 </span>
             </div>
@@ -58,7 +58,7 @@ $gamesJson = json_encode($gamesData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLA
         </div>
 
         <!-- View All link -->
-        <a href="/game" class="font-display font-bold uppercase tracking-wider text-xs sm:text-sm text-brand-400 hover:text-brand-300 flex items-center gap-1.5 group self-start md:self-auto">
+        <a href="/game" class="font-sans font-bold uppercase tracking-wider text-xs sm:text-sm text-brand-400 hover:text-brand-300 flex items-center gap-1.5 group self-start md:self-auto">
             <span>Buka Semua Katalog</span>
             <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
@@ -123,12 +123,13 @@ $gamesJson = json_encode($gamesData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLA
                 type="text"
                 x-model="searchQuery"
                 placeholder="Cari nama game..."
-                class="w-full bg-ink-950 border border-white/15 rounded-xl pl-9 pr-3 py-1.5 text-xs text-text-strong placeholder:text-text-muted/60 focus:outline-none focus:border-brand-500 font-sans focus:ring-1 focus:ring-brand-500 transition-colors"
+                class="w-full bg-ink-950 border border-white/15 rounded-xl pl-9 pr-3 py-1.5 text-xs text-text-strong placeholder:text-text-muted focus:outline-none focus:border-brand-500 font-sans focus:ring-1 focus:ring-brand-500 transition-colors"
             >
             <button
                 type="button"
                 x-show="searchQuery"
                 @click="searchQuery = ''"
+                aria-label="Hapus kata kunci pencarian"
                 class="absolute inset-y-0 right-0 pr-2.5 flex items-center text-text-muted hover:text-text-strong cursor-pointer"
             >
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -170,6 +171,7 @@ $gamesJson = json_encode($gamesData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLA
     <!-- Desktop Horizontal Skew Carousel -->
     <div
         id="desktop-game-carousel"
+        role="region"
         class="hidden sm:flex gap-5 overflow-x-auto pb-4 pt-2 scroll-smooth snap-x snap-mandatory focus:outline-none no-scrollbar"
         tabindex="0"
         aria-label="Daftar Game Pilihan"
@@ -190,7 +192,7 @@ $gamesJson = json_encode($gamesData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLA
                         <!-- Status Badge Top Left -->
                         <div class="absolute top-3 left-4 z-20">
                             <span
-                                class="inline-block text-[9px] uppercase font-mono tracking-wider px-2 py-0.5 rounded border shadow-sm"
+                                class="inline-block text-xs uppercase font-mono tracking-wider px-2 py-0.5 rounded border shadow-sm"
                                 :class="g.is_promo ? 'bg-amber-500 text-black font-extrabold border-amber-400' : 'bg-emerald-500/90 text-white border-emerald-400'"
                                 x-text="g.is_promo ? 'Promo' : 'Instan'"
                             ></span>
@@ -198,10 +200,10 @@ $gamesJson = json_encode($gamesData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLA
 
                         <!-- Content at Bottom (Padded safely away from 14% skew cut) -->
                         <div class="absolute bottom-3.5 left-4 right-8 sm:left-4.5 sm:right-9 z-20 text-left">
-                            <span class="inline-block text-[10px] uppercase font-mono font-bold tracking-wider text-brand-400 bg-black/70 px-2 py-0.5 rounded border border-brand-500/30 mb-1" x-text="g.category"></span>
-                            <h3 class="font-display font-black text-base sm:text-lg text-text-strong uppercase tracking-tight leading-snug group-hover:text-brand-400 transition-colors line-clamp-1" :title="g.name" x-text="g.displayName"></h3>
-                            <div class="flex items-center justify-between text-[11px] mt-1 pt-1 border-t border-white/10 font-mono">
-                                <span class="text-text-muted text-[10px] uppercase truncate mr-2" x-text="g.publisher"></span>
+                            <span class="inline-block text-xs uppercase font-mono font-bold tracking-wider text-brand-400 bg-black/70 px-2 py-0.5 rounded border border-brand-500/30 mb-1" x-text="g.category"></span>
+                            <h3 class="font-sans font-black text-base sm:text-lg text-text-strong uppercase tracking-tight leading-snug group-hover:text-brand-400 transition-colors" :title="g.name" x-text="g.displayName"></h3>
+                            <div class="flex items-center justify-between text-xs mt-1 pt-1 border-t border-white/10 font-mono">
+                                <span class="text-text-muted text-xs uppercase truncate mr-2" x-text="g.publisher"></span>
                                 <template x-if="g.min_price">
                                     <span class="font-bold text-brand-400 shrink-0 tabular-nums" x-text="'Rp ' + Number(g.min_price).toLocaleString('id-ID')"></span>
                                 </template>
@@ -223,18 +225,18 @@ $gamesJson = json_encode($gamesData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLA
                             <img :src="g.image" :alt="g.name" class="w-full h-full object-cover group-hover:scale-105 transition-transform" loading="lazy">
                         </template>
                         <template x-if="!g.image">
-                            <div class="w-full h-full flex items-center justify-center font-display font-bold text-xs text-text-muted">
+                            <div class="w-full h-full flex items-center justify-center font-sans font-bold text-xs text-text-muted">
                                 GAME
                             </div>
                         </template>
                         <span
-                            class="absolute top-1 right-1 px-1 py-0.2 rounded text-[8px] font-mono uppercase font-bold"
+                            class="absolute top-1 right-1 px-1 py-0.2 rounded text-xs font-mono uppercase font-bold"
                             :class="g.is_promo ? 'bg-amber-500 text-black' : 'bg-emerald-500 text-white'"
                             x-text="g.is_promo ? 'PROMO' : 'INSTAN'"
                         ></span>
                     </div>
-                    <div class="font-display font-bold text-xs text-text-strong uppercase truncate leading-tight group-hover:text-brand-400" x-text="g.displayName"></div>
-                    <div class="text-[10px] font-mono font-bold text-brand-400 mt-0.5 truncate" x-text="g.min_price ? 'Rp ' + Number(g.min_price).toLocaleString('id-ID') : 'Lihat Harga'"></div>
+                    <div class="font-sans font-bold text-xs text-text-strong uppercase truncate leading-tight group-hover:text-brand-400" x-text="g.displayName"></div>
+                    <div class="text-xs font-mono font-bold text-brand-400 mt-0.5 truncate tabular-nums" x-text="g.min_price ? 'Rp ' + Number(g.min_price).toLocaleString('id-ID') : 'Lihat Harga'"></div>
                 </a>
             </template>
         </div>
@@ -247,7 +249,7 @@ $gamesJson = json_encode($gamesData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLA
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
             </svg>
         </div>
-        <p class="font-display font-bold text-base text-text-strong uppercase tracking-wide">
+        <p class="font-sans font-bold text-base text-text-strong uppercase tracking-wide">
             Game Tidak Ditemukan
         </p>
         <p class="text-xs text-text-muted max-w-sm mx-auto">

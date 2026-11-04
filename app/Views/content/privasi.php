@@ -16,7 +16,7 @@
 
     <div class="space-y-8 text-xs sm:text-sm text-text-body leading-relaxed bg-ink-900 border border-white/5 rounded-3xl p-6 sm:p-10">
         <section class="space-y-3">
-            <h2 class="font-display font-bold text-lg uppercase tracking-wide text-text-strong text-brand-400">
+            <h2 class="font-sans font-bold text-lg uppercase tracking-wide text-text-strong text-brand-400">
                 1. Data yang Kami Kumpulkan
             </h2>
             <p>
@@ -30,7 +30,7 @@
         </section>
 
         <section class="space-y-3">
-            <h2 class="font-display font-bold text-lg uppercase tracking-wide text-text-strong text-brand-400">
+            <h2 class="font-sans font-bold text-lg uppercase tracking-wide text-text-strong text-brand-400">
                 2. Data Pembayaran yang Aman
             </h2>
             <p>
@@ -39,7 +39,7 @@
         </section>
 
         <section class="space-y-3">
-            <h2 class="font-display font-bold text-lg uppercase tracking-wide text-text-strong text-brand-400">
+            <h2 class="font-sans font-bold text-lg uppercase tracking-wide text-text-strong text-brand-400">
                 3. Penggunaan Informasi
             </h2>
             <p>
@@ -53,7 +53,7 @@
         </section>
 
         <section class="space-y-3">
-            <h2 class="font-display font-bold text-lg uppercase tracking-wide text-text-strong text-brand-400">
+            <h2 class="font-sans font-bold text-lg uppercase tracking-wide text-text-strong text-brand-400">
                 4. Keamanan dan Perlindungan Data
             </h2>
             <p>

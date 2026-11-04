@@ -20,7 +20,7 @@
         <?php foreach ($faqs as $faq): ?>
             <details class="group bg-ink-900 border border-white/5 rounded-2xl p-5 sm:p-6 transition-all [&_summary::-webkit-details-marker]:hidden">
                 <summary class="flex items-center justify-between gap-4 cursor-pointer focus:outline-none">
-                    <h2 class="font-display font-bold text-base sm:text-lg text-text-strong uppercase tracking-wide group-hover:text-brand-400 transition-colors">
+                    <h2 class="font-sans font-bold text-base sm:text-lg text-text-strong uppercase tracking-wide group-hover:text-brand-400 transition-colors">
                         <?= esc($faq['question']) ?>
                     </h2>
                     <span class="w-7 h-7 rounded-full bg-white/5 group-hover:bg-brand-500/20 text-brand-400 flex items-center justify-center shrink-0 transition-transform group-open:rotate-180">
@@ -45,7 +45,7 @@
             Layanan pelanggan kami siap melayani dan membantu keluhan transaksi Anda dengan cepat.
         </p>
         <div class="pt-2">
-            <a href="/kontak" class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-display font-bold tracking-wider text-sm px-6 py-3 uppercase shadow-glow-brand transition-all inline-flex items-center gap-2">
+            <a href="/kontak" class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-sans font-bold tracking-wider text-sm px-6 py-3 uppercase shadow-glow-brand transition-all inline-flex items-center gap-2">
                 <span>Hubungi CS Kami</span>
                 <span>&rarr;</span>
             </a>

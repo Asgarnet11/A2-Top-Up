@@ -27,13 +27,13 @@
     <div class="bg-surface-card border border-white/5 rounded-2xl p-5">
         <form action="/<?= esc($adminPath) ?>/laporan" method="get" class="flex flex-wrap items-end gap-3.5">
             <div>
-                <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1.5">Mulai Tanggal</label>
+                <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1.5">Mulai Tanggal</label>
                 <input type="date" name="start_date" value="<?= esc($startDate) ?>" required
                     class="px-3.5 py-2 bg-surface-base border border-white/10 rounded-xl text-xs text-text-strong focus:outline-none focus:border-brand-500">
             </div>
 
             <div>
-                <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1.5">Sampai Tanggal</label>
+                <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1.5">Sampai Tanggal</label>
                 <input type="date" name="end_date" value="<?= esc($endDate) ?>" required
                     class="px-3.5 py-2 bg-surface-base border border-white/10 rounded-xl text-xs text-text-strong focus:outline-none focus:border-brand-500">
             </div>
@@ -105,7 +105,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Breakdown per Game (2 cols) -->
         <div class="lg:col-span-2 bg-surface-card border border-white/5 rounded-3xl p-5 sm:p-7 space-y-4">
-            <h2 class="font-display font-bold text-lg text-text-strong uppercase tracking-wide">
+            <h2 class="font-sans font-bold text-lg text-text-strong uppercase tracking-wide">
                 Penjualan per Game
             </h2>
 
@@ -158,7 +158,7 @@
 
         <!-- Breakdown per Payment Method (1 col) -->
         <div class="bg-surface-card border border-white/5 rounded-3xl p-5 sm:p-7 space-y-4">
-            <h2 class="font-display font-bold text-lg text-text-strong uppercase tracking-wide">
+            <h2 class="font-sans font-bold text-lg text-text-strong uppercase tracking-wide">
                 Metode Pembayaran
             </h2>
 

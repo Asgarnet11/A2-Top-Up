@@ -37,17 +37,17 @@ if (! empty($slug) && $slug !== '#') {
         <?php endif; ?>
 
         <?php if ($isPopular): ?>
-            <span class="absolute top-2.5 right-2.5 z-20 px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-500 text-white uppercase tracking-wider shadow">
+            <span class="absolute top-2.5 right-2.5 z-20 px-2 py-0.5 rounded-full text-xs font-bold bg-brand-500 text-white uppercase tracking-wider shadow">
                 Populer
             </span>
         <?php endif; ?>
 
         <!-- Text Info -->
         <div class="relative z-20">
-            <span class="text-[10px] uppercase font-semibold text-brand-400 tracking-wider">
+            <span class="text-xs uppercase font-semibold text-brand-400 tracking-wider">
                 <?= esc($publisher) ?>
             </span>
-            <h3 class="font-display font-bold text-base sm:text-lg text-text-strong uppercase tracking-wide group-hover:text-brand-400 transition-colors line-clamp-1">
+            <h3 class="font-sans font-bold text-base sm:text-lg text-text-strong uppercase tracking-wide group-hover:text-brand-400 transition-colors">
                 <?= esc($name) ?>
             </h3>
         </div>

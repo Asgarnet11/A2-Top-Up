@@ -9,10 +9,6 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="alternate icon" href="/favicon.ico">
 
-    <!-- Fonts -->
-    <link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-
     <!-- Tailwind CSS 4 -->
     <link rel="stylesheet" href="/assets/css/app.css?v=<?= file_exists(FCPATH . 'assets/css/app.css') ? filemtime(FCPATH . 'assets/css/app.css') : '1.0' ?>">
 
@@ -41,10 +37,10 @@
             <div class="h-16 flex items-center gap-3 px-6 border-b border-white/10 bg-[#0a0b10]">
                 <img src="/assets/img/icon.svg" alt="A2 Topup" class="w-8 h-8">
                 <div>
-                    <div class="font-display font-black text-lg text-text-strong tracking-wide uppercase">
+                    <div class="font-sans font-black text-lg text-text-strong tracking-wide uppercase">
                         A2 <span class="text-brand-500">CONTROL</span>
                     </div>
-                    <div class="text-[10px] tracking-widest text-text-muted font-mono uppercase">Topup Operations</div>
+                    <div class="text-xs tracking-widest text-text-muted font-mono uppercase">Topup Operations</div>
                 </div>
             </div>
 
@@ -72,11 +68,11 @@
                         $needsReviewBadge = $db->table('orders')->where('status', 'NEEDS_REVIEW')->countAllResults();
                     ?>
                     <?php if ($needsReviewBadge > 0): ?>
-                        <span class="px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-mono font-bold animate-pulse">
+                        <span class="px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-mono font-bold animate-pulse">
                             <?= $needsReviewBadge ?> review
                         </span>
                     <?php elseif ($pendingBadge > 0): ?>
-                        <span class="px-1.5 py-0.5 rounded-full bg-white/10 text-text-muted text-[10px] font-mono font-bold">
+                        <span class="px-1.5 py-0.5 rounded-full bg-white/10 text-text-muted text-xs font-mono font-bold">
                             <?= $pendingBadge ?>
                         </span>
                     <?php endif; ?>
@@ -108,7 +104,7 @@
 
                 <?php if ($isOwner): ?>
                     <div class="pt-4 pb-1">
-                        <div class="px-3.5 text-[10px] font-mono uppercase tracking-widest text-text-muted/60">Khusus Owner</div>
+                        <div class="px-3.5 text-xs font-mono uppercase tracking-widest text-text-muted">Khusus Owner</div>
                     </div>
 
                     <!-- Laporan Keuangan -->
@@ -140,7 +136,7 @@
 
         <!-- Sidebar Bottom: System Diagnostics -->
         <div class="p-4 border-t border-white/10 space-y-3 bg-[#0a0b10]">
-            <div class="px-2.5 py-2 rounded-xl bg-white/[0.03] border border-white/5 space-y-1.5 text-[11px] font-mono">
+            <div class="px-2.5 py-2 rounded-xl bg-white/[0.03] border border-white/5 space-y-1.5 text-xs font-mono">
                 <div class="flex items-center justify-between text-text-muted">
                     <span>PHP Runtime</span>
                     <span class="text-emerald-400 font-bold">8.4.27 FPM</span>
@@ -163,7 +159,7 @@
                     </div>
                     <div class="truncate">
                         <div class="text-xs font-bold text-text-strong truncate"><?= esc($user->username ?? 'Admin') ?></div>
-                        <div class="text-[10px] text-text-muted font-mono uppercase"><?= $isOwner ? 'Owner' : 'Operator' ?></div>
+                        <div class="text-xs text-text-muted font-mono uppercase"><?= $isOwner ? 'Owner' : 'Operator' ?></div>
                     </div>
                 </div>
                 <a href="/<?= $adminPath ?>/logout" title="Keluar Admin" class="p-1.5 text-text-muted hover:text-rose-400 transition-colors rounded-lg hover:bg-white/5">
@@ -198,7 +194,7 @@
                     <input
                         type="text"
                         placeholder="Cari invoice, ID game, kontak (tekan Enter)..."
-                        class="w-full bg-[#141520] border border-white/10 rounded-xl pl-9 pr-4 py-2 text-xs text-text-strong placeholder:text-text-muted/60 focus:outline-none focus:border-brand-500 font-sans transition-all"
+                        class="w-full bg-[#141520] border border-white/10 rounded-xl pl-9 pr-4 py-2 text-xs text-text-strong placeholder:text-text-muted focus:outline-none focus:border-brand-500 font-sans transition-all"
                         onkeydown="if(event.key==='Enter'){ window.location.href='/<?= $adminPath ?>/transaksi?search='+encodeURIComponent(this.value); }"
                     >
                 </div>

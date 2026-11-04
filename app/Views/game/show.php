@@ -14,9 +14,9 @@
     <!-- Breadcrumb -->
     <nav class="flex items-center gap-2 mb-6 text-xs text-text-muted" aria-label="Breadcrumb">
         <a href="/" class="hover:text-brand-400 transition-colors">Beranda</a>
-        <span class="text-white/20">/</span>
+        <span class="text-text-muted">/</span>
         <a href="/game" class="hover:text-brand-400 transition-colors">Daftar Game</a>
-        <span class="text-white/20">/</span>
+        <span class="text-text-muted">/</span>
         <span class="text-text-strong font-semibold truncate"><?= esc($game['name']) ?></span>
     </nav>
 
@@ -49,13 +49,13 @@
 
             <div class="space-y-2 flex-1">
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-brand-500 text-white">
+                    <span class="px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-brand-500 text-white">
                         <?= esc($game['category']) ?>
                     </span>
                     <span class="text-xs font-semibold text-text-muted">
                         <?= esc($game['publisher'] ?? 'Official') ?>
                     </span>
-                    <span class="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                    <span class="inline-flex items-center gap-1 text-xs font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                         <span>Fulfillment Otomatis 24 Jam</span>
                     </span>
@@ -85,10 +85,10 @@
             <section class="bg-ink-900 border border-white/10 rounded-3xl p-5 sm:p-7 space-y-5" id="step-1">
                 <div class="flex items-center justify-between pb-3 border-b border-white/10">
                     <div class="flex items-center gap-3">
-                        <div class="w-7 h-7 rounded-full bg-brand-500 text-white font-display font-bold flex items-center justify-center text-xs shadow">
+                        <div class="w-7 h-7 rounded-full bg-brand-500 text-white font-sans font-bold flex items-center justify-center text-xs shadow">
                             1
                         </div>
-                        <h2 class="font-display font-black text-lg sm:text-xl uppercase tracking-wider text-text-strong">
+                        <h2 class="font-sans font-black text-lg sm:text-xl uppercase tracking-wider text-text-strong">
                             Masukkan Data Akun
                         </h2>
                     </div>
@@ -119,7 +119,7 @@
                                 @input="validateUserId"
                                 placeholder="Contoh: 12345678"
                                 required
-                                class="w-full bg-ink-950 border rounded-xl px-4 py-3 text-sm text-text-strong placeholder:text-text-muted/60 focus:outline-none focus:ring-2 focus:ring-brand-400 transition-all font-mono"
+                                class="w-full bg-ink-950 border rounded-xl px-4 py-3 text-sm text-text-strong placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-brand-400 transition-all font-mono"
                                 :class="userIdError ? 'border-rose-500 focus:ring-rose-500' : (customerNo && !userIdError ? 'border-emerald-500/60 focus:ring-emerald-400' : 'border-white/10')"
                             >
                             <span x-show="customerNo && !userIdError" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-emerald-400 pointer-events-none" style="display: none;">
@@ -143,7 +143,7 @@
                                 x-model="zoneId"
                                 placeholder="Contoh: 1234"
                                 required
-                                class="w-full bg-ink-950 border border-white/10 rounded-xl px-4 py-3 text-sm text-text-strong placeholder:text-text-muted/60 focus:outline-none focus:ring-2 focus:ring-brand-400 transition-all font-mono"
+                                class="w-full bg-ink-950 border border-white/10 rounded-xl px-4 py-3 text-sm text-text-strong placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-brand-400 transition-all font-mono"
                             >
                         </div>
                     <?php endif; ?>
@@ -161,11 +161,11 @@
             <section class="bg-ink-900 border border-white/10 rounded-3xl p-5 sm:p-7 space-y-5" id="step-2">
                 <div class="flex items-center justify-between pb-3 border-b border-white/10">
                     <div class="flex items-center gap-3">
-                        <div class="w-7 h-7 rounded-full bg-brand-500 text-white font-display font-bold flex items-center justify-center text-xs shadow">
+                        <div class="w-7 h-7 rounded-full bg-brand-500 text-white font-sans font-bold flex items-center justify-center text-xs shadow">
                             2
                         </div>
                         <div>
-                            <h2 class="font-display font-black text-lg sm:text-xl uppercase tracking-wider text-text-strong">
+                            <h2 class="font-sans font-black text-lg sm:text-xl uppercase tracking-wider text-text-strong">
                                 Pilih Nominal
                             </h2>
                             <p class="text-xs text-text-muted">Pilih paket item game atau voucher yang diinginkan</p>
@@ -183,14 +183,14 @@
                             :class="selectedProductId === <?= (int) $product['id'] ?> ? 'bg-ink-950 border-brand-500 shadow-glow-brand ring-1 ring-brand-500' : 'bg-ink-950/60 border-white/10 hover:border-white/20 hover:bg-ink-950'"
                         >
                             <?php if (! empty($product['badge'])): ?>
-                                <span class="absolute -top-2.5 right-3 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-brand-500 text-white shadow">
+                                <span class="absolute -top-2.5 right-3 px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-brand-500 text-white shadow">
                                     <?= esc($product['badge']) ?>
                                 </span>
                             <?php endif; ?>
 
                             <div class="space-y-1">
                                 <div class="flex items-center justify-between">
-                                    <h3 class="font-display font-bold text-xs sm:text-sm text-text-strong uppercase tracking-tight group-hover:text-brand-400 transition-colors line-clamp-1">
+                                    <h3 class="font-sans font-bold text-xs sm:text-sm text-text-strong tracking-normal group-hover:text-brand-400 transition-colors leading-snug">
                                         <?= esc($product['name']) ?>
                                     </h3>
                                     <!-- Selection dot indicator -->
@@ -214,11 +214,11 @@
             <section class="bg-ink-900 border border-white/10 rounded-3xl p-5 sm:p-7 space-y-5" id="step-3">
                 <div class="flex items-center justify-between pb-3 border-b border-white/10">
                     <div class="flex items-center gap-3">
-                        <div class="w-7 h-7 rounded-full bg-brand-500 text-white font-display font-bold flex items-center justify-center text-xs shadow">
+                        <div class="w-7 h-7 rounded-full bg-brand-500 text-white font-sans font-bold flex items-center justify-center text-xs shadow">
                             3
                         </div>
                         <div>
-                            <h2 class="font-display font-black text-lg sm:text-xl uppercase tracking-wider text-text-strong">
+                            <h2 class="font-sans font-black text-lg sm:text-xl uppercase tracking-wider text-text-strong">
                                 Pilih Metode Pembayaran
                             </h2>
                             <p class="text-xs text-text-muted">Konfirmasi instan &bull; Biaya admin transparan</p>
@@ -252,10 +252,10 @@
                                             <?php endif; ?>
 
                                             <div class="min-w-0">
-                                                <div class="font-display font-bold text-xs sm:text-sm text-text-strong uppercase tracking-wide truncate">
+                                                <div class="font-sans font-bold text-xs sm:text-sm text-text-strong uppercase tracking-wide truncate">
                                                     <?= esc($m['name']) ?>
                                                 </div>
-                                                <div class="text-[11px] text-text-muted font-mono">
+                                                <div class="text-xs text-text-muted font-mono">
                                                     Biaya: <?= $m['fee_type'] === 'percentage' ? ($m['fee_rate'] * 100) . '%' : 'Rp ' . number_format($m['fee_rate'], 0, ',', '.') ?>
                                                 </div>
                                             </div>
@@ -267,7 +267,7 @@
                                                 -
                                             </div>
                                             <?php if (! empty($m['badge'])): ?>
-                                                <span class="inline-block px-1.5 py-0.2 rounded text-[9px] font-bold bg-white/5 border border-white/10 text-emerald-400 uppercase">
+                                                <span class="inline-block px-1.5 py-0.2 rounded text-xs font-bold bg-white/5 border border-white/10 text-emerald-400 uppercase">
                                                     <?= esc($m['badge']) ?>
                                                 </span>
                                             <?php endif; ?>
@@ -283,11 +283,11 @@
             <!-- LANGKAH 4: Kontak Bukti Pembayaran -->
             <section class="bg-ink-900 border border-white/10 rounded-3xl p-5 sm:p-7 space-y-4" id="step-4">
                 <div class="flex items-center gap-3 pb-3 border-b border-white/10">
-                    <div class="w-7 h-7 rounded-full bg-brand-500 text-white font-display font-bold flex items-center justify-center text-xs shadow">
+                    <div class="w-7 h-7 rounded-full bg-brand-500 text-white font-sans font-bold flex items-center justify-center text-xs shadow">
                         4
                     </div>
                     <div>
-                        <h2 class="font-display font-black text-lg sm:text-xl uppercase tracking-wider text-text-strong">
+                        <h2 class="font-sans font-black text-lg sm:text-xl uppercase tracking-wider text-text-strong">
                             Nomor Kontak
                         </h2>
                         <p class="text-xs text-text-muted">Untuk bukti transaksi dan notifikasi status pesanan</p>
@@ -310,11 +310,11 @@
                                 x-model="contact"
                                 placeholder="Contoh: 081234567890 atau email@domain.com"
                                 required
-                                class="w-full bg-ink-950 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm text-text-strong placeholder:text-text-muted/60 focus:outline-none focus:ring-2 focus:ring-brand-400 transition-all font-mono"
+                                class="w-full bg-ink-950 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm text-text-strong placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-brand-400 transition-all font-mono"
                             >
                         </div>
                     </div>
-                    <p class="text-[11px] text-text-muted">
+                    <p class="text-xs text-text-muted">
                         Invoice pembayaran, status pengisian, dan riwayat pesanan dikirimkan secara otomatis ke kontak ini.
                     </p>
                 </div>
@@ -325,10 +325,10 @@
         <div class="lg:col-span-4 sticky top-24 space-y-4">
             <div class="bg-ink-900 border border-white/10 rounded-3xl p-5 sm:p-6 space-y-5 shadow-card">
                 <div class="flex items-center gap-3 pb-3 border-b border-white/10">
-                    <div class="w-7 h-7 rounded-full bg-brand-500 text-white font-display font-bold flex items-center justify-center text-xs shadow">
+                    <div class="w-7 h-7 rounded-full bg-brand-500 text-white font-sans font-bold flex items-center justify-center text-xs shadow">
                         5
                     </div>
-                    <h3 class="font-display font-black text-lg uppercase tracking-wider text-text-strong">
+                    <h3 class="font-sans font-black text-lg uppercase tracking-wider text-text-strong">
                         Ringkasan Pesanan
                     </h3>
                 </div>
@@ -361,18 +361,18 @@
                     <!-- Price -->
                     <div class="flex justify-between py-1">
                         <span class="text-text-muted">Harga Produk</span>
-                        <span class="font-semibold text-text-strong font-mono" x-text="formatRupiah(selectedProductPrice)">Rp 0</span>
+                        <span class="font-semibold text-text-strong font-mono tabular-nums" x-text="formatRupiah(selectedProductPrice)">Rp 0</span>
                     </div>
 
                     <!-- Fee -->
                     <div class="flex justify-between py-1">
                         <span class="text-text-muted">Biaya Layanan</span>
-                        <span class="font-semibold text-text-strong font-mono" x-text="formatRupiah(paymentFee)">Rp 0</span>
+                        <span class="font-semibold text-text-strong font-mono tabular-nums" x-text="formatRupiah(paymentFee)">Rp 0</span>
                     </div>
 
                     <!-- Total -->
                     <div class="pt-3 border-t border-brand-500/30 flex justify-between items-baseline">
-                        <span class="font-display font-bold uppercase text-sm text-text-strong">Total Bayar</span>
+                        <span class="font-sans font-bold uppercase text-sm text-text-strong">Total Bayar</span>
                         <span class="font-display font-black text-2xl text-brand-400 tabular-nums" x-text="formatRupiah(totalAmount)">Rp 0</span>
                     </div>
                 </div>
@@ -380,7 +380,7 @@
                 <button
                     type="submit"
                     :disabled="!isFormValid || isSubmitting"
-                    class="cut-corner w-full bg-brand-500 hover:bg-brand-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-display font-bold tracking-wider text-base py-3.5 uppercase shadow-glow-brand transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    class="cut-corner w-full bg-brand-500 hover:bg-brand-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-sans font-bold tracking-wider text-base py-3.5 uppercase shadow-glow-brand transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                     <span x-text="isSubmitting ? 'Memproses Pesanan...' : 'Bayar Sekarang'">Bayar Sekarang</span>
                     <svg x-show="!isSubmitting" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -391,7 +391,7 @@
                     </svg>
                 </button>
 
-                <p class="text-[11px] text-center text-text-muted">
+                <p class="text-xs text-center text-text-muted">
                     Dengan mengeklik Bayar Sekarang, Anda menyetujui <a href="/syarat" class="text-brand-400 underline hover:text-brand-300">Syarat &amp; Ketentuan</a> kami.
                 </p>
             </div>
@@ -401,10 +401,10 @@
         <div class="fixed bottom-0 inset-x-0 bg-ink-950/95 border-t border-brand-500/30 p-3.5 z-40 lg:hidden backdrop-blur-md shadow-2xl">
             <div class="flex items-center justify-between gap-3 max-w-lg mx-auto">
                 <div class="min-w-0">
-                    <div class="text-[10px] text-text-muted uppercase font-mono truncate" x-text="selectedProductName ? selectedProductName : 'Pilih nominal dahulu'">
+                    <div class="text-xs text-text-muted uppercase font-mono truncate" x-text="selectedProductName ? selectedProductName : 'Pilih nominal dahulu'">
                         Pilih nominal dahulu
                     </div>
-                    <div class="text-lg font-display font-black text-brand-400 tabular-nums" x-text="formatRupiah(totalAmount)">
+                    <div class="text-lg font-sans font-black text-brand-400 tabular-nums" x-text="formatRupiah(totalAmount)">
                         Rp 0
                     </div>
                 </div>
@@ -412,7 +412,7 @@
                 <button
                     type="submit"
                     :disabled="!isFormValid || isSubmitting"
-                    class="cut-corner px-6 py-3 bg-brand-500 hover:bg-brand-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-display font-bold tracking-wider text-sm uppercase shadow-glow-brand transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
+                    class="cut-corner px-6 py-3 bg-brand-500 hover:bg-brand-600 disabled:opacity-40 disabled:cursor-not-allowed text-white font-sans font-bold tracking-wider text-sm uppercase shadow-glow-brand transition-all flex items-center gap-1.5 shrink-0 cursor-pointer"
                 >
                     <span x-text="isSubmitting ? 'Memproses...' : 'Bayar Sekarang'">Bayar Sekarang</span>
                     <svg x-show="!isSubmitting" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -437,11 +437,11 @@
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
                 <div class="flex items-center gap-2">
                     <svg class="w-5 h-5 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    <h3 class="font-display font-black text-lg uppercase text-text-strong tracking-wide">
+                    <h3 class="font-sans font-black text-lg uppercase text-text-strong tracking-wide">
                         Petunjuk ID <?= esc($game['name']) ?>
                     </h3>
                 </div>
-                <button type="button" @click="guideModalOpen = false" class="text-text-muted hover:text-white p-1 rounded-lg">
+                <button type="button" @click="guideModalOpen = false" aria-label="Tutup panduan" class="text-text-muted hover:text-white p-1 rounded-lg cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
@@ -453,7 +453,7 @@
 
                 <!-- Visual Box Diagram -->
                 <div class="p-4 rounded-2xl bg-ink-950 border border-white/10 space-y-2">
-                    <div class="font-mono text-[11px] text-text-muted uppercase">Contoh Format:</div>
+                    <div class="font-mono text-xs text-text-muted uppercase">Contoh Format:</div>
                     <div class="flex items-center gap-2 font-mono text-sm">
                         <span class="bg-brand-500/20 text-brand-400 px-2 py-1 rounded font-bold">User ID: 12345678</span>
                         <?php if ($game['has_zone']): ?>
@@ -462,7 +462,7 @@
                     </div>
                 </div>
 
-                <ul class="space-y-1.5 text-text-muted text-[11px]">
+                <ul class="space-y-1.5 text-text-muted text-xs">
                     <li class="flex items-center gap-2">
                         <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                         <span>Pastikan Anda memasukkan angka tanpa spasi atau simbol tambahan.</span>

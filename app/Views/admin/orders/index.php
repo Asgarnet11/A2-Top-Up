@@ -19,14 +19,14 @@
         <form action="/<?= esc($adminPath) ?>/transaksi" method="get" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
             <!-- Search -->
             <div class="lg:col-span-1">
-                <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1.5">Pencarian</label>
+                <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1.5">Pencarian</label>
                 <input type="text" name="search" value="<?= esc($filters['search']) ?>" placeholder="Invoice / ID Game / Kontak"
                     class="w-full px-3 py-2 bg-surface-base border border-white/10 rounded-xl text-xs text-text-strong placeholder-text-muted/40 focus:outline-none focus:border-brand-500">
             </div>
 
             <!-- Status -->
             <div>
-                <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1.5">Status Pesanan</label>
+                <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1.5">Status Pesanan</label>
                 <select name="status" class="w-full px-3 py-2 bg-surface-base border border-white/10 rounded-xl text-xs text-text-strong focus:outline-none focus:border-brand-500">
                     <option value="">Semua Status</option>
                     <?php
@@ -53,14 +53,14 @@
 
             <!-- Date From -->
             <div>
-                <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1.5">Dari Tanggal</label>
+                <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1.5">Dari Tanggal</label>
                 <input type="date" name="date_from" value="<?= esc($filters['date_from']) ?>"
                     class="w-full px-3 py-2 bg-surface-base border border-white/10 rounded-xl text-xs text-text-strong focus:outline-none focus:border-brand-500">
             </div>
 
             <!-- Date To -->
             <div>
-                <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1.5">Sampai Tanggal</label>
+                <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1.5">Sampai Tanggal</label>
                 <input type="date" name="date_to" value="<?= esc($filters['date_to']) ?>"
                     class="w-full px-3 py-2 bg-surface-base border border-white/10 rounded-xl text-xs text-text-strong focus:outline-none focus:border-brand-500">
             </div>
@@ -106,7 +106,7 @@
                     <?php else: ?>
                         <?php foreach ($orders as $order): ?>
                             <tr class="hover:bg-white/[0.02] transition-colors">
-                                <td class="py-3.5 px-4 font-mono text-text-muted text-[11px] whitespace-nowrap">
+                                <td class="py-3.5 px-4 font-mono text-text-muted text-xs whitespace-nowrap">
                                     <?= esc($order['created_at']) ?>
                                 </td>
                                 <td class="py-3.5 px-4 font-mono font-semibold text-text-strong whitespace-nowrap">
@@ -116,13 +116,13 @@
                                 </td>
                                 <td class="py-3.5 px-4">
                                     <div class="font-semibold text-text-strong"><?= esc($order['game_name'] ?? '-') ?></div>
-                                    <div class="text-[11px] text-text-muted"><?= esc($order['product_name'] ?? '-') ?></div>
+                                    <div class="text-xs text-text-muted"><?= esc($order['product_name'] ?? '-') ?></div>
                                 </td>
-                                <td class="py-3.5 px-4 font-mono text-[11px] text-text-muted">
+                                <td class="py-3.5 px-4 font-mono text-xs text-text-muted">
                                     <?= esc($order['customer_no']) ?>
                                     <?= ! empty($order['zone_id']) ? '(' . esc($order['zone_id']) . ')' : '' ?>
                                 </td>
-                                <td class="py-3.5 px-4 font-mono text-[11px] text-text-muted">
+                                <td class="py-3.5 px-4 font-mono text-xs text-text-muted">
                                     <?= esc($order['masked_contact']) ?>
                                 </td>
                                 <td class="py-3.5 px-4 font-semibold text-text-strong whitespace-nowrap">
@@ -140,7 +140,7 @@
                                             default => 'bg-white/10 text-text-muted border-white/20'
                                         };
                                     ?>
-                                    <span class="inline-block px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-semibold <?= $statusClass ?>">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full border text-xs font-mono font-semibold <?= $statusClass ?>">
                                         <?= esc($order['status']) ?>
                                     </span>
                                 </td>

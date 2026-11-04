@@ -2,7 +2,7 @@
     <div class="mb-6">
         <div class="flex items-center gap-2 mb-1">
             <span class="w-2 h-2 rounded-full bg-brand-500"></span>
-            <span class="font-display font-bold uppercase tracking-widest text-xs text-brand-400">
+            <span class="font-sans font-bold uppercase tracking-widest text-xs text-brand-400">
                 Keunggulan Layanan
             </span>
         </div>
@@ -42,10 +42,10 @@
 
                     <!-- Title & Copy -->
                     <div>
-                        <h3 class="font-display font-black text-sm sm:text-base uppercase tracking-wider text-text-strong group-hover:text-brand-400 transition-colors">
+                        <h3 class="font-sans font-black text-sm sm:text-base uppercase tracking-wider text-text-strong group-hover:text-brand-400 transition-colors">
                             <?= esc($feature['title']) ?>
                         </h3>
-                        <p class="text-[11px] sm:text-xs text-text-muted mt-1 leading-relaxed">
+                        <p class="text-xs sm:text-xs text-text-muted mt-1 leading-relaxed">
                             <?= esc($feature['description']) ?>
                         </p>
                     </div>

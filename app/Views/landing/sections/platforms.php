@@ -8,7 +8,7 @@
             <!-- Label on Left -->
             <div class="flex items-center gap-2 pr-5 border-r border-white/10 shrink-0">
                 <span class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></span>
-                <span class="font-display font-black text-xs uppercase tracking-widest text-brand-400 whitespace-nowrap">
+                <span class="font-sans font-black text-xs uppercase tracking-widest text-brand-400 whitespace-nowrap">
                     TERSEDIA UNTUK
                 </span>
             </div>

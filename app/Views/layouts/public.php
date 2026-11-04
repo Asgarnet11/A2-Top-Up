@@ -23,9 +23,8 @@ $isAdmin = $user && $user->inGroup('owner', 'operator');
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="alternate icon" href="/favicon.ico">
 
-    <!-- Preload Hero Display Font -->
+    <!-- Preload Hero Display Font (Rule 9: preload hanya font judul hero) -->
     <link rel="preload" href="/assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 
     <!-- Tailwind CSS 4 -->
     <link rel="stylesheet" href="/assets/css/app.css?v=<?= file_exists(FCPATH . 'assets/css/app.css') ? filemtime(FCPATH . 'assets/css/app.css') : '1.0' ?>">
@@ -81,7 +80,7 @@ $isAdmin = $user && $user->inGroup('owner', 'operator');
             </a>
 
             <!-- Desktop Menu with Active Crimson Indicator (C3) -->
-            <nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+            <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-7 text-sm font-medium">
                 <a href="/" class="<?= $currentPath === '' ? 'text-brand-400 font-bold border-b-2 border-brand-500 pb-1' : 'text-text-strong/90 hover:text-brand-400 transition-colors pb-1' ?>">
                     Beranda
                 </a>
@@ -129,7 +128,7 @@ $isAdmin = $user && $user->inGroup('owner', 'operator');
                         >
                             <div class="px-3 py-2 border-b border-white/5">
                                 <div class="font-bold text-text-strong truncate"><?= esc($user->username ?? 'Pengguna') ?></div>
-                                <div class="text-[11px] text-text-muted truncate"><?= esc($user->email ?? '') ?></div>
+                                <div class="text-xs text-text-muted truncate"><?= esc($user->email ?? '') ?></div>
                             </div>
                             <a href="/dashboard" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-text-strong hover:bg-brand-500/10 hover:text-brand-300 transition-colors">
                                 <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
@@ -146,7 +145,7 @@ $isAdmin = $user && $user->inGroup('owner', 'operator');
                                         <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                         <span>Panel Admin</span>
                                     </span>
-                                    <span class="px-1.5 py-0.5 rounded bg-brand-500 text-white text-[9px] uppercase font-mono">Staff</span>
+                                    <span class="px-1.5 py-0.5 rounded bg-brand-500 text-white text-xs uppercase font-mono">Staff</span>
                                 </a>
                             <?php endif; ?>
                             <div class="border-t border-white/5 pt-1">
@@ -168,7 +167,7 @@ $isAdmin = $user && $user->inGroup('owner', 'operator');
                 <?php endif; ?>
 
                 <!-- Primary CTA Button (B4) -->
-                <a href="/game" class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-display font-bold tracking-wider text-xs sm:text-sm px-4 sm:px-5 py-2 uppercase shadow-glow-brand transition-all flex items-center gap-1.5 shrink-0">
+                <a href="/game" class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-sans font-bold tracking-wider text-xs sm:text-sm px-4 sm:px-5 py-2 uppercase shadow-glow-brand transition-all flex items-center gap-1.5 shrink-0">
                     <span>Top Up Sekarang</span>
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
@@ -207,7 +206,7 @@ $isAdmin = $user && $user->inGroup('owner', 'operator');
                 <div class="flex items-center justify-between pb-4 border-b border-white/10">
                     <div class="flex items-center gap-2.5">
                         <img src="/assets/img/icon.svg" alt="A2 Topup" class="w-7 h-7">
-                        <span class="font-display font-bold text-lg text-text-strong uppercase tracking-tight">
+                        <span class="font-sans font-bold text-lg text-text-strong uppercase tracking-tight">
                             A2 <span class="text-brand-500">TOPUP</span>
                         </span>
                     </div>
@@ -257,7 +256,7 @@ $isAdmin = $user && $user->inGroup('owner', 'operator');
                         Keluar Akun
                     </a>
                 <?php else: ?>
-                    <a href="/login" class="flex items-center justify-center w-full py-2.5 rounded-xl bg-brand-500 text-white font-display font-bold uppercase tracking-wider text-xs shadow-glow-brand">
+                    <a href="/login" class="flex items-center justify-center w-full py-2.5 rounded-xl bg-brand-500 text-white font-sans font-bold uppercase tracking-wider text-xs shadow-glow-brand">
                         Masuk Akun
                     </a>
                     <a href="/register" class="flex items-center justify-center w-full py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs font-semibold text-text-strong">
@@ -288,7 +287,7 @@ $isAdmin = $user && $user->inGroup('owner', 'operator');
                     <p class="text-xs text-text-body leading-relaxed">
                         Platform penyedia layanan top up voucher game dan produk digital otomatis nomor satu. Transaksi kilat 24 jam dengan sistem keamanan terpercaya.
                     </p>
-                    <div class="pt-2 text-[11px] font-mono text-text-muted space-y-1">
+                    <div class="pt-2 text-xs font-mono text-text-muted space-y-1">
                         <div>PT A2 Digital Solusindo</div>
                         <div>NIB: 1234567890123 &bull; PSE Kominfo Terdaftar</div>
                         <div class="text-emerald-400 font-bold">Layanan CS: 24 Jam Nonstop</div>
@@ -300,7 +299,7 @@ $isAdmin = $user && $user->inGroup('owner', 'operator');
                     <button
                         type="button"
                         @click="openCol = (openCol === 1 ? null : 1)"
-                        class="w-full flex items-center justify-between font-display font-bold uppercase tracking-wider text-sm text-text-strong mb-2 md:mb-4 focus:outline-none"
+                        class="w-full flex items-center justify-between font-sans font-bold uppercase tracking-wider text-sm text-text-strong mb-2 md:mb-4 focus:outline-none"
                     >
                         <span>Peta Situs</span>
                         <svg class="w-4 h-4 md:hidden text-text-muted transition-transform" :class="openCol === 1 ? 'rotate-180 text-brand-400' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -318,7 +317,7 @@ $isAdmin = $user && $user->inGroup('owner', 'operator');
                     <button
                         type="button"
                         @click="openCol = (openCol === 2 ? null : 2)"
-                        class="w-full flex items-center justify-between font-display font-bold uppercase tracking-wider text-sm text-text-strong mb-2 md:mb-4 focus:outline-none"
+                        class="w-full flex items-center justify-between font-sans font-bold uppercase tracking-wider text-sm text-text-strong mb-2 md:mb-4 focus:outline-none"
                     >
                         <span>Bantuan &amp; Legal</span>
                         <svg class="w-4 h-4 md:hidden text-text-muted transition-transform" :class="openCol === 2 ? 'rotate-180 text-brand-400' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -334,7 +333,7 @@ $isAdmin = $user && $user->inGroup('owner', 'operator');
 
                 <!-- Column 3: Keamanan Pembayaran -->
                 <div>
-                    <h3 class="font-display font-bold uppercase tracking-wider text-sm text-text-strong mb-3 md:mb-4">
+                    <h3 class="font-sans font-bold uppercase tracking-wider text-sm text-text-strong mb-3 md:mb-4">
                         Metode Resmi
                     </h3>
                     <p class="text-xs text-text-muted mb-3 leading-relaxed">
@@ -399,24 +398,24 @@ $isAdmin = $user && $user->inGroup('owner', 'operator');
     </footer>
 
     <!-- Mobile Fixed Bottom Navigation Bar (C1) -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-ink-950/95 backdrop-blur-lg border-t border-white/10 flex items-center justify-around h-14 pb-[env(safe-area-inset-bottom,0px)] px-2">
-        <a href="/" class="flex flex-col items-center justify-center w-14 h-full text-[10px] font-semibold transition-colors <?= $currentPath === '' ? 'text-brand-400 font-bold' : 'text-text-muted hover:text-text-strong' ?>">
+    <nav aria-label="Navigasi Bawah" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-ink-950/95 backdrop-blur-lg border-t border-white/10 flex items-center justify-around h-14 pb-[env(safe-area-inset-bottom,0px)] px-2">
+        <a href="/" class="flex flex-col items-center justify-center w-14 h-full text-xs font-semibold transition-colors <?= $currentPath === '' ? 'text-brand-400 font-bold' : 'text-text-muted hover:text-text-strong' ?>">
             <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
             <span>Beranda</span>
         </a>
-        <a href="/game" class="flex flex-col items-center justify-center w-14 h-full text-[10px] font-semibold transition-colors <?= str_starts_with($currentPath, 'game') ? 'text-brand-400 font-bold' : 'text-text-muted hover:text-text-strong' ?>">
+        <a href="/game" class="flex flex-col items-center justify-center w-14 h-full text-xs font-semibold transition-colors <?= str_starts_with($currentPath, 'game') ? 'text-brand-400 font-bold' : 'text-text-muted hover:text-text-strong' ?>">
             <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>
             <span>Game</span>
         </a>
-        <a href="/order/check" class="flex flex-col items-center justify-center w-14 h-full text-[10px] font-semibold transition-colors <?= str_starts_with($currentPath, 'order/check') ? 'text-brand-400 font-bold' : 'text-text-muted hover:text-text-strong' ?>">
+        <a href="/order/check" class="flex flex-col items-center justify-center w-14 h-full text-xs font-semibold transition-colors <?= str_starts_with($currentPath, 'order/check') ? 'text-brand-400 font-bold' : 'text-text-muted hover:text-text-strong' ?>">
             <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
             <span>Lacak</span>
         </a>
-        <a href="/faq" class="flex flex-col items-center justify-center w-14 h-full text-[10px] font-semibold transition-colors <?= str_starts_with($currentPath, 'faq') ? 'text-brand-400 font-bold' : 'text-text-muted hover:text-text-strong' ?>">
+        <a href="/faq" class="flex flex-col items-center justify-center w-14 h-full text-xs font-semibold transition-colors <?= str_starts_with($currentPath, 'faq') ? 'text-brand-400 font-bold' : 'text-text-muted hover:text-text-strong' ?>">
             <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span>Bantuan</span>
         </a>
-        <a href="<?= $user ? '/dashboard' : '/login' ?>" class="flex flex-col items-center justify-center w-14 h-full text-[10px] font-semibold transition-colors <?= (str_starts_with($currentPath, 'dashboard') || str_starts_with($currentPath, 'login')) ? 'text-brand-400 font-bold' : 'text-text-muted hover:text-text-strong' ?>">
+        <a href="<?= $user ? '/dashboard' : '/login' ?>" class="flex flex-col items-center justify-center w-14 h-full text-xs font-semibold transition-colors <?= (str_starts_with($currentPath, 'dashboard') || str_starts_with($currentPath, 'login')) ? 'text-brand-400 font-bold' : 'text-text-muted hover:text-text-strong' ?>">
             <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
             <span>Akun</span>
         </a>

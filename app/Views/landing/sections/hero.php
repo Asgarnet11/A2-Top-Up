@@ -65,9 +65,9 @@ $gamesJson = json_encode(array_values(array_map(static function($g) {
                     </span>
                 </h1>
                 <!-- Realistic, verifiable value claim (B5) -->
-                <p class="font-display font-bold text-sm sm:text-lg uppercase tracking-wider text-text-strong/90 pt-1 flex flex-wrap items-center gap-1.5">
+                <p class="font-sans font-bold text-sm sm:text-lg uppercase tracking-wider text-text-strong/90 pt-1 flex flex-wrap items-center gap-1.5">
                     <span>Diproses Otomatis 24 Jam &bull; Status Transaksi Real-Time</span>
-                    <a href="/syarat" class="text-[11px] font-sans font-normal text-brand-400 hover:text-brand-300 underline tracking-normal lowercase">(syarat jaminan)</a>
+                    <a href="/syarat" class="text-xs font-sans font-normal text-brand-400 hover:text-brand-300 underline tracking-normal lowercase">(syarat jaminan)</a>
                 </p>
             </div>
 
@@ -83,24 +83,24 @@ $gamesJson = json_encode(array_values(array_map(static function($g) {
                         <div class="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-brand-500 corner-glow"></div>
 
                         <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
-                            <span class="font-display font-black uppercase tracking-wider text-xs text-text-strong flex items-center gap-1.5">
+                            <span class="font-sans font-black uppercase tracking-wider text-xs text-text-strong flex items-center gap-1.5">
                                 <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                                 </svg>
                                 <span>Top Up Kilat 1-Klik</span>
                             </span>
-                            <span class="text-[10px] font-mono text-brand-400">Instan &bull; Otomatis</span>
+                            <span class="text-xs font-mono text-brand-400">Instan &bull; Otomatis</span>
                         </div>
 
                         <!-- Step 1: Select Game -->
                         <div class="relative">
-                            <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1">1. Pilih Game</label>
-                            <button type="button" @click="mobileDropdownOpen = !mobileDropdownOpen" class="w-full flex items-center justify-between px-3 py-2 bg-ink-950 border border-white/15 rounded-xl text-left text-xs text-text-strong hover:border-brand-500/50 transition-colors cursor-pointer">
+                            <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1">1. Pilih Game</label>
+                            <button type="button" @click="mobileDropdownOpen = !mobileDropdownOpen" aria-label="Pilih Game" class="w-full flex items-center justify-between px-3 py-2 bg-ink-950 border border-white/15 rounded-xl text-left text-xs text-text-strong hover:border-brand-500/50 transition-colors cursor-pointer">
                                 <div class="flex items-center gap-2 truncate">
                                     <template x-if="selectedGame && selectedGame.image">
                                         <img :src="selectedGame.image" :alt="selectedGameName" class="w-6 h-6 rounded-lg object-cover border border-white/10 shrink-0">
                                     </template>
-                                    <span class="font-bold truncate" x-text="selectedGameName"></span>
+                                    <span class="font-bold truncate" x-text="selectedGameName"><?= esc($firstGame['name'] ?? 'Mobile Legends') ?></span>
                                 </div>
                                 <svg class="w-4 h-4 text-text-muted shrink-0 transition-transform" :class="mobileDropdownOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
@@ -109,7 +109,7 @@ $gamesJson = json_encode(array_values(array_map(static function($g) {
 
                             <!-- Dropdown with Live Search (B3) -->
                             <div x-show="mobileDropdownOpen" @click.away="mobileDropdownOpen = false" x-transition.opacity.duration.150ms class="absolute z-50 left-0 right-0 mt-1 bg-ink-950 border border-brand-500/40 rounded-xl shadow-2xl p-2 max-h-56 overflow-y-auto space-y-1">
-                                <input type="text" x-model="searchQuery" placeholder="Cari nama game..." class="w-full px-2.5 py-1.5 bg-ink-900 border border-white/10 rounded-lg text-xs text-text-strong placeholder:text-text-muted/60 focus:outline-none focus:border-brand-500 mb-1">
+                                <input type="text" x-model="searchQuery" placeholder="Cari nama game..." class="w-full px-2.5 py-1.5 bg-ink-900 border border-white/10 rounded-lg text-xs text-text-strong placeholder:text-text-muted focus:outline-none focus:border-brand-500 mb-1">
                                 <template x-for="g in filteredGames" :key="g.id">
                                     <button type="button" @click="selectGame(g)" class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-left text-xs hover:bg-brand-500/10 hover:text-brand-300 transition-colors cursor-pointer" :class="selectedGameId === g.id ? 'bg-brand-500/20 text-brand-400 font-bold' : 'text-text-strong'">
                                         <template x-if="g.image">
@@ -123,19 +123,19 @@ $gamesJson = json_encode(array_values(array_map(static function($g) {
 
                         <!-- Step 2: Input User ID (and Zone ID if applicable) -->
                         <div>
-                            <label class="block text-[11px] font-semibold text-text-muted uppercase tracking-wider mb-1">2. Masukkan Data Akun</label>
+                            <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1">2. Masukkan Data Akun</label>
                             <div class="grid gap-2" :class="hasZone ? 'grid-cols-7' : 'grid-cols-1'">
                                 <div :class="hasZone ? 'col-span-4' : 'col-span-1'">
-                                    <input type="text" x-model="userId" placeholder="User ID Game" class="w-full px-3 py-2 bg-ink-950 border border-white/15 rounded-xl text-xs text-text-strong placeholder:text-text-muted/50 focus:outline-none focus:border-brand-500 font-mono">
+                                    <input type="text" x-model="userId" placeholder="User ID Game" class="w-full px-3 py-2 bg-ink-950 border border-white/15 rounded-xl text-xs text-text-strong placeholder:text-text-muted focus:outline-none focus:border-brand-500 font-mono">
                                 </div>
                                 <div x-show="hasZone" class="col-span-3">
-                                    <input type="text" x-model="zoneId" placeholder="Server/Zone" class="w-full px-3 py-2 bg-ink-950 border border-white/15 rounded-xl text-xs text-text-strong placeholder:text-text-muted/50 focus:outline-none focus:border-brand-500 font-mono">
+                                    <input type="text" x-model="zoneId" placeholder="Server/Zone" class="w-full px-3 py-2 bg-ink-950 border border-white/15 rounded-xl text-xs text-text-strong placeholder:text-text-muted focus:outline-none focus:border-brand-500 font-mono">
                                 </div>
                             </div>
                         </div>
 
                         <!-- Step 3: Button Go -->
-                        <button type="button" @click="goToCheckout()" class="cut-corner btn-shine bg-brand-500 hover:bg-brand-600 text-white font-display font-bold uppercase tracking-wider text-xs py-3 w-full shadow-glow-brand hover:shadow-[0_0_24px_rgba(226,32,60,0.5)] transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]">
+                        <button type="button" @click="goToCheckout()" class="cut-corner btn-shine bg-brand-500 hover:bg-brand-600 text-white font-sans font-bold uppercase tracking-wider text-xs py-3 w-full shadow-glow-brand hover:shadow-[0_0_24px_rgba(226,32,60,0.5)] transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]">
                             <span>Lanjut Pilih Nominal</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
@@ -152,7 +152,7 @@ $gamesJson = json_encode(array_values(array_map(static function($g) {
 
             <!-- Standardized CTA Buttons (B4) with Button Shine & Micro-interactions -->
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                <a href="#games" class="cut-corner btn-shine bg-brand-500 hover:bg-brand-600 text-white font-display font-bold tracking-wider text-sm sm:text-base px-8 py-3.5 uppercase shadow-glow-brand hover:shadow-[0_0_36px_rgba(226,32,60,0.6)] transition-all flex items-center justify-center gap-3 group text-center min-h-[48px] hover:scale-[1.02] active:scale-[0.98]">
+                <a href="#games" class="cut-corner btn-shine bg-brand-500 hover:bg-brand-600 text-white font-sans font-bold tracking-wider text-sm sm:text-base px-8 py-3.5 uppercase shadow-glow-brand hover:shadow-[0_0_36px_rgba(226,32,60,0.6)] transition-all flex items-center justify-center gap-3 group text-center min-h-[48px] hover:scale-[1.02] active:scale-[0.98]">
                     <span>Top Up Sekarang</span>
                     <svg class="w-4 h-4 group-hover:translate-x-1.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
@@ -189,15 +189,15 @@ $gamesJson = json_encode(array_values(array_map(static function($g) {
                     <!-- Card Header -->
                     <div class="relative z-10 flex items-center justify-between border-b border-white/10 pb-3">
                         <div>
-                            <span class="font-display font-black text-sm uppercase tracking-wider text-text-strong flex items-center gap-1.5">
+                            <span class="font-sans font-black text-sm uppercase tracking-wider text-text-strong flex items-center gap-1.5">
                                 <svg class="w-4 h-4 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                                 </svg>
                                 <span>WIDGET TOP UP CEPAT</span>
                             </span>
-                            <p class="text-[11px] text-text-muted mt-0.5">Isi ID akun dan langsung pilih paket nominal.</p>
+                            <p class="text-xs text-text-muted mt-0.5">Isi ID akun dan langsung pilih paket nominal.</p>
                         </div>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-brand-500/20 text-brand-400 border border-brand-500/30 uppercase">
+                        <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-brand-500/20 text-brand-400 border border-brand-500/30 uppercase">
                             INSTAN 24 JAM
                         </span>
                     </div>
@@ -207,14 +207,14 @@ $gamesJson = json_encode(array_values(array_map(static function($g) {
                         <label class="block text-xs font-semibold text-text-muted uppercase tracking-wider mb-1.5">
                             1. Pilih Game Favorit
                         </label>
-                        <button type="button" @click="desktopDropdownOpen = !desktopDropdownOpen" class="w-full flex items-center justify-between px-3.5 py-2.5 bg-ink-950 border border-white/15 rounded-xl text-left text-xs text-text-strong hover:border-brand-500/50 transition-colors cursor-pointer">
+                        <button type="button" @click="desktopDropdownOpen = !desktopDropdownOpen" aria-label="Pilih Game Favorit" class="w-full flex items-center justify-between px-3.5 py-2.5 bg-ink-950 border border-white/15 rounded-xl text-left text-xs text-text-strong hover:border-brand-500/50 transition-colors cursor-pointer">
                             <div class="flex items-center gap-2.5 truncate">
                                 <template x-if="selectedGame && selectedGame.image">
                                     <img :src="selectedGame.image" :alt="selectedGameName" class="w-7 h-7 rounded-lg object-cover border border-white/10 shrink-0">
                                 </template>
                                 <div>
-                                    <div class="font-bold text-text-strong text-xs truncate" x-text="selectedGameName"></div>
-                                    <div class="text-[10px] font-mono text-text-muted uppercase">Pilihan Aktif</div>
+                                    <div class="font-bold text-text-strong text-xs truncate" x-text="selectedGameName"><?= esc($firstGame['name'] ?? 'Mobile Legends') ?></div>
+                                    <div class="text-xs font-mono text-text-muted uppercase">Pilihan Aktif</div>
                                 </div>
                             </div>
                             <svg class="w-4 h-4 text-text-muted shrink-0 transition-transform" :class="desktopDropdownOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -225,7 +225,7 @@ $gamesJson = json_encode(array_values(array_map(static function($g) {
                         <!-- Dropdown list with autocomplete search -->
                         <div x-show="desktopDropdownOpen" @click.away="desktopDropdownOpen = false" x-transition.opacity.duration.150ms class="absolute z-50 left-0 right-0 mt-1 bg-ink-950 border border-brand-500/40 rounded-xl shadow-2xl p-2.5 max-h-64 overflow-y-auto space-y-1">
                             <div class="relative mb-2">
-                                <input type="text" x-model="searchQuery" placeholder="Ketik nama game..." class="w-full px-3 py-1.5 pl-8 bg-ink-900 border border-white/15 rounded-lg text-xs text-text-strong placeholder:text-text-muted/60 focus:outline-none focus:border-brand-500">
+                                <input type="text" x-model="searchQuery" placeholder="Ketik nama game..." class="w-full px-3 py-1.5 pl-8 bg-ink-900 border border-white/15 rounded-lg text-xs text-text-strong placeholder:text-text-muted focus:outline-none focus:border-brand-500">
                                 <svg class="w-3.5 h-3.5 text-text-muted absolute left-2.5 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                                 </svg>
@@ -251,18 +251,18 @@ $gamesJson = json_encode(array_values(array_map(static function($g) {
                         </label>
                         <div class="grid gap-2" :class="hasZone ? 'grid-cols-7' : 'grid-cols-1'">
                             <div :class="hasZone ? 'col-span-4' : 'col-span-1'">
-                                <input type="text" x-model="userId" placeholder="Nomor ID Akun" class="w-full px-3.5 py-2.5 bg-ink-950 border border-white/15 rounded-xl text-xs text-text-strong placeholder:text-text-muted/50 focus:outline-none focus:border-brand-500 font-mono">
+                                <input type="text" x-model="userId" placeholder="Nomor ID Akun" class="w-full px-3.5 py-2.5 bg-ink-950 border border-white/15 rounded-xl text-xs text-text-strong placeholder:text-text-muted focus:outline-none focus:border-brand-500 font-mono">
                             </div>
                             <div x-show="hasZone" class="col-span-3">
-                                <input type="text" x-model="zoneId" placeholder="Server / Zone" class="w-full px-3.5 py-2.5 bg-ink-950 border border-white/15 rounded-xl text-xs text-text-strong placeholder:text-text-muted/50 focus:outline-none focus:border-brand-500 font-mono">
+                                <input type="text" x-model="zoneId" placeholder="Server / Zone" class="w-full px-3.5 py-2.5 bg-ink-950 border border-white/15 rounded-xl text-xs text-text-strong placeholder:text-text-muted focus:outline-none focus:border-brand-500 font-mono">
                             </div>
                         </div>
-                        <p class="text-[10px] text-text-muted">ID akun dapat dilihat langsung di menu profil dalam aplikasi game Anda.</p>
+                        <p class="text-xs text-text-muted">ID akun dapat dilihat langsung di menu profil dalam aplikasi game Anda.</p>
                     </div>
 
                     <!-- Step 3: Submit Action -->
                     <div class="relative z-10 pt-2">
-                        <button type="button" @click="goToCheckout()" class="cut-corner btn-shine bg-brand-500 hover:bg-brand-600 text-white font-display font-bold uppercase tracking-wider text-sm py-3.5 w-full shadow-glow-brand hover:shadow-[0_0_36px_rgba(226,32,60,0.6)] transition-all flex items-center justify-center gap-2.5 group cursor-pointer hover:scale-[1.01] active:scale-[0.99]">
+                        <button type="button" @click="goToCheckout()" class="cut-corner btn-shine bg-brand-500 hover:bg-brand-600 text-white font-sans font-bold uppercase tracking-wider text-sm py-3.5 w-full shadow-glow-brand hover:shadow-[0_0_36px_rgba(226,32,60,0.6)] transition-all flex items-center justify-center gap-2.5 group cursor-pointer hover:scale-[1.01] active:scale-[0.99]">
                             <span>Lanjut Pilih Nominal</span>
                             <svg class="w-4 h-4 group-hover:translate-x-1.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
@@ -271,7 +271,7 @@ $gamesJson = json_encode(array_values(array_map(static function($g) {
                     </div>
 
                     <!-- Footer note inside widget -->
-                    <div class="relative z-10 pt-3 border-t border-white/5 flex items-center justify-between text-[11px] text-text-muted font-mono">
+                    <div class="relative z-10 pt-3 border-t border-white/5 flex items-center justify-between text-xs text-text-muted font-mono">
                         <span>Pilihan nominal &amp; diskon tersedia di langkah berikutnya</span>
                     </div>
                 </div>

@@ -81,12 +81,12 @@
                                 </td>
                                 <td class="py-4 px-6">
                                     <div class="font-bold text-white"><?= esc($order['game_name']) ?></div>
-                                    <div class="text-text-muted text-[11px]"><?= esc($order['product_name']) ?></div>
+                                    <div class="text-text-muted text-xs"><?= esc($order['product_name']) ?></div>
                                 </td>
                                 <td class="py-4 px-6 font-mono text-text-muted">
                                     <?= esc($order['customer_no']) ?>
                                     <?php if (!empty($order['zone_id'])): ?>
-                                        <span class="text-text-muted/60">(<?= esc($order['zone_id']) ?>)</span>
+                                        <span class="text-text-muted">(<?= esc($order['zone_id']) ?>)</span>
                                     <?php endif; ?>
                                 </td>
                                 <td class="py-4 px-6 font-bold text-brand-400">
@@ -127,13 +127,13 @@
                         <div class="space-y-0.5">
                             <div class="font-bold text-sm text-white"><?= esc($order['game_name']) ?></div>
                             <div class="text-xs text-brand-400 font-medium"><?= esc($order['product_name']) ?></div>
-                            <div class="text-[11px] text-text-muted font-mono">User ID: <?= esc($order['customer_no']) ?></div>
+                            <div class="text-xs text-text-muted font-mono">User ID: <?= esc($order['customer_no']) ?></div>
                         </div>
 
                         <div class="flex items-center justify-between pt-2 border-t border-white/5">
                             <div>
-                                <span class="text-[10px] text-text-muted block">Total Bayar</span>
-                                <span class="font-bold text-sm text-text-strong">Rp <?= number_format((float)$order['total'], 0, ',', '.') ?></span>
+                                <span class="text-xs text-text-muted block">Total Bayar</span>
+                                <span class="font-bold text-sm text-text-strong tabular-nums">Rp <?= number_format((float)$order['total'], 0, ',', '.') ?></span>
                             </div>
                             <a
                                 href="/dashboard/transaksi/<?= esc($order['invoice_no']) ?>"

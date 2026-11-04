@@ -52,15 +52,15 @@
                                     <?= esc($f['question']) ?>
                                 </td>
                                 <td class="py-3.5 px-4">
-                                    <span class="px-2 py-0.5 rounded bg-surface-base border border-white/10 text-[10px] font-mono text-cyan-400">
+                                    <span class="px-2 py-0.5 rounded bg-surface-base border border-white/10 text-xs font-mono text-cyan-400">
                                         <?= esc($f['category']) ?>
                                     </span>
                                 </td>
-                                <td class="py-3.5 px-4 text-text-muted text-[11px] max-w-md truncate">
+                                <td class="py-3.5 px-4 text-text-muted text-xs max-w-md truncate">
                                     <?= esc($f['answer']) ?>
                                 </td>
                                 <td class="py-3.5 px-4">
-                                    <span class="inline-block px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-semibold <?= $f['is_active'] ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : 'bg-rose-500/10 text-rose-400 border-rose-500/30' ?>">
+                                    <span class="inline-block px-2.5 py-0.5 rounded-full border text-xs font-mono font-semibold <?= $f['is_active'] ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : 'bg-rose-500/10 text-rose-400 border-rose-500/30' ?>">
                                         <?= $f['is_active'] ? 'AKTIF' : 'NONAKTIF' ?>
                                     </span>
                                 </td>

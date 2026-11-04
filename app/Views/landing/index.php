@@ -39,15 +39,15 @@
                         <div class="absolute top-2.5 right-2.5 w-3 h-3 border-t-2 border-r-2 border-brand-500 z-20"></div>
 
                         <div class="relative z-10 p-4 sm:p-5 flex flex-col justify-between h-full">
-                            <span class="inline-block px-2.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-brand-500 text-white w-fit shadow">
+                            <span class="inline-block px-2.5 py-0.5 rounded text-xs font-bold uppercase tracking-wider bg-brand-500 text-white w-fit shadow">
                                 <?= esc($banner['badge'] ?: 'Promo') ?>
                             </span>
                             <div>
-                                <h3 class="font-display font-bold text-base sm:text-lg text-text-strong uppercase tracking-wide group-hover:text-brand-400 transition-colors line-clamp-1">
+                                <h3 class="font-sans font-bold text-base sm:text-lg text-text-strong tracking-normal group-hover:text-brand-400 transition-colors leading-snug">
                                     <?= esc($banner['title']) ?>
                                 </h3>
                                 <?php if (! empty($banner['subtitle'])): ?>
-                                    <p class="text-xs text-text-muted line-clamp-1 mt-0.5"><?= esc($banner['subtitle']) ?></p>
+                                    <p class="text-xs text-text-muted mt-0.5 leading-relaxed"><?= esc($banner['subtitle']) ?></p>
                                 <?php endif; ?>
                             </div>
                         </div>
@@ -87,13 +87,6 @@
         'stats' => $stats ?? [],
     ]) ?>
 
-    <!-- 9. Pertanyaan Umum / FAQ Accordion (E3: FAQPage Schema included) -->
-    <?= view('landing/sections/faq', [
-        'faqs' => $faqs ?? [],
-    ]) ?>
-
-    <!-- 10. Lacak Pesanan Instan Block (E2) -->
-    <?= view('landing/sections/quick_track') ?>
 
     <!-- 11. Newsletter Notifikasi Promo (D4) -->
     <?= view('landing/sections/newsletter') ?>

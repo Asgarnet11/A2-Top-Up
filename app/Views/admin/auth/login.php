@@ -5,8 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Administrator - A2 Topup Game</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/app.css?v=<?= file_exists(FCPATH . 'assets/css/app.css') ? filemtime(FCPATH . 'assets/css/app.css') : '1.0' ?>">
 </head>
 <body class="bg-surface-dark text-text-body font-sans antialiased selection:bg-brand-500 selection:text-white min-h-screen flex items-center justify-center p-4">

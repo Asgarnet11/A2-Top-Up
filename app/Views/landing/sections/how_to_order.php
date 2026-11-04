@@ -4,7 +4,7 @@
         <div>
             <div class="flex items-center gap-2 mb-1">
                 <span class="w-2 h-2 rounded-full bg-brand-500"></span>
-                <span class="font-display font-bold uppercase tracking-widest text-xs text-brand-400">
+                <span class="font-sans font-bold uppercase tracking-widest text-xs text-brand-400">
                     Panduan Cepat
                 </span>
             </div>
@@ -13,7 +13,7 @@
             </h2>
         </div>
 
-        <a href="/cara-order" class="font-display font-bold uppercase tracking-wider text-xs sm:text-sm text-brand-400 hover:text-brand-300 flex items-center gap-1.5 group self-start sm:self-auto">
+        <a href="/cara-order" class="font-sans font-bold uppercase tracking-wider text-xs sm:text-sm text-brand-400 hover:text-brand-300 flex items-center gap-1.5 group self-start sm:self-auto">
             <span>Panduan Lengkap</span>
             <svg class="w-4 h-4 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
@@ -53,14 +53,14 @@
 
             <!-- Simulated UI Component (Interactive Preview) -->
             <div class="mt-5 pt-4 border-t border-white/5 space-y-2 font-mono">
-                <div class="flex items-center justify-between text-[11px] bg-ink-950/80 p-2.5 rounded-xl border border-white/10 group-hover:border-brand-500/40 transition-colors shadow-inner">
+                <div class="flex items-center justify-between text-xs bg-ink-950/80 p-2.5 rounded-xl border border-white/10 group-hover:border-brand-500/40 transition-colors shadow-inner">
                     <div class="flex items-center gap-2">
-                        <span class="w-5 h-5 rounded bg-brand-500/20 text-brand-400 font-bold flex items-center justify-center text-[10px]">ML</span>
+                        <span class="w-5 h-5 rounded bg-brand-500/20 text-brand-400 font-bold flex items-center justify-center text-xs">ML</span>
                         <span class="text-text-strong font-sans font-semibold text-xs">Weekly Diamond Pass</span>
                     </div>
-                    <span class="text-brand-400 font-bold">Rp 29.000</span>
+                    <span class="text-brand-400 font-bold tabular-nums">Rp 29.000</span>
                 </div>
-                <div class="flex items-center gap-1.5 text-[10px] text-text-muted">
+                <div class="flex items-center gap-1.5 text-xs text-text-muted">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                     <span>Harga termurah langsung dari server resmi</span>
                 </div>
@@ -105,16 +105,16 @@
             <!-- Simulated UI Component (Interactive Preview) -->
             <div class="mt-5 pt-4 border-t border-white/5 space-y-2 font-mono">
                 <div class="bg-ink-950/80 p-2.5 rounded-xl border border-white/10 group-hover:border-brand-500/40 transition-colors space-y-1.5 shadow-inner">
-                    <div class="flex items-center justify-between text-[11px]">
+                    <div class="flex items-center justify-between text-xs">
                         <span class="text-text-muted">User ID: <strong class="text-text-strong">12849201</strong> (2041)</span>
-                        <span class="px-1.5 py-0.2 rounded text-[9px] bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold">✓ Valid</span>
+                        <span class="px-1.5 py-0.2 rounded text-xs bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-bold">✓ Valid</span>
                     </div>
-                    <div class="text-[10px] text-brand-300 font-sans truncate flex items-center gap-1">
+                    <div class="text-xs text-brand-300 font-sans truncate flex items-center gap-1">
                         <span class="text-text-muted font-mono">Player:</span>
                         <span class="font-bold text-text-strong">ShadowStriker</span>
                     </div>
                 </div>
-                <div class="flex items-center gap-1.5 text-[10px] text-text-muted">
+                <div class="flex items-center gap-1.5 text-xs text-text-muted">
                     <span class="w-1.5 h-1.5 rounded-full bg-brand-400"></span>
                     <span>100% Aman tanpa perlu password login</span>
                 </div>
@@ -159,7 +159,7 @@
             <!-- Simulated UI Component (Interactive Preview) -->
             <div class="mt-5 pt-4 border-t border-white/5 space-y-2 font-mono">
                 <div class="bg-ink-950/80 p-2.5 rounded-xl border border-white/10 group-hover:border-brand-500/40 transition-colors space-y-2 shadow-inner">
-                    <div class="flex items-center justify-between text-[11px]">
+                    <div class="flex items-center justify-between text-xs">
                         <span class="text-text-strong flex items-center gap-1.5 font-bold">
                             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                             <span>LUNAS (QRIS / VA)</span>
@@ -171,7 +171,7 @@
                         <div class="bg-gradient-to-r from-brand-500 via-amber-400 to-emerald-400 h-full rounded-full w-full animate-pulse"></div>
                     </div>
                 </div>
-                <div class="flex items-center gap-1.5 text-[10px] text-text-muted">
+                <div class="flex items-center gap-1.5 text-xs text-text-muted">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                     <span>Item instan terkirim ke mailbox game Anda</span>
                 </div>

@@ -35,7 +35,7 @@
             <div class="text-3xl sm:text-4xl font-extrabold font-display text-brand-400">
                 Rp <?= number_format((float) $order['total'], 0, ',', '.') ?>
             </div>
-            <div class="mt-2 text-[11px] font-mono text-text-muted">
+            <div class="mt-2 text-xs font-mono text-text-muted">
                 Metode Pembayaran: <strong class="text-text-strong uppercase"><?= esc($order['payment_method']) ?></strong>
             </div>
         </div>
@@ -60,7 +60,7 @@
             </div>
             <div class="flex items-center justify-between">
                 <span class="text-text-muted">Status Saat Ini:</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold <?= $order['status'] === 'PENDING_PAYMENT' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' ?>">
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold <?= $order['status'] === 'PENDING_PAYMENT' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' : 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' ?>">
                     <?= esc($order['status']) ?>
                 </span>
             </div>
