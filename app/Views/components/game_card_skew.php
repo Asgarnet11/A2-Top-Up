@@ -11,6 +11,14 @@ $name = $game['name'] ?? 'Game';
 $publisher = $game['publisher'] ?? 'Official';
 $category = $game['category'] ?? 'Game';
 $image = $game['image'] ?? $game['icon'] ?? null;
+if (! empty($slug) && $slug !== '#') {
+    foreach (['webp', 'png', 'jpg', 'jpeg'] as $ext) {
+        if (file_exists(FCPATH . "assets/img/games/{$slug}.{$ext}")) {
+            $image = "/assets/img/games/{$slug}.{$ext}";
+            break;
+        }
+    }
+}
 $minPrice = ! empty($game['min_price']) ? (float) $game['min_price'] : null;
 $isPromo = ! empty($game['promo_count']) && (int) $game['promo_count'] > 0;
 $displayName = $game['short_name'] ?? (str_contains($name, ':') ? explode(':', $name)[0] : $name);

@@ -25,7 +25,18 @@
         <div class="absolute -right-16 -top-16 w-80 h-80 bg-brand-600/15 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6">
-            <?php $gameImage = $game['image'] ?? $game['icon'] ?? null; ?>
+            <?php
+                $gameImage = $game['image'] ?? $game['icon'] ?? null;
+                $slug = $game['slug'] ?? '';
+                if (! empty($slug)) {
+                    foreach (['webp', 'png', 'jpg', 'jpeg'] as $ext) {
+                        if (file_exists(FCPATH . "assets/img/games/{$slug}.{$ext}")) {
+                            $gameImage = "/assets/img/games/{$slug}.{$ext}";
+                            break;
+                        }
+                    }
+                }
+            ?>
             <?php if (! empty($gameImage)): ?>
                 <img src="<?= esc($gameImage) ?>" alt="<?= esc($game['name']) ?>" class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover bg-ink-800 border border-brand-500/40 p-1 shrink-0 shadow-card">
             <?php else: ?>

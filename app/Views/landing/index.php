@@ -17,9 +17,19 @@
         <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 sm:mt-10">
             <div class="flex sm:grid sm:grid-cols-3 gap-4 sm:gap-5 overflow-x-auto sm:overflow-visible pb-4 sm:pb-0 snap-x snap-mandatory no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
                 <?php foreach ($banners as $banner): ?>
+                    <?php
+                        $bannerImg = $banner['image'] ?? null;
+                        $bId = $banner['id'] ?? 0;
+                        foreach (['webp', 'png', 'jpg', 'jpeg'] as $ext) {
+                            if (file_exists(FCPATH . "assets/img/banners/banner-{$bId}.{$ext}")) {
+                                $bannerImg = "/assets/img/banners/banner-{$bId}.{$ext}";
+                                break;
+                            }
+                        }
+                    ?>
                     <a href="<?= esc($banner['target_url'] ?: '/game') ?>" class="group shrink-0 w-[82%] sm:w-auto snap-start block relative rounded-2xl overflow-hidden border border-white/10 hover:border-brand-500/50 transition-all duration-300 hover:-translate-y-1 hover:shadow-card h-36 sm:h-44 bg-ink-900 focus:outline-none focus:ring-2 focus:ring-brand-400">
-                        <?php if (! empty($banner['image'])): ?>
-                            <img src="<?= esc($banner['image']) ?>" alt="<?= esc($banner['title']) ?>" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
+                        <?php if (! empty($bannerImg)): ?>
+                            <img src="<?= esc($bannerImg) ?>" alt="<?= esc($banner['title']) ?>" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy">
                             <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-ink-950/75 to-ink-950/20"></div>
                         <?php else: ?>
                             <div class="absolute inset-0 bg-gradient-to-br from-brand-900/40 via-ink-900 to-ink-950"></div>

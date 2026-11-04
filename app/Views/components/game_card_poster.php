@@ -10,6 +10,14 @@ $name = $game['name'] ?? 'Game';
 $publisher = $game['publisher'] ?? 'Official';
 $isPopular = !empty($game['is_popular']);
 $image = $game['image'] ?? $game['icon'] ?? null;
+if (! empty($slug) && $slug !== '#') {
+    foreach (['webp', 'png', 'jpg', 'jpeg'] as $ext) {
+        if (file_exists(FCPATH . "assets/img/games/{$slug}.{$ext}")) {
+            $image = "/assets/img/games/{$slug}.{$ext}";
+            break;
+        }
+    }
+}
 ?>
 <a href="/game/<?= esc($slug) ?>" class="group block bg-ink-900/90 border border-white/5 hover:border-brand-500/60 rounded-2xl sm:rounded-3xl p-3 sm:p-4 transition-all duration-200 hover:-translate-y-1 hover:shadow-card focus:outline-none focus:ring-2 focus:ring-brand-400">
     <div class="aspect-[3/4] bg-ink-800 rounded-xl sm:rounded-2xl mb-3 overflow-hidden relative flex flex-col justify-end p-3 sm:p-4 border border-white/5">
