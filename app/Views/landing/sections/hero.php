@@ -56,17 +56,6 @@ $gamesJson = json_encode(array_values(array_map(static function($g) {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <!-- Left Hero Content -->
         <div class="lg:col-span-7 space-y-5 sm:space-y-6">
-            <!-- 24H Nonstop Badge with Real-time Radar Ping -->
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/10 border border-brand-500/30">
-                <span class="relative flex h-2 w-2">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-500 shadow-[0_0_8px_#e2203c]"></span>
-                </span>
-                <span class="font-display font-bold uppercase tracking-widest text-[11px] sm:text-xs text-brand-400">
-                    Otomatis 24 Jam Nonstop
-                </span>
-            </div>
-
             <!-- Headline with Animated Text Shimmer -->
             <div class="space-y-2">
                 <h1 class="font-display font-black text-4xl sm:text-6xl lg:text-7xl text-text-strong uppercase tracking-tight leading-[0.92] drop-shadow-lg">
@@ -176,69 +165,6 @@ $gamesJson = json_encode(array_values(array_map(static function($g) {
                     </svg>
                     <span>Cara Order</span>
                 </a>
-            </div>
-
-            <!-- Trust Bar: 3 Points + Official Payment Badges (B6) -->
-            <div class="pt-5 sm:pt-6 border-t border-white/10 space-y-3">
-                <!-- 3 Key Value Points -->
-                <div class="grid grid-cols-3 gap-2 text-[10px] sm:text-xs font-mono text-text-muted">
-                    <div class="flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                        </svg>
-                        <span>Otomatis 24 Jam</span>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                        </svg>
-                        <span>Tanpa Perlu Daftar</span>
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
-                        </svg>
-                        <span>Harga Bersih &amp; Jujur</span>
-                    </div>
-                </div>
-
-                <!-- Official Payment Method Logo Badges (B6) -->
-                <div class="flex flex-wrap items-center gap-2 pt-1 text-[10px] font-mono font-bold text-text-muted/80">
-                    <span class="text-text-muted text-[11px] font-sans font-normal mr-1">Metode Resmi:</span>
-                    <span class="h-7 px-2 rounded-md bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="QRIS Standar Nasional">
-                        <img src="/assets/img/payments/qris.svg" alt="QRIS" class="h-3.5 w-auto object-contain">
-                    </span>
-                    <span class="h-7 px-2 rounded-md bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="BCA Virtual Account">
-                        <img src="/assets/img/payments/bca.svg" alt="BCA" class="h-3.5 w-auto object-contain">
-                    </span>
-                    <span class="h-7 px-2 rounded-md bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="Mandiri Virtual Account">
-                        <img src="/assets/img/payments/mandiri.svg" alt="Mandiri" class="h-3.5 w-auto object-contain">
-                    </span>
-                    <span class="h-7 px-2 rounded-md bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="BNI Virtual Account">
-                        <img src="/assets/img/payments/bni.svg" alt="BNI" class="h-3.5 w-auto object-contain">
-                    </span>
-                    <span class="h-7 px-2 rounded-md bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="BRI Virtual Account">
-                        <img src="/assets/img/payments/bri.svg" alt="BRI" class="h-3.5 w-auto object-contain">
-                    </span>
-                    <span class="h-7 px-2 rounded-md bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="Permata Virtual Account">
-                        <img src="/assets/img/payments/permata.svg" alt="Permata" class="h-4 w-auto object-contain">
-                    </span>
-                    <span class="h-7 px-2 rounded-md bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="GoPay">
-                        <img src="/assets/img/payments/gopay.svg" alt="GoPay" class="h-4 w-auto object-contain">
-                    </span>
-                    <span class="h-7 px-2 rounded-md bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="DANA">
-                        <img src="/assets/img/payments/dana.svg" alt="DANA" class="h-4 w-auto object-contain">
-                    </span>
-                    <span class="h-7 px-2 rounded-md bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="OVO">
-                        <img src="/assets/img/payments/ovo.svg" alt="OVO" class="h-4 w-auto object-contain">
-                    </span>
-                    <span class="h-7 px-2 rounded-md bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="ShopeePay">
-                        <img src="/assets/img/payments/shopeepay.svg" alt="ShopeePay" class="h-4 w-auto object-contain">
-                    </span>
-                    <span class="h-7 px-2 rounded-md bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="Visa / Mastercard">
-                        <img src="/assets/img/payments/credit-card.svg" alt="Visa & Mastercard" class="h-3.5 w-auto object-contain">
-                    </span>
-                </div>
             </div>
         </div>
 
