@@ -293,34 +293,34 @@ class InitialSeeder extends Seeder
             [
                 'title'      => 'Top Up Kilat 24 Jam Nonstop',
                 'subtitle'   => 'Proses otomatis hitungan detik, harga termurah bergaransi dan terpercaya.',
-                'image'      => '/assets/img/banner-hero-1.webp',
+                'image'      => '/assets/img/banners/banner-1.webp',
                 'target_url' => '/game/mobile-legends',
                 'position'   => 'hero',
-                'badge'      => 'Promo Spesial',
+                'badge'      => 'Promo Kilat',
                 'is_active'  => 1,
                 'sort_order' => 1,
                 'created_at' => $now,
                 'updated_at' => $now,
             ],
             [
-                'title'      => 'Event Diskon Season Baru',
-                'subtitle'   => 'Cashback dan bonus diamond melimpah untuk game favorit Anda.',
-                'image'      => '/assets/img/banner-hero-2.webp',
-                'target_url' => '/game/free-fire',
+                'title'      => 'Event Evangelion x PUBG Mobile',
+                'subtitle'   => 'Skin eksklusif 4th Angel AUG & bonus UC melimpah untuk akun Anda.',
+                'image'      => '/assets/img/banners/banner-2.webp',
+                'target_url' => '/game/pubg-mobile',
                 'position'   => 'hero',
-                'badge'      => 'Event',
+                'badge'      => 'Event Spesial',
                 'is_active'  => 1,
                 'sort_order' => 2,
                 'created_at' => $now,
                 'updated_at' => $now,
             ],
             [
-                'title'      => 'Metode Pembayaran Lengkap',
-                'subtitle'   => 'Bayar instan pakai QRIS, Virtual Account bank, dan seluruh e-wallet.',
-                'image'      => '/assets/img/banner-hero-3.webp',
-                'target_url' => '/cara-order',
+                'title'      => 'PUBG Battlegrounds Termurah',
+                'subtitle'   => 'Top up UC instan, aman dan legal langsung terkirim ke ID game.',
+                'image'      => '/assets/img/banners/banner-3.webp',
+                'target_url' => '/game/pubg-mobile',
                 'position'   => 'hero',
-                'badge'      => 'Kemudahan',
+                'badge'      => 'Terlaris',
                 'is_active'  => 1,
                 'sort_order' => 3,
                 'created_at' => $now,
@@ -329,9 +329,19 @@ class InitialSeeder extends Seeder
         ];
 
         foreach ($banners as $banner) {
-            $existing = $db->table('banners')->where('title', $banner['title'])->get()->getRow();
+            $existing = $db->table('banners')->where('sort_order', $banner['sort_order'])->get()->getRow();
             if ($existing === null) {
                 $db->table('banners')->insert($banner);
+            } else {
+                $db->table('banners')->where('id', $existing->id)->update([
+                    'title'      => $banner['title'],
+                    'subtitle'   => $banner['subtitle'],
+                    'image'      => $banner['image'],
+                    'target_url' => $banner['target_url'],
+                    'badge'      => $banner['badge'],
+                    'is_active'  => $banner['is_active'],
+                    'updated_at' => $now,
+                ]);
             }
         }
 
