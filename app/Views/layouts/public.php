@@ -340,36 +340,42 @@ $isAdmin = $user && $user->inGroup('owner', 'operator');
                     <p class="text-xs text-text-muted mb-3 leading-relaxed">
                         Transaksi terenkripsi 256-bit dan diawasi oleh gateway resmi berlisensi Bank Indonesia.
                     </p>
-                    <div class="flex flex-wrap gap-2 items-center">
-                        <span class="h-6 px-1.5 rounded bg-white flex items-center justify-center border border-white/10 shadow-sm" title="QRIS">
-                            <img src="/assets/img/payments/qris.svg" alt="QRIS" class="h-3 w-auto object-contain">
+                    <div class="flex flex-wrap gap-2.5 items-center">
+                        <span class="h-8 px-2.5 rounded-lg bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="QRIS Standar Nasional">
+                            <img src="/assets/img/payments/qris.svg" alt="QRIS" class="h-4.5 w-auto object-contain">
                         </span>
-                        <span class="h-6 px-1.5 rounded bg-white flex items-center justify-center border border-white/10 shadow-sm" title="BCA Virtual Account">
-                            <img src="/assets/img/payments/bca.svg" alt="BCA" class="h-3 w-auto object-contain">
+                        <span class="h-8 px-2.5 rounded-lg bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="BCA Virtual Account">
+                            <img src="/assets/img/payments/bca.svg" alt="BCA" class="h-4.5 w-auto object-contain">
                         </span>
-                        <span class="h-6 px-1.5 rounded bg-white flex items-center justify-center border border-white/10 shadow-sm" title="Mandiri Virtual Account">
-                            <img src="/assets/img/payments/mandiri.svg" alt="Mandiri" class="h-3 w-auto object-contain">
+                        <span class="h-8 px-2.5 rounded-lg bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="Mandiri Virtual Account">
+                            <img src="/assets/img/payments/mandiri.svg" alt="Mandiri" class="h-4.5 w-auto object-contain">
                         </span>
-                        <span class="h-6 px-1.5 rounded bg-white flex items-center justify-center border border-white/10 shadow-sm" title="BNI Virtual Account">
-                            <img src="/assets/img/payments/bni.svg" alt="BNI" class="h-3 w-auto object-contain">
+                        <span class="h-8 px-2.5 rounded-lg bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="BNI Virtual Account">
+                            <img src="/assets/img/payments/bni.svg" alt="BNI" class="h-4.5 w-auto object-contain">
                         </span>
-                        <span class="h-6 px-1.5 rounded bg-white flex items-center justify-center border border-white/10 shadow-sm" title="BRI Virtual Account">
-                            <img src="/assets/img/payments/bri.svg" alt="BRI" class="h-3 w-auto object-contain">
+                        <span class="h-8 px-2.5 rounded-lg bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="BRI Virtual Account">
+                            <img src="/assets/img/payments/bri.svg" alt="BRI" class="h-4.5 w-auto object-contain">
                         </span>
-                        <span class="h-6 px-1.5 rounded bg-white flex items-center justify-center border border-white/10 shadow-sm" title="GoPay">
-                            <img src="/assets/img/payments/gopay.svg" alt="GoPay" class="h-3.5 w-auto object-contain">
+                        <span class="h-8 px-2.5 rounded-lg bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="Permata Virtual Account">
+                            <img src="/assets/img/payments/permata.svg" alt="Permata" class="h-4.5 w-auto object-contain">
                         </span>
-                        <span class="h-6 px-1.5 rounded bg-white flex items-center justify-center border border-white/10 shadow-sm" title="DANA">
-                            <img src="/assets/img/payments/dana.svg" alt="DANA" class="h-3.5 w-auto object-contain">
+                        <span class="h-8 px-2.5 rounded-lg bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="GoPay">
+                            <img src="/assets/img/payments/gopay.svg" alt="GoPay" class="h-4.5 w-auto object-contain">
                         </span>
-                        <span class="h-6 px-1.5 rounded bg-white flex items-center justify-center border border-white/10 shadow-sm" title="OVO">
-                            <img src="/assets/img/payments/ovo.svg" alt="OVO" class="h-3.5 w-auto object-contain">
+                        <span class="h-8 px-2.5 rounded-lg bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="DANA">
+                            <img src="/assets/img/payments/dana.svg" alt="DANA" class="h-4.5 w-auto object-contain">
                         </span>
-                        <span class="h-6 px-1.5 rounded bg-white flex items-center justify-center border border-white/10 shadow-sm" title="ShopeePay">
-                            <img src="/assets/img/payments/shopeepay.svg" alt="ShopeePay" class="h-3.5 w-auto object-contain">
+                        <span class="h-8 px-2.5 rounded-lg bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="OVO">
+                            <img src="/assets/img/payments/ovo.svg" alt="OVO" class="h-4.5 w-auto object-contain">
                         </span>
-                        <span class="h-6 px-1.5 rounded bg-white flex items-center justify-center border border-white/10 shadow-sm" title="Visa / Mastercard">
-                            <img src="/assets/img/payments/visa.svg" alt="Visa" class="h-3 w-auto object-contain">
+                        <span class="h-8 px-2.5 rounded-lg bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="ShopeePay">
+                            <img src="/assets/img/payments/shopeepay.svg" alt="ShopeePay" class="h-4.5 w-auto object-contain">
+                        </span>
+                        <span class="h-8 px-2.5 rounded-lg bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="Visa / Mastercard">
+                            <img src="/assets/img/payments/credit-card.svg" alt="Visa & Mastercard" class="h-4.5 w-auto object-contain">
+                        </span>
+                        <span class="h-8 px-2.5 rounded-lg bg-white flex items-center justify-center border border-white/20 shadow-sm hover:shadow transition-all" title="PayPal Global">
+                            <img src="/assets/img/payments/paypal.svg" alt="PayPal" class="h-4.5 w-auto object-contain">
                         </span>
                     </div>
                 </div>
