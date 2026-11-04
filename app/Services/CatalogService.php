@@ -78,37 +78,78 @@ class CatalogService
             ],
         ];
 
-        // Promo and News items with authentic artwork and highlights
+        // Promo and News items with authentic artwork, highlights, and full terms & conditions
         $gameImagesBySlug = array_column($allGames, 'image', 'slug');
+        $currentMonthYear = date('M Y');
         $news = [
             [
+                'id'        => 'mlbb-cashback',
                 'tag'       => 'EVENT',
                 'title'     => 'Mobile Legends Season Reset: Promo Diamond Cashback 10%',
                 'date'      => date('d M Y'),
+                'period'    => '01 - 15 ' . $currentMonthYear,
+                'summary'   => 'Sambut reset season baru Mobile Legends dengan bonus cashback saldo hingga 10% untuk seluruh nominal diamond pilihan di A2 Topup. Berlaku untuk pembayaran via QRIS dan Virtual Account.',
+                'terms'     => [
+                    'Berlaku untuk semua pengguna A2 Topup tanpa batasan frekuensi transaksi.',
+                    'Potongan harga otomatis diterapkan langsung pada nominal produk bertanda promo.',
+                    'Proses diamond masuk otomatis ke akun game dalam hitungan detik setelah pembayaran diverifikasi oleh sistem.',
+                    'Pastikan User ID dan Zone ID telah dimasukkan dengan benar sebelum menyelesaikan checkout.',
+                ],
+                'cta_text'  => 'Top Up MLBB Sekarang',
                 'link'      => '/game/mobile-legends',
                 'image'     => $gameImagesBySlug['mobile-legends'] ?? '/assets/img/banners/banner-1.webp',
                 'highlight' => 'Cashback 10%',
             ],
             [
+                'id'        => 'ff-membership',
                 'tag'       => 'PROMO',
                 'title'     => 'Diskon Kilat Free Fire Membership Mingguan Spesial Akhir Pekan',
                 'date'      => date('d M Y'),
+                'period'    => 'Setiap Jumat - Minggu',
+                'summary'   => 'Dapatkan harga termurah untuk Membership Mingguan Free Fire setiap akhir pekan. Klaim diamond harian dan reward eksklusif lebih hemat dengan proses instan 24 jam.',
+                'terms'     => [
+                    'Harga diskon spesial aktif otomatis setiap hari Jumat pukul 00.00 hingga Minggu 23.59 WIB.',
+                    'Pengiriman dilakukan secara instan langsung ke akun game Free Fire Anda.',
+                    'Pastikan User ID Free Fire dimasukkan dengan tepat tanpa spasi atau karakter khusus.',
+                    'Jumlah pembelian dibatasi sesuai ketentuan akumulasi membership maksimal yang diizinkan publisher game.',
+                ],
+                'cta_text'  => 'Beli Membership FF',
                 'link'      => '/game/free-fire',
                 'image'     => $gameImagesBySlug['free-fire'] ?? '/assets/img/banners/banner-2.webp',
                 'highlight' => 'Diskon Kilat',
             ],
             [
+                'id'        => 'qris-update',
                 'tag'       => 'UPDATE',
                 'title'     => 'Metode Pembayaran QRIS Dinamis Kini Lebih Cepat Terverifikasi',
                 'date'      => date('d M Y'),
+                'period'    => 'Pembaruan Sistem',
+                'summary'   => 'Sistem verifikasi pembayaran QRIS Dinamis di A2 Topup kini telah ditingkatkan. Waktu verifikasi otomatis berkurang dari 30 detik menjadi rata-rata 5-10 detik di seluruh aplikasi m-banking dan e-wallet resmi.',
+                'terms'     => [
+                    'Mendukung seluruh m-banking berizin Bank Indonesia (BCA, Mandiri, BRI, BNI) dan e-wallet (GoPay, OVO, DANA, ShopeePay).',
+                    'Kode QR dinamis bersifat unik dan hanya berlaku selama 15 menit untuk satu transaksi.',
+                    'Pastikan membayar tepat sesuai nominal yang tertera pada invoice agar sistem mendeteksi secara otomatis.',
+                    'Jika terdapat kendala keterlambatan verifikasi lebih dari 5 menit, tim CS kami siap membantu via WhatsApp.',
+                ],
+                'cta_text'  => 'Lihat Panduan Bantuan',
                 'link'      => '/faq',
                 'image'     => '/assets/img/banners/banner-1.webp',
                 'highlight' => 'Sistem Kilat',
             ],
             [
+                'id'        => 'genshin-welkin',
                 'tag'       => 'PROMO',
                 'title'     => 'Bonus Welkin Moon Genshin Impact untuk Seluruh Pengguna Baru',
                 'date'      => date('d M Y'),
+                'period'    => '01 - 30 ' . $currentMonthYear,
+                'summary'   => 'Pembelian Blessing of the Welkin Moon di A2 Topup kini mendapatkan potongan harga langsung. Dapatkan 300 Genesis Crystals instan dan 90 Primogems setiap hari selama 30 hari langsung ke akun Anda.',
+                'terms'     => [
+                    'Cukup masukkan UID Genshin Impact dan pilih Server yang sesuai.',
+                    'Tidak memerlukan email atau password login akun game Anda, transaksi 100% aman dan legal.',
+                    'Batas akumulasi durasi Welkin Moon maksimal adalah 180 hari sesuai aturan resmi HoYoverse.',
+                    'Item akan langsung aktif dan bertambah di dalam game segera setelah pembayaran berstatus sukses.',
+                ],
+                'cta_text'  => 'Beli Welkin Moon',
                 'link'      => '/game/genshin-impact',
                 'image'     => $gameImagesBySlug['genshin-impact'] ?? '/assets/img/banners/banner-3.webp',
                 'highlight' => 'Bonus Welkin',
