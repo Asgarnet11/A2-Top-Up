@@ -158,6 +158,17 @@ class Order extends BaseController
         $payment = $this->paymentModel->findByOrderId((int) $order['id']);
         $statusLogs = $this->statusLogModel->getLogsForOrder((int) $order['id']);
 
+        // Real-time status polling endpoint for front-end
+        if ($this->request->getGet('status_only') === '1' || $this->request->isAJAX()) {
+            return $this->response->setJSON([
+                'invoice_no' => $order['invoice_no'],
+                'status'     => $order['status'],
+                'is_final'   => in_array($order['status'], ['SUCCESS', 'EXPIRED', 'CANCELED', 'REFUNDED'], true),
+                'paid_at'    => $order['paid_at'] ?? null,
+                'updated_at' => $order['updated_at'] ?? null,
+            ]);
+        }
+
         return view('order/show', [
             'title'      => 'Detail Pesanan ' . $order['invoice_no'] . ' - A2 Topup Game',
             'order'      => $order,

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" fill="none">
+  <rect width="120" height="40" rx="8" fill="#FFFFFF"/>
+  <rect x="10" y="8" width="100" height="24" rx="4" fill="#EE4D2D"/>
+  <text x="64" y="24" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="12" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.5">ShopeePay</text>
+  <path d="M22 14h6v12h-6z" fill="#FFFFFF" fill-opacity="0.2"/>
+</svg>

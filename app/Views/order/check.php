@@ -1,37 +1,41 @@
 <?= $this->extend('layouts/public') ?>
 
 <?= $this->section('content') ?>
-<div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
-    <div class="text-center space-y-3 mb-10">
-        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-500/10 text-brand-400 border border-brand-500/20">
-            Lacak Transaksi
+<div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+    <div class="text-center space-y-3 mb-8">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-brand-500/10 text-brand-400 border border-brand-500/20">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></span>
+            <span>Lacak Transaksi</span>
         </span>
         <h1 class="font-display font-black text-3xl sm:text-4xl text-text-strong uppercase tracking-tight">
             Cek Status Pesanan
         </h1>
-        <p class="text-xs sm:text-sm text-text-muted">
-            Masukkan nomor invoice pesanan dan nomor kontak Anda untuk melihat riwayat proses dan status terkini secara aman.
+        <p class="text-xs sm:text-sm text-text-muted max-w-md mx-auto leading-relaxed">
+            Pantau status verifikasi pembayaran dan pengiriman voucher game Anda secara aman dan real-time.
         </p>
     </div>
 
     <!-- Flash Error Message -->
     <?php if (session()->has('error')): ?>
-        <div class="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-center gap-3">
-            <svg class="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div class="mb-6 p-4 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-rose-400 text-xs sm:text-sm flex items-center gap-3">
+            <svg class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <span><?= esc(session('error')) ?></span>
         </div>
     <?php endif; ?>
 
-    <!-- Search Box -->
-    <div class="bg-ink-900 border border-white/5 rounded-3xl p-6 sm:p-8 space-y-6 shadow-card">
+    <!-- Search Box Card with Corner Accents -->
+    <div class="relative bg-ink-900 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl">
+        <div class="absolute -top-2.5 -left-2.5 w-6 h-6 border-t-2 border-l-2 border-brand-500 pointer-events-none"></div>
+        <div class="absolute -bottom-2.5 -right-2.5 w-6 h-6 border-b-2 border-r-2 border-brand-500 pointer-events-none"></div>
+
         <form action="<?= base_url('order/check') ?>" method="post" class="space-y-5">
             <?= csrf_field() ?>
 
             <!-- Invoice No Input -->
-            <div class="space-y-2">
-                <label for="invoice_no" class="block text-xs font-bold uppercase tracking-wider text-text-strong">
+            <div class="space-y-1.5">
+                <label for="invoice_no" class="block text-xs font-bold uppercase tracking-wider text-text-strong font-mono">
                     Nomor Invoice <span class="text-brand-400">*</span>
                 </label>
                 <div class="relative">
@@ -47,14 +51,15 @@
                         value="<?= old('invoice_no') ?>"
                         placeholder="Contoh: INV20261103XXXX"
                         required
-                        class="w-full bg-ink-950 border border-white/10 rounded-xl pl-10 pr-4 py-3.5 text-sm text-text-strong placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-brand-400 transition-all font-mono"
+                        autofocus
+                        class="w-full bg-ink-950 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm text-text-strong placeholder:text-text-muted/60 focus:outline-none focus:ring-2 focus:ring-brand-400 transition-all font-mono"
                     >
                 </div>
             </div>
 
             <!-- Contact Input (IDOR Protection) -->
-            <div class="space-y-2">
-                <label for="contact" class="block text-xs font-bold uppercase tracking-wider text-text-strong">
+            <div class="space-y-1.5">
+                <label for="contact" class="block text-xs font-bold uppercase tracking-wider text-text-strong font-mono">
                     Nomor WhatsApp / Email Kontak <span class="text-brand-400">*</span>
                 </label>
                 <div class="relative">
@@ -68,16 +73,19 @@
                         id="contact"
                         name="contact"
                         value="<?= old('contact') ?>"
-                        placeholder="Nomor WhatsApp saat checkout"
+                        placeholder="Nomor WhatsApp yang digunakan saat memesan"
                         required
-                        class="w-full bg-ink-950 border border-white/10 rounded-xl pl-10 pr-4 py-3.5 text-sm text-text-strong placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-brand-400 transition-all"
+                        class="w-full bg-ink-950 border border-white/10 rounded-xl pl-10 pr-4 py-3 text-sm text-text-strong placeholder:text-text-muted/60 focus:outline-none focus:ring-2 focus:ring-brand-400 transition-all font-mono"
                     >
                 </div>
+                <p class="text-[11px] text-text-muted/70">
+                    Verifikasi nomor kontak diperlukan untuk melindungi privasi akun dan transaksi Anda.
+                </p>
             </div>
 
             <button
                 type="submit"
-                class="cut-corner w-full bg-brand-500 hover:bg-brand-600 text-white font-display font-bold tracking-wider text-base py-3.5 uppercase shadow-glow-brand transition-all flex items-center justify-center gap-2"
+                class="cut-corner w-full bg-brand-500 hover:bg-brand-600 text-white font-display font-bold tracking-wider text-base py-3.5 uppercase shadow-glow-brand transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
                 <span>Lacak Pesanan</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -86,8 +94,8 @@
             </button>
         </form>
 
-        <div class="pt-4 border-t border-white/5 text-[11px] text-text-muted leading-relaxed text-center">
-            Nomor invoice dikirimkan ke nomor WhatsApp atau email yang Anda masukkan saat checkout. Jika Anda membutuhkan bantuan, silakan hubungi <a href="/kontak" class="text-brand-400 hover:underline">Customer Service</a>.
+        <div class="pt-4 border-t border-white/10 text-[11px] text-text-muted leading-relaxed text-center">
+            Nomor invoice dikirimkan ke kontak WhatsApp atau email yang Anda masukkan saat checkout. Jika Anda mengalami kendala atau invoice hilang, silakan hubungi <a href="/kontak" class="text-brand-400 hover:underline">Customer Service</a> kami.
         </div>
     </div>
 </div>
