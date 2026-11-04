@@ -25,35 +25,32 @@ $gamesJson = json_encode(array_values(array_map(static function($g) {
 ?>
 
 <section class="relative py-10 sm:py-16 lg:py-20 flex items-center overflow-hidden bg-ink-950 border-b border-white/5" x-data="heroQuickTopup()">
-    <!-- Layered Atmospheric Gaming Background (Cyber Grid, Electric Red Energy & Slashes) -->
+    <!-- Layered Atmospheric Gaming Background (Hero Games Collage, Cyber Grid & Crimson Accents) -->
     <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
-        <!-- 1. Subtle Cyber Grid Texture Pattern -->
-        <div class="absolute inset-0 bg-cyber-grid opacity-35"></div>
+        <!-- 1. Real Blockbuster Gaming Wallpaper (GTA 6, Forza, Cyberpunk, Ghost of Yotei, AC Shadows, TLOU) -->
+        <img src="/assets/img/backgrounds/hero-games-collage.webp" alt="Gaming Lineup Background" class="absolute inset-0 w-full h-full object-cover object-center lg:object-right opacity-45 lg:opacity-55 scale-100 lg:scale-105 transition-transform duration-1000 ease-out">
 
-        <!-- 2. Electric Red Lightning Ambient Layer (banner-1.webp) -->
-        <div class="absolute -top-12 -right-12 w-full lg:w-[68%] h-[125%] pointer-events-none overflow-hidden select-none">
-            <img src="/assets/img/banners/banner-1.webp" alt="" class="w-full h-full object-cover object-center lg:object-right mix-blend-screen opacity-25 animate-lightning-pulse">
-            <!-- Smooth dissolution vignettes into dark ink-950 -->
-            <div class="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/80 to-transparent"></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-ink-950 via-transparent to-ink-950/90"></div>
-            <div class="absolute inset-0 bg-gradient-to-b from-ink-950 via-transparent to-ink-950"></div>
-        </div>
+        <!-- 2. Dark Vignette Overlays for High-Contrast Text Readability -->
+        <!-- Horizontal Gradient: Solid dark ink-950 on left for text, transparent towards right for artwork -->
+        <div class="absolute inset-0 bg-gradient-to-r from-ink-950 via-ink-950/90 sm:via-ink-950/75 to-ink-950/35"></div>
+        <!-- Vertical Top & Bottom Fades to blend into navbar and catalog -->
+        <div class="absolute top-0 inset-x-0 h-16 bg-gradient-to-b from-ink-950 via-ink-950/60 to-transparent"></div>
+        <div class="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-ink-950 via-ink-950/85 to-transparent"></div>
 
-        <!-- 3. Dynamic Deep Crimson Spotlights -->
-        <div class="absolute top-1/4 -left-20 w-[450px] h-[450px] rounded-full bg-gradient-to-tr from-brand-600/25 via-brand-500/15 to-transparent blur-3xl animate-ambient-pulse"></div>
-        <div class="absolute top-1/3 right-10 w-[500px] h-[500px] rounded-full bg-gradient-to-bl from-brand-700/25 via-brand-600/15 to-transparent blur-3xl"></div>
+        <!-- 3. Subtle Cyber Grid Texture Pattern -->
+        <div class="absolute inset-0 bg-cyber-grid opacity-20"></div>
 
-        <!-- 4. Angular Cyber Laser Slashes -->
-        <div class="absolute top-1/4 left-10 w-72 h-[1px] bg-gradient-to-r from-transparent via-brand-500 to-transparent rotate-[-22deg] opacity-60 shadow-[0_0_8px_#e2203c]"></div>
-        <div class="absolute bottom-1/3 right-1/4 w-96 h-[1.5px] bg-gradient-to-r from-brand-500/80 via-brand-400 to-transparent rotate-[-22deg] opacity-50 shadow-[0_0_8px_#e2203c]"></div>
-        <div class="absolute top-2/3 left-1/4 w-48 h-[1px] bg-gradient-to-r from-transparent via-brand-500/40 to-transparent rotate-[-15deg] opacity-40"></div>
+        <!-- 4. Dynamic Deep Crimson Spotlights -->
+        <div class="absolute top-1/4 -left-20 w-[450px] h-[450px] rounded-full bg-gradient-to-tr from-brand-600/20 via-brand-500/10 to-transparent blur-3xl animate-ambient-pulse"></div>
+        <div class="absolute top-1/3 right-10 w-[500px] h-[500px] rounded-full bg-gradient-to-bl from-brand-700/20 via-brand-600/10 to-transparent blur-3xl"></div>
 
-        <!-- 5. Animated Cyber Scanning Beam -->
+        <!-- 5. Angular Cyber Laser Slashes -->
+        <div class="absolute top-1/4 left-10 w-72 h-[1px] bg-gradient-to-r from-transparent via-brand-500 to-transparent rotate-[-22deg] opacity-50 shadow-[0_0_8px_#e2203c]"></div>
+        <div class="absolute bottom-1/3 right-1/4 w-96 h-[1.5px] bg-gradient-to-r from-brand-500/70 via-brand-400 to-transparent rotate-[-22deg] opacity-40 shadow-[0_0_8px_#e2203c]"></div>
+        <div class="absolute top-2/3 left-1/4 w-48 h-[1px] bg-gradient-to-r from-transparent via-brand-500/40 to-transparent rotate-[-15deg] opacity-30"></div>
+
+        <!-- 6. Animated Cyber Scanning Beam -->
         <div class="animate-scanline"></div>
-
-        <!-- 6. Edge Gradient Fade to Section Boundary -->
-        <div class="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-ink-950 to-transparent"></div>
-        <div class="absolute top-0 inset-x-0 h-12 bg-gradient-to-b from-ink-950 to-transparent"></div>
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
