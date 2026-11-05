@@ -61,6 +61,22 @@ class FulfillmentService
             ];
         }
 
+        // 1b. Check Provider Circuit Breaker (L6: Circuit breaker bila rasio gagal melewati ambang)
+        $cache = service('cache');
+        $circuitBreakerUntil = (int) $cache->get('provider_circuit_breaker_until');
+        if ($circuitBreakerUntil > time()) {
+            log_message('critical', sprintf(
+                '[FulfillmentService] Circuit Breaker OPEN until %s. Holding order #%s.',
+                date('Y-m-d H:i:s', $circuitBreakerUntil),
+                $orderId
+            ));
+            return [
+                'success' => false,
+                'status'  => 'HELD',
+                'message' => 'Layanan provider sedang mengalami kendala masal (Circuit Breaker aktif). Pesanan ditahan demi keamanan.',
+            ];
+        }
+
         $order = $this->orderModel->find((int) $orderId);
         if ($order === null) {
             throw new RuntimeException('Order #' . $orderId . ' tidak ditemukan.');
@@ -107,6 +123,21 @@ class FulfillmentService
         try {
             $result = $this->provider->order($sku, $customerNo, $refId, $zoneId);
         } catch (Throwable $e) {
+            // Track consecutive failure for Circuit Breaker
+            $failures = (int) $cache->get('provider_consecutive_failures') + 1;
+            $cache->save('provider_consecutive_failures', $failures, 600);
+            if ($failures >= 5) {
+                $cache->save('provider_circuit_breaker_until', time() + 300, 300);
+                (new \App\Models\RiskEventModel())->record(
+                    'provider_circuit_breaker_tripped',
+                    '127.0.0.1',
+                    null,
+                    'critical',
+                    ['consecutive_failures' => $failures, 'last_error' => $e->getMessage()],
+                    'circuit_breaker_opened'
+                );
+            }
+
             log_message('error', sprintf('[FulfillmentService] Provider call exception for %s: %s', $refId, $e->getMessage()));
             // On network exception, rethrow so queue can retry with the SAME ref_id
             throw new RuntimeException('Koneksi ke provider gagal: ' . $e->getMessage(), 0, $e);
@@ -139,6 +170,10 @@ class FulfillmentService
         $providerStatus = (string) ($result['status'] ?? 'Pending');
 
         if ($providerStatus === 'Sukses') {
+            // Reset circuit breaker failure count on success
+            $cache->delete('provider_consecutive_failures');
+            $cache->delete('provider_circuit_breaker_until');
+
             $this->orderService->transition(
                 (int) $order['id'],
                 'SUCCESS',
@@ -148,6 +183,17 @@ class FulfillmentService
                     'message' => $result['message'] ?? 'Sukses dari provider',
                 ]
             );
+
+            // Mark outbox job completed (Transactional Outbox)
+            $outboxJobModel = new \App\Models\OutboxJobModel();
+            $pendingJob = $outboxJobModel
+                ->where('order_id', (int) $order['id'])
+                ->where('job_type', 'fulfillment')
+                ->where('status !=', 'completed')
+                ->first();
+            if ($pendingJob) {
+                $outboxJobModel->markCompleted((int) $pendingJob['id']);
+            }
         } elseif ($providerStatus === 'Gagal') {
             $this->orderService->transition(
                 (int) $order['id'],
@@ -177,6 +223,8 @@ class FulfillmentService
                 ]
             );
         }
+
+        return $result;
 
         return $result;
     }
@@ -221,6 +269,17 @@ class FulfillmentService
                 'provider_check',
                 ['sn' => $result['sn'] ?? null, 'message' => 'Sukses pada cek berkala']
             );
+
+            // Mark outbox job completed
+            $outboxJobModel = new \App\Models\OutboxJobModel();
+            $pendingJob = $outboxJobModel
+                ->where('order_id', (int) $order['id'])
+                ->where('job_type', 'fulfillment')
+                ->where('status !=', 'completed')
+                ->first();
+            if ($pendingJob) {
+                $outboxJobModel->markCompleted((int) $pendingJob['id']);
+            }
         } elseif ($providerStatus === 'Gagal') {
             $this->orderService->transition(
                 (int) $order['id'],
@@ -234,6 +293,22 @@ class FulfillmentService
                 'provider_check',
                 ['reason' => 'Otomatis dijadwalkan refund karena gagal provider pada cek berkala']
             );
+        } else {
+            // Still Pending. Check if threshold exceeded (L7: jeda bertahap, batas waktu, lalu NEEDS_REVIEW)
+            $orderAgeSeconds = time() - strtotime((string) $order['created_at']);
+            $checkCountKey = 'provider_recheck_count_' . $refId;
+            $cache = service('cache');
+            $checks = (int) $cache->get($checkCountKey) + 1;
+            $cache->save($checkCountKey, $checks, 3600);
+
+            if ($checks >= 5 || $orderAgeSeconds > 1800) {
+                $this->orderService->transition(
+                    (int) $order['id'],
+                    'NEEDS_REVIEW',
+                    'provider_check',
+                    ['reason' => 'Batas waktu pengecekan status provider terlampaui (Pending timeout).']
+                );
+            }
         }
 
         return $result;

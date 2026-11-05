@@ -98,6 +98,18 @@ class MidtransPaymentGateway implements PaymentGatewayInterface
         $receivedSignature = (string) ($payload['signature_key'] ?? '');
         $transactionStatus = (string) ($payload['transaction_status'] ?? '');
 
+        // Fail-closed: if server key is empty or signature is missing, reject immediately
+        if (trim($this->serverKey) === '' || trim($receivedSignature) === '') {
+            return [
+                'is_valid' => false,
+                'order_id' => $orderId,
+                'status'   => $transactionStatus,
+                'amount'   => (float) $grossAmount,
+                'message'  => 'Fail-closed: Missing Server Key or Signature Key',
+                'raw'      => $payload,
+            ];
+        }
+
         // Expected signature: SHA512(order_id + status_code + gross_amount + ServerKey)
         $expectedSignature = hash('sha512', $orderId . $statusCode . $grossAmount . $this->serverKey);
 

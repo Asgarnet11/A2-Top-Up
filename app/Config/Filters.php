@@ -40,6 +40,7 @@ class Filters extends BaseFilters
         'admin_auth'    => \App\Filters\AdminAuthFilter::class,
         'ratelimit'     => \App\Filters\RateLimitFilter::class,
         'maintenance'   => \App\Filters\MaintenanceFilter::class,
+        'webhook_guard' => \App\Filters\WebhookGuard::class,
     ];
 
     /**
@@ -117,6 +118,12 @@ class Filters extends BaseFilters
      * @var array<string, array<string, list<string>>>
      */
     public array $filters = [
+        'webhook_guard' => [
+            'before' => [
+                'webhook',
+                'webhook/*',
+            ],
+        ],
         'ratelimit:5,60' => [
             'before' => [
                 'login*',

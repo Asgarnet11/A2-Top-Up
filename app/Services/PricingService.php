@@ -62,9 +62,20 @@ class PricingService
         // Use the higher of calculated price or current sell_price if valid
         $sellPrice = max($calculatedSellPrice, (float) ($product['sell_price'] ?? 0));
 
-        // Security Guard: Prevent negative or zero margin
+        // Security Guard: Prevent negative margin (L8: produk margin negatif otomatis disembunyikan + alert)
         if ($sellPrice < $basePrice) {
-            throw new RuntimeException('Terjadi anomali margin harga. Transaksi ditangguhkan demi keamanan.');
+            $this->productModel->update($product['id'], [
+                'status'     => 'inactive',
+                'updated_at' => date('Y-m-d H:i:s'),
+            ]);
+            log_message('critical', sprintf(
+                '[PricingService] ALERT: Negative margin detected on product [%s] (ID %s). Base: Rp %s, Sell: Rp %s. Product automatically hidden.',
+                $product['name'],
+                $product['id'],
+                $basePrice,
+                $sellPrice
+            ));
+            throw new RuntimeException('Terjadi anomali margin harga. Produk dinonaktifkan otomatis demi keamanan.');
         }
 
         // Payment method fee calculation (0 for standard methods, can be adjusted)

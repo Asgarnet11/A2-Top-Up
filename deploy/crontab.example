@@ -1,0 +1,34 @@
+# ==============================================================================
+# Cron Schedule A2-Topup Production
+# Letakkan di /etc/cron.d/a2topup atau jalankan `crontab -e -u www-data`
+# Ganti /var/www/a2topup dengan path root instalasi aplikasi Anda.
+# ==============================================================================
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+PROJECT_PATH=/var/www/a2topup
+PHP_BIN=/usr/bin/php
+
+# 1. Sweeper Pesanan PAID Tertahan & Outbox Jobs (Jalan tiap 2 menit)
+# Memulihkan pesanan yang lunas namun belum sempat dikirim ke provider akibat worker crash
+*/2 * * * * www-data cd ${PROJECT_PATH} && ${PHP_BIN} spark orders:sweep >> /var/log/a2topup/orders_sweep.log 2>&1
+
+# 2. Pengecekan Pesanan Pending Provider (Jalan tiap 3 menit)
+# Mengecek status transaksi ke provider untuk pesanan yang masih 'Pending' (alias: provider:poll-pending / a2:check-pending)
+*/3 * * * * www-data cd ${PROJECT_PATH} && ${PHP_BIN} spark provider:poll-pending >> /var/log/a2topup/check_pending.log 2>&1
+
+# 3. Kadaluarsakan Pesanan Belum Dibayar (Jalan tiap 5 menit)
+# Memindahkan pesanan PENDING_PAYMENT yang melebihi batas waktu ke EXPIRED
+*/5 * * * * www-data cd ${PROJECT_PATH} && ${PHP_BIN} spark a2:expire-orders >> /var/log/a2topup/expire_orders.log 2>&1
+
+# 4. Sinkronisasi Harga & Stok Provider (Jalan tiap 1 jam)
+# Mengupdate harga modal, menghitung margin, dan otomatis auto-hide produk bermargin negatif
+0 * * * * www-data cd ${PROJECT_PATH} && ${PHP_BIN} spark a2:sync-products >> /var/log/a2topup/sync_products.log 2>&1
+
+# 5. Rekonsiliasi Harian Transaksi (Jalan tiap hari pukul 01:00 dini hari)
+# Memverifikasi pesanan vs settlement Midtrans, omzet vs saldo, dan bukti SN Digiflazz
+0 1 * * * www-data cd ${PROJECT_PATH} && ${PHP_BIN} spark orders:reconcile >> /var/log/a2topup/reconcile.log 2>&1
+
+# 6. Pembersihan Payload Webhook Lawas (Jalan tiap hari Minggu pukul 02:00 dini hari)
+# Memenuhi kepatuhan UU PDP dengan merotasi dan membersihkan data webhook > 30 hari
+0 2 * * 0 www-data cd ${PROJECT_PATH} && ${PHP_BIN} spark webhooks:prune 30 >> /var/log/a2topup/prune_webhooks.log 2>&1

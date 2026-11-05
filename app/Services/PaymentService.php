@@ -156,6 +156,68 @@ class PaymentService
         $webhookAmount = (float) ($verification['amount'] ?? 0);
         $expectedAmount = (float) $order['total'];
 
+        // 1. Check Gateway Match (L3: Order created with one gateway cannot be fulfilled by another)
+        if (!empty($order['gateway']) && strtolower($order['gateway']) !== 'midtrans') {
+            log_message('critical', sprintf(
+                '[PaymentService] FRAUD ALERT: Gateway mismatch for invoice %s. Expected [%s], received [midtrans].',
+                $order['invoice_no'],
+                $order['gateway']
+            ));
+
+            $this->orderService->transition(
+                (int) $order['id'],
+                'NEEDS_REVIEW',
+                'webhook_midtrans',
+                [
+                    'error'            => 'Gateway mismatch detected',
+                    'order_gateway'    => $order['gateway'],
+                    'webhook_gateway'  => 'midtrans',
+                ],
+                $ipAddress
+            );
+
+            $this->webhookEventModel->update($eventId, [
+                'is_processed'  => 1,
+                'error_message' => 'Flagged NEEDS_REVIEW: Gateway mismatch',
+            ]);
+
+            return [
+                'status' => 200,
+                'body'   => ['status' => 'ok', 'message' => 'Order flagged for review due to gateway mismatch.'],
+            ];
+        }
+
+        // 2. Check Currency Match (L3)
+        if (!empty($order['currency']) && strtoupper($order['currency']) !== 'IDR') {
+            log_message('critical', sprintf(
+                '[PaymentService] FRAUD ALERT: Currency mismatch for invoice %s. Expected [IDR], got [%s].',
+                $order['invoice_no'],
+                $order['currency']
+            ));
+
+            $this->orderService->transition(
+                (int) $order['id'],
+                'NEEDS_REVIEW',
+                'webhook_midtrans',
+                [
+                    'error'          => 'Currency mismatch detected',
+                    'order_currency' => $order['currency'],
+                ],
+                $ipAddress
+            );
+
+            $this->webhookEventModel->update($eventId, [
+                'is_processed'  => 1,
+                'error_message' => 'Flagged NEEDS_REVIEW: Currency mismatch',
+            ]);
+
+            return [
+                'status' => 200,
+                'body'   => ['status' => 'ok', 'message' => 'Order flagged for review due to currency mismatch.'],
+            ];
+        }
+
+        // 3. Check Amount Match (L3)
         if (abs($webhookAmount - $expectedAmount) > 1.00) {
             log_message('critical', sprintf(
                 '[PaymentService] FRAUD ALERT: Webhook amount (Rp %s) does not match order total (Rp %s) for invoice %s.',
@@ -188,21 +250,30 @@ class PaymentService
             ];
         }
 
-        // Idempotency: if already PAID, PROCESSING, or SUCCESS, do nothing
-        if (in_array($order['status'], ['PAID', 'PROCESSING', 'SUCCESS'], true)) {
-            $this->webhookEventModel->update($eventId, ['is_processed' => 1]);
-            return [
-                'status' => 200,
-                'body'   => ['status' => 'ok', 'message' => 'Order already processed.'],
-            ];
-        }
-
         $trxStatus = (string) ($payload['transaction_status'] ?? '');
         $fraudStatus = (string) ($payload['fraud_status'] ?? 'accept');
 
         // Check if transaction is paid
         $isSettled = in_array($trxStatus, ['settlement', 'capture'], true) && $fraudStatus === 'accept';
         $isExpiredOrCanceled = in_array($trxStatus, ['expire', 'cancel', 'deny'], true);
+
+        // Idempotency: if already PAID, PROCESSING, or SUCCESS, do not revert or duplicate
+        if (in_array($order['status'], ['PAID', 'PROCESSING', 'SUCCESS'], true)) {
+            $this->webhookEventModel->update($eventId, ['is_processed' => 1]);
+            if ($isExpiredOrCanceled) {
+                // Scenario 3: Late expire/cancel webhook arriving after settlement must NOT cancel order
+                log_message('warning', sprintf(
+                    '[PaymentService] Late %s webhook received for order %s already in [%s] status. Ignored.',
+                    $trxStatus,
+                    $order['invoice_no'],
+                    $order['status']
+                ));
+            }
+            return [
+                'status' => 200,
+                'body'   => ['status' => 'ok', 'message' => 'Order already processed.'],
+            ];
+        }
 
         if ($isSettled) {
             // Update order status to PAID

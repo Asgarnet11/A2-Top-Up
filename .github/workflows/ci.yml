@@ -1,0 +1,77 @@
+name: CI & Security Audit
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  test-and-security:
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: lerd
+          MYSQL_DATABASE: a2_topup_testing
+        ports:
+          - 3306:3306
+        options: --health-cmd="mysqladmin ping" --health-interval=10s --health-timeout=5s --health-retries=3
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Gitleaks Secret Scanner
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, intl, mysqli, curl, json, gd
+          coverage: pcov
+
+      - name: Composer Cache
+        uses: actions/cache@v4
+        with:
+          path: vendor
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      - name: Install Dependencies
+        run: composer install --no-interaction --prefer-dist --optimize-autoloader
+
+      - name: Composer Security Audit
+        run: composer audit
+
+      - name: Typography Integrity Check
+        run: php bin/check-typography.php
+
+      - name: Run Migrations on Test Database
+        env:
+          database.tests.hostname: 127.0.0.1
+          database.tests.database: a2_topup_testing
+          database.tests.username: root
+          database.tests.password: lerd
+          database.tests.DBDriver: MySQLi
+          database.tests.port: 3306
+        run: php spark migrate -g tests --all
+
+      - name: Run PHPUnit Test Suite
+        env:
+          CI: true
+          database.tests.hostname: 127.0.0.1
+          database.tests.database: a2_topup_testing
+          database.tests.username: root
+          database.tests.password: lerd
+          database.tests.DBDriver: MySQLi
+          database.tests.port: 3306
+        run: vendor/bin/phpunit
+

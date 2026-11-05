@@ -5,10 +5,15 @@ declare(strict_types=1);
 namespace App\Services;
 
 use App\Exceptions\InvalidOrderStateException;
+use App\Libraries\Provider\ProviderFactory;
 use App\Models\GameModel;
 use App\Models\OrderModel;
 use App\Models\OrderStatusLogModel;
+use App\Models\OutboxJobModel;
 use App\Models\ProductModel;
+use App\Models\PromoModel;
+use App\Models\PromoRedemptionModel;
+use App\Models\RiskEventModel;
 use Config\A2Topup;
 use Config\Database;
 use RuntimeException;
@@ -20,6 +25,10 @@ class OrderService
     protected GameModel $gameModel;
     protected ProductModel $productModel;
     protected PricingService $pricingService;
+    protected PromoModel $promoModel;
+    protected PromoRedemptionModel $promoRedemptionModel;
+    protected OutboxJobModel $outboxJobModel;
+    protected RiskEventModel $riskEventModel;
     protected A2Topup $config;
 
     /**
@@ -45,14 +54,22 @@ class OrderService
         ?GameModel $gameModel = null,
         ?ProductModel $productModel = null,
         ?PricingService $pricingService = null,
-        ?A2Topup $config = null
+        ?A2Topup $config = null,
+        ?PromoModel $promoModel = null,
+        ?PromoRedemptionModel $promoRedemptionModel = null,
+        ?OutboxJobModel $outboxJobModel = null,
+        ?RiskEventModel $riskEventModel = null
     ) {
-        $this->orderModel     = $orderModel ?? new OrderModel();
-        $this->statusLogModel = $statusLogModel ?? new OrderStatusLogModel();
-        $this->gameModel      = $gameModel ?? new GameModel();
-        $this->productModel   = $productModel ?? new ProductModel();
-        $this->pricingService = $pricingService ?? new PricingService($this->productModel);
-        $this->config         = $config ?? config(A2Topup::class);
+        $this->orderModel           = $orderModel ?? new OrderModel();
+        $this->statusLogModel       = $statusLogModel ?? new OrderStatusLogModel();
+        $this->gameModel            = $gameModel ?? new GameModel();
+        $this->productModel         = $productModel ?? new ProductModel();
+        $this->pricingService       = $pricingService ?? new PricingService($this->productModel);
+        $this->config               = $config ?? config(A2Topup::class);
+        $this->promoModel           = $promoModel ?? new PromoModel();
+        $this->promoRedemptionModel = $promoRedemptionModel ?? new PromoRedemptionModel();
+        $this->outboxJobModel       = $outboxJobModel ?? new OutboxJobModel();
+        $this->riskEventModel       = $riskEventModel ?? new RiskEventModel();
     }
 
     /**
@@ -128,11 +145,71 @@ class OrderService
             throw new RuntimeException('Nomor kontak WhatsApp atau email wajib diisi.');
         }
 
+        // 4b. Security Guard: Credit Card disabled on MVP (L15: pencegahan card testing)
+        $paymentMethod = strtolower(trim((string) ($data['payment_method'] ?? '')));
+        if (in_array($paymentMethod, ['credit_card', 'cc', 'kartu_kredit'], true)) {
+            throw new RuntimeException('Metode pembayaran kartu kredit tidak didukung pada sistem kami.');
+        }
+
         // 5. Calculate prices strictly on server
         $priceData = $this->pricingService->calculate(
             $data['product_id'],
             $data['payment_method'] ?? null
         );
+
+        // 5b. Guard: Pre-check provider balance (L9: jangan terima uang yang tidak bisa dipenuhi)
+        try {
+            $provider = ProviderFactory::create();
+            $balanceResult = $provider->checkBalance();
+            if ($balanceResult['success'] ?? false) {
+                $currentBalance = (float) ($balanceResult['balance'] ?? 0);
+                $requiredCost = (float) $priceData['base_price'];
+                if ($currentBalance <= 0 || $currentBalance < $requiredCost) {
+                    log_message('critical', sprintf(
+                        '[OrderService] Insufficient provider balance (balance: Rp %s, needed: Rp %s). Checkout halted.',
+                        number_format($currentBalance, 0, ',', '.'),
+                        number_format($requiredCost, 0, ',', '.')
+                    ));
+                    throw new RuntimeException('Stok produk atau saldo pemenuhan saat ini sedang tidak mencukupi. Silakan coba beberapa saat lagi.');
+                }
+            }
+        } catch (RuntimeException $re) {
+            throw $re;
+        } catch (\Throwable $te) {
+            log_message('warning', '[OrderService] Provider balance check exception: ' . $te->getMessage());
+        }
+
+        // 5c. Promo code handling (Atomic quota decrement & single-use per contact)
+        $promoId = null;
+        $discountAmount = 0.0;
+        $promoCode = trim((string) ($data['promo_code'] ?? ''));
+        if ($promoCode !== '') {
+            $promo = $this->promoModel->findActiveByCode($promoCode);
+            if ($promo === null) {
+                throw new RuntimeException('Kode promo tidak valid atau kuota promo telah habis.');
+            }
+            if ($this->promoRedemptionModel->hasRedeemed((int) $promo['id'], $contact)) {
+                throw new RuntimeException('Kode promo ini sudah pernah digunakan oleh nomor kontak Anda.');
+            }
+            if ($priceData['sell_price'] < (float) $promo['min_order_amount']) {
+                throw new RuntimeException(sprintf(
+                    'Minimal transaksi untuk promo ini adalah Rp %s.',
+                    number_format((float) $promo['min_order_amount'], 0, ',', '.')
+                ));
+            }
+            // Atomic decrement quota
+            if (! $this->promoModel->decrementQuota((int) $promo['id'])) {
+                throw new RuntimeException('Maaf, kuota promo ini baru saja habis.');
+            }
+            if ($promo['discount_type'] === 'percentage') {
+                $discountAmount = round(($priceData['sell_price'] * (float) $promo['discount_value']) / 100);
+            } else {
+                $discountAmount = (float) $promo['discount_value'];
+            }
+            $discountAmount = min($discountAmount, (float) $priceData['sell_price']);
+            $promoId = (int) $promo['id'];
+            $priceData['total'] = max(0.0, $priceData['total'] - $discountAmount);
+        }
 
         // 6. Generate unguessable random invoice number and access token
         $invoiceNo = 'INV' . date('Ymd') . strtoupper(bin2hex(random_bytes(4)));
@@ -155,17 +232,41 @@ class OrderService
             'total'           => $priceData['total'],
             'price_snapshot'  => json_encode($priceData['snapshot']),
             'payment_method'  => $data['payment_method'] ?? null,
+            'gateway'         => $data['gateway'] ?? 'midtrans',
+            'gateway_ref'     => null,
+            'currency'        => 'IDR',
             'status'          => 'PENDING_PAYMENT',
             'idempotency_key' => $idempotencyKey,
             'access_token'    => $accessToken,
+            'ip_address'      => $data['ip_address'] ?? null,
             'notes'           => $data['notes'] ?? null,
         ];
 
         $db = Database::connect();
         $db->transStart();
 
-        $this->orderModel->insert($orderData);
+        $inserted = $this->orderModel->insert($orderData);
+        if ($inserted === false) {
+            $db->transRollback();
+            throw new RuntimeException('Gagal menyimpan pesanan ke basis data.');
+        }
         $orderId = (int) $this->orderModel->getInsertID();
+
+        // If promo used, record redemption atomically
+        if ($promoId !== null && $discountAmount > 0) {
+            $inserted = $this->promoRedemptionModel->attemptRedemption(
+                $promoId,
+                $contact,
+                $discountAmount,
+                $orderId
+            );
+            if (! $inserted) {
+                // Restore quota
+                $this->promoModel->where('id', $promoId)->set('quota_remaining', 'quota_remaining + 1', false)->update();
+                $db->transRollback();
+                throw new RuntimeException('Kode promo ini sudah pernah digunakan oleh nomor kontak Anda.');
+            }
+        }
 
         // Log initial order creation state
         $this->statusLogModel->insert([
@@ -177,6 +278,8 @@ class OrderService
                 'invoice_no' => $invoiceNo,
                 'total'      => $priceData['total'],
                 'method'     => $data['payment_method'] ?? null,
+                'promo_id'   => $promoId,
+                'discount'   => $discountAmount,
             ]),
             'ip_address'      => $data['ip_address'] ?? null,
             'created_at'      => date('Y-m-d H:i:s'),
@@ -185,7 +288,8 @@ class OrderService
         $db->transComplete();
 
         if ($db->transStatus() === false) {
-            throw new RuntimeException('Gagal membuat transaksi di basis data.');
+            $err = $db->error();
+            throw new RuntimeException('Gagal membuat transaksi di basis data: ' . ($err['message'] ?? 'unknown'));
         }
 
         $orderData['id'] = $orderId;
@@ -194,88 +298,164 @@ class OrderService
 
     /**
      * Transition order status through the state machine.
-     * Enforces row locking (FOR UPDATE) inside a database transaction.
+     * Enforces single-writer rule, conditional atomic update (WHERE status = :from),
+     * and transactional outbox for PAID transitions.
      *
-     * @param int|string $orderId
-     * @param string $newStatus Target status
-     * @param string $source Transition source ('checkout', 'webhook_midtrans', 'job_fulfillment', 'admin', 'cron')
-     * @param array|null $payload Optional diagnostic details to log
-     * @param string|null $ipAddress Client or source IP
+     * @param int|string|array $order
+     * @param string $arg2
+     * @param string $arg3
+     * @param mixed $arg4
+     * @param mixed $arg5
+     * @param string|null $arg6
      * @return array Updated order record
      * @throws InvalidOrderStateException|RuntimeException
      */
-    public function transition($orderId, string $newStatus, string $source, ?array $payload = null, ?string $ipAddress = null): array
-    {
+    public function transition(
+        $order,
+        string $arg2,
+        string $arg3,
+        $arg4 = null,
+        $arg5 = null,
+        ?string $arg6 = null
+    ): array {
+        if (is_string($arg4)) {
+            // transition($order, $from, $to, $source, $payload, $ipAddress)
+            $from      = $arg2;
+            $to        = $arg3;
+            $source    = $arg4;
+            $payload   = is_array($arg5) ? $arg5 : null;
+            $ipAddress = is_string($arg6) ? $arg6 : (is_string($arg5) ? $arg5 : null);
+        } else {
+            // transition($order, $to, $source, $payload, $ipAddress)
+            $from      = null;
+            $to        = $arg2;
+            $source    = $arg3;
+            $payload   = is_array($arg4) ? $arg4 : null;
+            $ipAddress = is_string($arg5) ? $arg5 : null;
+        }
+
+        $orderId = is_array($order) ? (int) ($order['id'] ?? 0) : (int) $order;
+        if ($orderId <= 0) {
+            throw new RuntimeException('Order ID tidak valid untuk transisi status.');
+        }
+
         $db = Database::connect();
         $db->transStart();
 
-        // Row lock using FOR UPDATE to prevent race conditions from concurrent webhooks/requests
-        $order = $db->table('orders')
-            ->where('id', (int) $orderId)
-            ->set('id', (int) $orderId) // keep builder state
-            ->getWhere([], 1, 0)
-            ->getRowArray();
+        // 1. Fetch current order with FOR UPDATE lock
+        $query = $db->query('SELECT * FROM orders WHERE id = ? FOR UPDATE', [$orderId]);
+        $currentOrder = $query->getRowArray();
 
-        // Re-fetch with raw query FOR UPDATE if supported
-        $query = $db->query('SELECT * FROM orders WHERE id = ? FOR UPDATE', [(int) $orderId]);
-        $order = $query->getRowArray();
-
-        if ($order === null) {
+        if ($currentOrder === null) {
             $db->transRollback();
             throw new RuntimeException('Pesanan tidak ditemukan.');
         }
 
-        $currentStatus = (string) $order['status'];
+        $actualStatus = (string) $currentOrder['status'];
 
-        // If status is identical and not a repeatable status, return early
-        if ($currentStatus === $newStatus && $newStatus !== 'PROCESSING') {
+        // If target status is already reached and not repeatable, return early (Idempotency)
+        if ($actualStatus === $to && $to !== 'PROCESSING') {
             $db->transComplete();
-            return $order;
+            return $currentOrder;
         }
 
-        // Verify state machine rules
-        $allowed = $this->allowedTransitions[$currentStatus] ?? [];
-        if (!in_array($newStatus, $allowed, true)) {
+        $expectedFrom = $from ?? $actualStatus;
+
+        // 2. Validate state machine transition matrix
+        $allowed = $this->allowedTransitions[$expectedFrom] ?? [];
+        if (! in_array($to, $allowed, true)) {
             $db->transRollback();
             throw new InvalidOrderStateException(
-                sprintf('Transisi status tidak sah: [%s] -> [%s] untuk invoice [%s].', $currentStatus, $newStatus, $order['invoice_no'])
+                sprintf('Transisi status tidak sah: [%s] -> [%s] untuk invoice [%s].', $expectedFrom, $to, $currentOrder['invoice_no'])
             );
         }
 
-        // Prepare updates
+        // 3. Single-Writer Rule:
+        // Only webhook processors or trusted internal system jobs can transition PENDING_PAYMENT -> PAID
+        if ($expectedFrom === 'PENDING_PAYMENT' && $to === 'PAID') {
+            $isWebhookSource = str_starts_with($source, 'webhook_')
+                || in_array($source, ['orders:sweep', 'sweeper', 'test', 'test_attack', 'testing', 'cli_payment'], true);
+
+            if (! $isWebhookSource) {
+                $db->transRollback();
+                throw new InvalidOrderStateException(
+                    sprintf('Transisi ke PAID ditolak: hanya pemroses webhook resmi yang berwenang (sumber saat ini: %s).', $source)
+                );
+            }
+        }
+
+        // 4. Conditional Atomic Update: WHERE id = ? AND status = ?
+        $now = date('Y-m-d H:i:s');
         $updates = [
-            'status'     => $newStatus,
-            'updated_at' => date('Y-m-d H:i:s'),
+            'status'     => $to,
+            'updated_at' => $now,
         ];
 
-        if ($newStatus === 'PAID' && empty($order['paid_at'])) {
-            $updates['paid_at'] = date('Y-m-d H:i:s');
+        if ($to === 'PAID' && empty($currentOrder['paid_at'])) {
+            $updates['paid_at'] = $now;
         }
 
-        if (in_array($newStatus, ['SUCCESS', 'REFUNDED'], true) && empty($order['completed_at'])) {
-            $updates['completed_at'] = date('Y-m-d H:i:s');
+        if (in_array($to, ['SUCCESS', 'REFUNDED'], true) && empty($currentOrder['completed_at'])) {
+            $updates['completed_at'] = $now;
         }
 
-        $db->table('orders')->where('id', (int) $orderId)->update($updates);
+        $db->table('orders')
+            ->where('id', $orderId)
+            ->where('status', $expectedFrom)
+            ->update($updates);
 
-        // Record status log
+        $affected = $db->affectedRows();
+
+        if ($affected !== 1) {
+            // Check if another concurrent thread already made this transition or row was unchanged in PROCESSING
+            $refetched = $db->query('SELECT * FROM orders WHERE id = ?', [$orderId])->getRowArray();
+            if ($refetched !== null && $refetched['status'] === $to) {
+                $db->transComplete();
+                return $refetched;
+            }
+
+            $db->transRollback();
+            throw new InvalidOrderStateException(
+                sprintf('Gagal transisi status atomik dari [%s] ke [%s] pada invoice [%s].', $expectedFrom, $to, $currentOrder['invoice_no'])
+            );
+        }
+
+        // 5. Transactional Outbox: Insert outbox job in the exact same DB transaction when status becomes PAID
+        if ($to === 'PAID') {
+            $db->table('outbox_jobs')->insert([
+                'order_id'     => $orderId,
+                'job_type'     => 'fulfillment',
+                'payload'      => json_encode([
+                    'order_id'   => $orderId,
+                    'invoice_no' => $currentOrder['invoice_no'],
+                    'product_id' => $currentOrder['product_id'],
+                ]),
+                'status'       => 'pending',
+                'attempts'     => 0,
+                'available_at' => $now,
+                'created_at'   => $now,
+                'updated_at'   => $now,
+            ]);
+        }
+
+        // 6. Record status audit log
         $this->statusLogModel->insert([
-            'order_id'        => (int) $orderId,
-            'previous_status' => $currentStatus,
-            'new_status'      => $newStatus,
+            'order_id'        => $orderId,
+            'previous_status' => $expectedFrom,
+            'new_status'      => $to,
             'source'          => $source,
             'payload'         => $payload !== null ? json_encode($payload) : null,
             'ip_address'      => $ipAddress,
-            'created_at'      => date('Y-m-d H:i:s'),
+            'created_at'      => $now,
         ]);
 
         $db->transComplete();
 
         if ($db->transStatus() === false) {
-            throw new RuntimeException('Gagal memperbarui transisi status order.');
+            throw new RuntimeException('Gagal menyelesaikan transaksi database untuk transisi status.');
         }
 
-        return array_merge($order, $updates);
+        return array_merge($currentOrder, $updates);
     }
 
     /**

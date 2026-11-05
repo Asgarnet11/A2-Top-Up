@@ -308,6 +308,45 @@ class OrderController extends BaseController
 
         $oldStatus = $order['status'];
 
+        // Two-Person Approval Rule (L18: Persetujuan dua orang untuk refund di atas ambang Rp 200.000)
+        $threshold = 200_000.00;
+        if ((float) $order['total'] > $threshold) {
+            $approvalModel = new \App\Models\AdminApprovalModel();
+            $approved = $approvalModel->where('action_type', 'refund')
+                ->where('target_id', $order['invoice_no'])
+                ->where('status', 'approved')
+                ->first();
+
+            if (! $approved || (int) $approved['requested_by'] === (int) $approved['approved_by']) {
+                $pending = $approvalModel->where('action_type', 'refund')
+                    ->where('target_id', $order['invoice_no'])
+                    ->where('status', 'pending')
+                    ->first();
+
+                if (! $pending) {
+                    $approvalModel->requestApproval(
+                        'refund',
+                        (int) auth()->id(),
+                        $order['invoice_no'],
+                        (float) $order['total'],
+                        ['reason' => $reason]
+                    );
+                }
+
+                $this->auditLogService->log(
+                    'order.refund_two_person_required',
+                    'order',
+                    $invoice,
+                    ['amount' => $order['total'], 'requested_by' => auth()->id()]
+                );
+
+                return redirect()->back()->with('error', 'Nominal refund melebihi batas Rp 200.000. Sesuai aturan keamanan (Two-Person Rule), permintaan refund telah diajukan dan membutuhkan persetujuan admin lain.');
+            }
+
+            // Mark approval executed
+            $approvalModel->update($approved['id'], ['status' => 'completed', 'updated_at' => date('Y-m-d H:i:s')]);
+        }
+
         try {
             // Transition through OrderService state machine
             $this->orderService->transition(

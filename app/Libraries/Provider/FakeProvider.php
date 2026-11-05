@@ -15,15 +15,25 @@ class FakeProvider implements ProviderInterface
         return $this;
     }
 
+    public function setBalance(float $balance): self
+    {
+        $this->fakeBalance = $balance;
+        service('cache')->save('fake_provider_balance', $balance, 3600);
+        return $this;
+    }
+
     public function checkBalance(): array
     {
+        $cached = service('cache')->get('fake_provider_balance');
+        $balance = $cached !== null ? (float) $cached : $this->fakeBalance;
+
         return [
             'success' => true,
-            'balance' => $this->fakeBalance,
+            'balance' => $balance,
             'message' => 'Simulated deposit balance inquiry successful.',
             'raw'     => [
                 'data' => [
-                    'deposit' => $this->fakeBalance,
+                    'deposit' => $balance,
                 ],
             ],
         ];
