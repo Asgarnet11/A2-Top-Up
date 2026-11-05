@@ -104,15 +104,13 @@
             <?php endif; ?>
 
             <!-- Submit Button -->
-            <button
-                type="submit"
-                class="cut-corner w-full bg-brand-500 hover:bg-brand-600 text-white font-sans font-bold tracking-wider text-base py-3.5 uppercase shadow-glow-brand transition-all flex items-center justify-center gap-2"
-            >
-                <span>Masuk Sekarang</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                </svg>
-            </button>
+            <?= view('components/button_loading', [
+                'text'        => 'Masuk Sekarang',
+                'loadingText' => 'Memproses...',
+                'type'        => 'submit',
+                'class'       => 'cut-corner w-full bg-brand-500 hover:bg-brand-600 text-white font-sans font-bold tracking-wider text-base py-3.5 uppercase shadow-glow-brand transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
+                'icon'        => '<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>',
+            ]) ?>
         </form>
 
         <?php if (setting('Auth.allowRegistration')) : ?>

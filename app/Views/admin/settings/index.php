@@ -29,6 +29,20 @@
                     </p>
                 </div>
 
+                <!-- Emergency Maintenance Mode Switch -->
+                <div class="p-4 bg-surface-base rounded-2xl border border-white/5 flex items-start justify-between gap-4">
+                    <div>
+                        <div class="text-xs font-semibold text-text-strong">Mode Pemeliharaan Situs (HTTP 503 Maintenance)</div>
+                        <div class="text-xs text-text-muted mt-0.5 leading-relaxed">
+                            Bila diaktifkan, seluruh halaman publik akan menampilkan halaman pemeliharaan sistem dengan status <code class="font-mono text-amber-400">HTTP 503 (Retry-After: 300)</code>. Akses panel admin dan webhook gateway pembayaran tetap berjalan normal.
+                        </div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
+                        <input type="checkbox" name="maintenance_mode" value="1" <?= (!empty($maintenanceMode)) ? 'checked' : '' ?> class="sr-only peer">
+                        <div class="w-11 h-6 bg-surface-card peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500 border border-white/10"></div>
+                    </label>
+                </div>
+
                 <!-- Emergency Checkout Switch -->
                 <div class="p-4 bg-surface-base rounded-2xl border border-white/5 flex items-start justify-between gap-4">
                     <div>

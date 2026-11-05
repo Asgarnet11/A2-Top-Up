@@ -30,9 +30,13 @@
                         placeholder="Masukkan alamat email aktif..."
                         class="flex-1 bg-ink-950 border border-white/15 rounded-xl px-4 py-3 text-xs sm:text-sm text-text-strong placeholder:text-text-muted focus:outline-none focus:border-brand-500 transition-colors"
                     >
-                    <button type="submit" class="cut-corner bg-brand-500 hover:bg-brand-600 text-white font-sans font-bold tracking-wider text-xs sm:text-sm px-6 py-3 uppercase shadow-glow-brand transition-all shrink-0 cursor-pointer">
-                        Langganan &rarr;
-                    </button>
+                    <?= view('components/button_loading', [
+                        'text'        => 'Langganan',
+                        'loadingText' => 'Memproses...',
+                        'type'        => 'submit',
+                        'class'       => 'cut-corner bg-brand-500 hover:bg-brand-600 text-white font-sans font-bold tracking-wider text-xs sm:text-sm px-6 py-3 uppercase shadow-glow-brand transition-all shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5',
+                        'icon'        => '<span aria-hidden="true">&rarr;</span>',
+                    ]) ?>
                 </form>
                 <p class="text-xs text-text-muted mt-1.5 font-mono">
                     Bebas berhenti berlangganan kapan saja. Privasi email Anda terjamin 100%.

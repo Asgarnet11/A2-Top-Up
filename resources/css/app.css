@@ -292,6 +292,73 @@ html.dark {
   filter: drop-shadow(0 0 6px rgba(226, 32, 60, 0.85));
 }
 
+/* ==========================================================================
+   Spinner Animations & Shimmer Skeletons
+   ========================================================================== */
+@keyframes spinSmooth {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes spinnerPulseSlow {
+  0%, 100% { opacity: 0.30; }
+  50% { opacity: 1; }
+}
+
+/* Eclipse: putar halus 0,6 detik, linear, infinite */
+.animate-spin-eclipse {
+  animation: spinSmooth 0.6s linear infinite;
+  transform-origin: center center;
+}
+
+/* 6-dots: putar bertahap (steps) 0,75 detik, infinite */
+.animate-spin-dots {
+  animation: spinSmooth 0.75s steps(8, end) infinite;
+  transform-origin: center center;
+}
+
+/* Shimmer Wave for Skeletons */
+@keyframes shimmerWave {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.skeleton-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.05) 20%,
+    rgba(255, 255, 255, 0.12) 60%,
+    rgba(255, 255, 255, 0)
+  );
+  animation: shimmerWave 1.8s infinite;
+}
+
+/* Reduced Motion Override: ganti putaran dengan denyut opasitas pelan (bukan statis) */
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-eclipse,
+  .animate-spin-dots {
+    animation: spinnerPulseSlow 1.5s ease-in-out infinite !important;
+  }
+  .skeleton-shimmer::after {
+    animation: none !important;
+    display: none !important;
+  }
+}
+
 
 
 

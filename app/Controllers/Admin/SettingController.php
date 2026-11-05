@@ -32,12 +32,14 @@ class SettingController extends BaseController
         /** @var A2Topup $config */
         $config = config('A2Topup');
 
+        $maintenanceMode = setting('A2Topup.maintenanceMode') ?? $config->maintenanceMode;
         $checkoutDisabled = setting('A2Topup.emergencyCheckoutDisabled') ?? $config->emergencyCheckoutDisabled;
         $fulfillmentDisabled = setting('A2Topup.emergencyFulfillmentDisabled') ?? $config->emergencyFulfillmentDisabled;
         $lowBalanceThreshold = setting('A2Topup.lowBalanceThreshold') ?? $config->lowBalanceThreshold;
 
         return view('admin/settings/index', [
             'adminPath'           => $this->adminPath,
+            'maintenanceMode'     => (bool) $maintenanceMode,
             'checkoutDisabled'    => (bool) $checkoutDisabled,
             'fulfillmentDisabled' => (bool) $fulfillmentDisabled,
             'lowBalanceThreshold' => (float) $lowBalanceThreshold,
@@ -63,21 +65,25 @@ class SettingController extends BaseController
             return redirect()->back()->withInput()->with('error', 'Konfirmasi password salah! Perubahan pengaturan dibatalkan demi keamanan.');
         }
 
+        $maintenanceMode = (bool) $this->request->getPost('maintenance_mode');
         $checkoutDisabled = (bool) $this->request->getPost('emergency_checkout_disabled');
         $fulfillmentDisabled = (bool) $this->request->getPost('emergency_fulfillment_disabled');
         $lowBalanceThreshold = (float) $this->request->getPost('low_balance_threshold');
 
         $oldValues = [
+            'maintenanceMode'              => setting('A2Topup.maintenanceMode'),
             'emergencyCheckoutDisabled'    => setting('A2Topup.emergencyCheckoutDisabled'),
             'emergencyFulfillmentDisabled' => setting('A2Topup.emergencyFulfillmentDisabled'),
             'lowBalanceThreshold'          => setting('A2Topup.lowBalanceThreshold'),
         ];
 
+        setting('A2Topup.maintenanceMode', $maintenanceMode);
         setting('A2Topup.emergencyCheckoutDisabled', $checkoutDisabled);
         setting('A2Topup.emergencyFulfillmentDisabled', $fulfillmentDisabled);
         setting('A2Topup.lowBalanceThreshold', $lowBalanceThreshold);
 
         $newValues = [
+            'maintenanceMode'              => $maintenanceMode,
             'emergencyCheckoutDisabled'    => $checkoutDisabled,
             'emergencyFulfillmentDisabled' => $fulfillmentDisabled,
             'lowBalanceThreshold'          => $lowBalanceThreshold,

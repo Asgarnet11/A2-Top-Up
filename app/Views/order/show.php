@@ -130,11 +130,11 @@
             <!-- Step 3: Proses -->
             <div class="space-y-1">
                 <?php $isStep3Active = in_array($status, ['PAID', 'PROCESSING']); $isStep3Done = ($status === 'SUCCESS'); ?>
-                <div class="w-7 h-7 sm:w-8 sm:h-8 mx-auto rounded-full font-bold flex items-center justify-center border <?= $isStep3Done ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' : ($isStep3Active ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40 animate-spin' : 'bg-white/5 text-text-muted border-white/10') ?>">
+                <div class="w-7 h-7 sm:w-8 sm:h-8 mx-auto rounded-full font-bold flex items-center justify-center border <?= $isStep3Done ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40' : ($isStep3Active ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/40' : 'bg-white/5 text-text-muted border-white/10') ?>">
                     <?php if ($isStep3Done): ?>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                     <?php elseif ($isStep3Active): ?>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                        <?= view('components/spinner', ['size' => 'sm', 'variant' => 'dots', 'class' => 'text-cyan-400']) ?>
                     <?php else: ?>
                         <span>3</span>
                     <?php endif; ?>
@@ -168,9 +168,7 @@
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
                 </svg>
             <?php elseif (in_array($status, ['PAID', 'PROCESSING'])): ?>
-                <svg class="w-6 h-6 animate-spin" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                </svg>
+                <?= view('components/spinner', ['size' => 'md', 'variant' => 'dots', 'class' => 'text-cyan-400']) ?>
             <?php else: ?>
                 <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -181,11 +179,17 @@
             <h2 class="text-base font-bold <?= $bannerTheme['text'] ?>"><?= esc($bannerTheme['title']) ?></h2>
             <p class="text-xs sm:text-sm text-text-muted mt-1 leading-relaxed"><?= esc($bannerTheme['desc']) ?></p>
 
-            <!-- Auto-polling radar indicator if pending -->
+            <?php if (in_array($status, ['PAID', 'PROCESSING'])): ?>
+                <div class="mt-2 text-xs font-semibold text-cyan-300 flex items-center gap-1.5">
+                    <span>Estimasi waktu pemrosesan: 10–60 detik</span>
+                </div>
+            <?php endif; ?>
+
+            <!-- Auto-polling radar indicator with progressive backoff -->
             <template x-if="isPolling">
                 <div class="mt-2.5 inline-flex items-center gap-2 text-xs font-mono text-cyan-400 bg-cyan-500/10 px-2.5 py-1 rounded-full border border-cyan-500/20">
                     <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-                    <span>Mengecek status pembayaran otomatis real-time...</span>
+                    <span x-text="'Mengecek status berkala (' + Math.round(currentPollDelay / 1000) + 's)...'">Mengecek status otomatis real-time...</span>
                 </div>
             </template>
         </div>
@@ -385,6 +389,9 @@ document.addEventListener('alpine:init', () => {
         amountCopied: false,
         isPolling: false,
         countdownText: '23:59:59',
+        currentPollDelay: 3000,
+        pollElapsed: 0,
+        maxPollDuration: 300000,
         pollTimer: null,
         clockTimer: null,
 
@@ -395,8 +402,26 @@ document.addEventListener('alpine:init', () => {
             // Start auto polling if order is pending/processing
             if (['PENDING_PAYMENT', 'PAID', 'PROCESSING'].includes(this.currentStatus)) {
                 this.isPolling = true;
-                this.pollTimer = setInterval(() => this.checkStatus(), 4000);
+                this.scheduleNextPoll();
             }
+        },
+
+        scheduleNextPoll() {
+            if (!this.isPolling) return;
+            if (this.pollElapsed >= this.maxPollDuration) {
+                this.isPolling = false;
+                return;
+            }
+
+            this.pollTimer = setTimeout(async () => {
+                await this.checkStatus();
+                this.pollElapsed += this.currentPollDelay;
+                // Incremental backoff (3s -> 4s -> 5s up to 10s)
+                this.currentPollDelay = Math.min(10000, this.currentPollDelay + 1000);
+                if (this.isPolling) {
+                    this.scheduleNextPoll();
+                }
+            }, this.currentPollDelay);
         },
 
         updateCountdown() {
@@ -423,10 +448,19 @@ document.addEventListener('alpine:init', () => {
                 });
                 if (res.ok) {
                     const data = await res.json();
+                    const finalStatuses = ['SUCCESS', 'FAILED_PROVIDER', 'EXPIRED', 'REFUNDED', 'CANCELED'];
+
                     if (data.status && data.status !== this.currentStatus) {
                         this.currentStatus = data.status;
+                        if (finalStatuses.includes(data.status) || data.is_final) {
+                            this.isPolling = false;
+                            if (this.pollTimer) clearTimeout(this.pollTimer);
+                        }
                         // Reload page to reflect updated server state & timeline
                         window.location.reload();
+                    } else if (finalStatuses.includes(this.currentStatus) || data.is_final) {
+                        this.isPolling = false;
+                        if (this.pollTimer) clearTimeout(this.pollTimer);
                     }
                 }
             } catch (err) {

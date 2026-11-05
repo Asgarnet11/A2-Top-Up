@@ -59,22 +59,13 @@
 
     <!-- Games Grid -->
     <?php if (empty($games)): ?>
-        <div class="bg-ink-900 border border-white/5 rounded-3xl p-12 text-center max-w-md mx-auto my-12 space-y-4">
-            <div class="w-12 h-12 rounded-full bg-brand-500/10 border border-brand-500/20 text-brand-400 mx-auto flex items-center justify-center">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                </svg>
-            </div>
-            <h2 class="font-sans font-bold text-lg uppercase text-text-strong">Game Tidak Ditemukan</h2>
-            <p class="text-xs text-text-muted">
-                Tidak ada hasil untuk kata kunci "<?= esc($search) ?>". Coba gunakan nama game lain atau pilih kategori lain.
-            </p>
-            <div class="pt-2">
-                <a href="/game" class="text-xs font-semibold text-brand-400 hover:text-brand-300">
-                    &larr; Reset Filter &amp; Pencarian
-                </a>
-            </div>
-        </div>
+        <?= view('components/empty_state', [
+            'type'        => 'search',
+            'title'       => 'Game Tidak Ditemukan',
+            'description' => !empty($search) ? 'Tidak ada hasil untuk kata kunci "' . esc($search) . '". Coba gunakan nama game lain atau setel ulang filter.' : 'Belum ada game yang tersedia untuk kategori yang dipilih.',
+            'ctaText'     => 'Reset Filter & Pencarian',
+            'ctaUrl'      => '/game',
+        ]) ?>
     <?php else: ?>
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-4 gap-4 sm:gap-6">
             <?php foreach ($games as $game): ?>

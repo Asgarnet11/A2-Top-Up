@@ -9,6 +9,11 @@ use CodeIgniter\Config\BaseConfig;
 class A2Topup extends BaseConfig
 {
     /**
+     * Emergency switch: maintenance mode globally.
+     */
+    public bool $maintenanceMode = false;
+
+    /**
      * Emergency switch: disable checkout globally.
      */
     public bool $emergencyCheckoutDisabled = false;

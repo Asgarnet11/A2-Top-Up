@@ -194,3 +194,89 @@ Atau melalui container lingkungan Lerd:
 ```bash
 podman exec -w "/home/serv/Projects/development/A2-Top Up" lerd-php84-fpm php vendor/bin/phpunit
 ```
+
+## Sistem Komponen UI & Loading
+
+Platform A2 Topup dilengkapi dengan sistem status loading, skeleton placeholder, empty state, dan halaman penanganan kendala yang aksesibel dan bebas layout shift (CLS: 0).
+
+### 1. Spinner (`app/Views/components/spinner.php`)
+Menampilkan indikator animasi berbasis SVG inline yang mengadopsi warna teks induk (`currentColor`) tanpa ketergantungan SMIL.
+- **Varian**:
+  - `eclipse`: Putaran halus linear 0,6 detik (`animate-spin-eclipse`) untuk elemen tombol dan inline.
+  - `dots`: Putaran bertahap 8 langkah 0,75 detik (`animate-spin-dots`) untuk modal dan blok besar.
+- **Ukuran**: `sm` (16px), `md` (24px), `lg` (48px).
+- **Aksesibilitas**: Dilengkapi atribut `role="status"` dan teks tersembunyi pembaca layar (`sr-only`) "Memuat...". Pada pengaturan `prefers-reduced-motion`, animasi putaran otomatis beralih menjadi denyut opasitas lembut (1,5s).
+
+**Contoh Penggunaan**:
+```php
+<?= view('components/spinner', ['variant' => 'eclipse', 'size' => 'sm']) ?>
+<?= view('components/spinner', ['variant' => 'dots', 'size' => 'lg', 'class' => 'text-brand-500']) ?>
+```
+
+### 2. Button Loading (`app/Views/components/button_loading.php`)
+Pola tombol interaktif dengan pencegahan klik ganda (double-submit prevention) dan perlindungan anti-flicker 300 ms.
+- Menampilkan spinner di sisi kiri teks saat pemrosesan berlangsung.
+- Teks berubah secara dinamis (misalnya "Memproses...").
+- Menerapkan status `disabled` dan `aria-busy="true"`.
+
+**Contoh Penggunaan**:
+```php
+<?= view('components/button_loading', [
+    'text'        => 'Lacak Pesanan',
+    'loadingText' => 'Memproses...',
+    'type'        => 'submit',
+    'icon'        => '<svg class="w-4 h-4" ...></svg>',
+]) ?>
+```
+
+### 3. Loading Overlay Layar Penuh (`app/Views/components/loading_overlay.php`)
+Lapisan overlay kaca gelap berkabut (*frosted dark glass*) untuk proses pembuatan pembayaran.
+- Menggunakan spinner `dots` ukuran `lg` (48px) dengan aksen warna crimson brand.
+- Memiliki jeda penundaan 300 ms untuk mencegah kedipan pada koneksi instan.
+- Fokus keyboard terkunci di dalam dialog (`@keydown.tab.prevent`), `role="dialog"`, dan pengumuman pembaca layar `aria-live="polite"`.
+
+**Contoh Penggunaan**:
+```php
+<?= view('components/loading_overlay', ['binding' => 'isSubmitting']) ?>
+```
+
+### 4. Skeleton Placeholder (`app/Views/components/skeleton.php`)
+Elemen penampung sementara dengan dimensi tetap untuk menjaga skor CLS tetap 0.
+- Menggunakan animasi kilauan halus CSS (`.skeleton-shimmer`).
+- Animasi kilauan otomatis dinonaktifkan di bawah mode `prefers-reduced-motion`.
+- **Varian**:
+  - `game_card`: Placeholder kartu poster katalog game.
+  - `denomination`: Placeholder kartu pemilihan nominal top up.
+  - `table_row`: Placeholder baris tabel transaksi dashboard.
+  - `promo_card`: Placeholder kartu artikel dan promo berita.
+
+**Contoh Penggunaan**:
+```php
+<?= view('components/skeleton', ['variant' => 'game_card', 'count' => 4]) ?>
+<?= view('components/skeleton', ['variant' => 'denomination', 'count' => 6]) ?>
+```
+
+### 5. Empty State (`app/Views/components/empty_state.php`)
+Komponen visual untuk menampilkan keadaan data kosong dengan pesan edukatif bahasa Indonesia yang ramah, tanpa emoji.
+- **Tipe**:
+  - `transaction`: Riwayat transaksi kosong ("Belum ada transaksi. Mulai top up pertamamu").
+  - `search`: Hasil pencarian game tidak ditemukan dengan opsi reset filter.
+  - `notification`: Kotak masuk notifikasi kosong.
+  - `general`: Tampilan kosong generik.
+
+**Contoh Penggunaan**:
+```php
+<?= view('components/empty_state', [
+    'type'        => 'transaction',
+    'title'       => 'Belum Ada Transaksi',
+    'description' => 'Mulai top up game favoritmu sekarang.',
+    'ctaText'     => 'Top Up Sekarang',
+    'ctaUrl'      => '/game',
+]) ?>
+```
+
+### 6. Halaman Error & Mode Pemeliharaan
+- **404 (`app/Views/errors/error_404.php`)**: Ilustrasi SVG line-art original berkonsep jendela browser + angka 404 + ekspresi wajah sedih beraksen crimson (< 8 KB), tombol Kembali ke Beranda, kotak pencarian game instan, dan daftar rekomendasi game populer. Menggunakan layout publik resmi dengan status HTTP 404.
+- **500 (`app/Views/errors/error_500.php`)**: Pesan kendala sistem netral tanpa membocorkan rincian teknis (*stack trace leak-free*), tombol muat ulang halaman, dan pintasan kontak Customer Service. Status HTTP 500.
+- **503 Maintenance (`app/Views/errors/maintenance.php`)**: Diaktifkan melalui saklar darurat di panel admin (`Admin -> Pengaturan`). Menampilkan informasi pemeliharaan berkala dengan status HTTP 503 dan header `Retry-After: 300`. Rute admin dan webhook pembayaran tetap dikecualikan agar operasional tidak terputus.
+

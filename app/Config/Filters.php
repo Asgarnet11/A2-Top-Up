@@ -39,6 +39,7 @@ class Filters extends BaseFilters
         'permission'    => \CodeIgniter\Shield\Filters\PermissionFilter::class,
         'admin_auth'    => \App\Filters\AdminAuthFilter::class,
         'ratelimit'     => \App\Filters\RateLimitFilter::class,
+        'maintenance'   => \App\Filters\MaintenanceFilter::class,
     ];
 
     /**
@@ -77,6 +78,7 @@ class Filters extends BaseFilters
      */
     public array $globals = [
         'before' => [
+            'maintenance',
             'invalidchars',
             'csrf' => [
                 'except' => [
