@@ -100,3 +100,4 @@ if (empty($popularGames)) {
     <?php endif; ?>
 </div>
 <?= $this->endSection() ?>
+

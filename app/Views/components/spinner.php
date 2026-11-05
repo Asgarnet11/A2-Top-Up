@@ -65,3 +65,4 @@ $sizeClass = match ($size) {
 
     <span class="sr-only"><?= esc($text) ?></span>
 </span>
+

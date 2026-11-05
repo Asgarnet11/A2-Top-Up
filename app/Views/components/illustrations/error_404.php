@@ -13,3 +13,4 @@ $class = $class ?? '';
 <div class="inline-flex items-center justify-center <?= esc($class) ?>">
     <?= file_get_contents(FCPATH . 'assets/img/illustrations/404.svg') ?>
 </div>
+
