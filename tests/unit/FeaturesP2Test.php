@@ -121,3 +121,4 @@ class FeaturesP2Test extends CIUnitTestCase
         $this->assertSame($targetUserId, (int) $order['user_id']);
     }
 }
+

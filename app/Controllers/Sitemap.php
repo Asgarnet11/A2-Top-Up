@@ -59,3 +59,4 @@ class Sitemap extends BaseController
             ->setBody($xml);
     }
 }
+
