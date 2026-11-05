@@ -194,3 +194,4 @@ if ($promoSuccess === 1 && $promoRejected === 49 && $remainingQuota === 0) {
     echo "SKENARIO 9 GAGAL: Terjadi overselling promo!\n";
     exit(1);
 }
+

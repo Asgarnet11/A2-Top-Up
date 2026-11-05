@@ -43,3 +43,4 @@ class PruneWebhooksCommand extends BaseCommand
         return $deleted;
     }
 }
+

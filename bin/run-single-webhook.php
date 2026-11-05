@@ -32,3 +32,4 @@ if (($res['status'] ?? 0) === 200) {
 
 echo "HTTP_FAILED: " . ($res['status'] ?? 500) . "\n";
 exit(1);
+

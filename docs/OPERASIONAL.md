@@ -160,3 +160,4 @@ Sesuai Undang-Undang No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP)
    - Kapan dan bagaimana insiden terjadi.
    - Upaya penanganan, mitigasi, dan pemulihan yang telah dan sedang dilakukan pengelola data.
    - Narahubung resmi dan kontak saluran bantuan tim keamanan informasi A2-Topup bagi subjek data.
+

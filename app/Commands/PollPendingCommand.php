@@ -18,3 +18,4 @@ class PollPendingCommand extends BaseCommand
         return $checkCommand->run($params);
     }
 }
+
