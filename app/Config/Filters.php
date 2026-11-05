@@ -85,6 +85,7 @@ class Filters extends BaseFilters
                 'except' => [
                     'webhook',
                     'webhook/*',
+                    'api/*',
                 ],
             ],
         ],

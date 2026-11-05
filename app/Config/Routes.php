@@ -18,6 +18,13 @@ $routes->get('syarat', 'Content::syarat');
 $routes->get('privasi', 'Content::privasi');
 $routes->get('kontak', 'Content::kontak');
 
+// SEO & Sitemap
+$routes->get('sitemap.xml', 'Sitemap::index');
+
+// Public Lookup APIs (Nickname & Promo Code)
+$routes->post('api/check-nickname', 'Api\LookupController::checkNickname', ['filter' => 'ratelimit:30,60']);
+$routes->post('api/promo/validate', 'Api\LookupController::validatePromo', ['filter' => 'ratelimit:30,60']);
+
 // Order & Checkout
 $routes->post('order', 'Order::create', ['filter' => 'ratelimit:10,60']);
 $routes->get('order/check', 'Order::check');

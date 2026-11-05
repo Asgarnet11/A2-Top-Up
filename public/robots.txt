@@ -2,6 +2,14 @@ User-agent: *
 Disallow: /admin-cp/
 Disallow: /fake-payment/
 Disallow: /webhook/
+Disallow: /order/*
+Disallow: /dashboard/
 Allow: /
+Allow: /game/
+Allow: /cara-order
+Allow: /faq
+Allow: /syarat
+Allow: /privasi
+Allow: /kontak
 
-Sitemap: https://a2-topup.test/sitemap.xml
+Sitemap: https://a2topup.test/sitemap.xml

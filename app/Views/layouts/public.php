@@ -29,8 +29,11 @@ if (! $isBot) {
     <meta property="og:description" content="<?= esc($metaDescription ?? 'Platform top up game dan voucher digital terpercaya di Indonesia. Proses otomatis 24 jam nonstop.') ?>">
     <meta property="og:type" content="website">
     <meta property="og:url" content="<?= current_url() ?>">
-    <meta property="og:image" content="<?= base_url('assets/img/icon.svg') ?>">
+    <meta property="og:image" content="<?= esc($metaImage ?? base_url('assets/img/icon.svg')) ?>">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= esc($title ?? 'Top Up Game & Produk Digital Cepat, Aman, dan Otomatis') ?> - <?= esc(config('App')->siteName) ?>">
+    <meta name="twitter:description" content="<?= esc($metaDescription ?? 'Platform top up game dan voucher digital terpercaya di Indonesia. Proses otomatis 24 jam nonstop.') ?>">
+    <meta name="twitter:image" content="<?= esc($metaImage ?? base_url('assets/img/icon.svg')) ?>">
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">

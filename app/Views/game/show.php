@@ -77,6 +77,7 @@
         <input type="hidden" name="product_id" :value="selectedProductId">
         <input type="hidden" name="payment_method" :value="selectedPaymentCode">
         <input type="hidden" name="idempotency_key" :value="idempotencyKey">
+        <input type="hidden" name="promo_code" :value="appliedPromoCode">
 
         <!-- Left Column: 4 Form Steps -->
         <div class="lg:col-span-8 space-y-7">
@@ -148,6 +149,27 @@
                         </div>
                     <?php endif; ?>
                 </div>
+
+                <!-- Nickname Checker Action & Verification Status -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <button
+                        type="button"
+                        @click="checkNickname"
+                        :disabled="isCheckingNickname || !customerNo.trim() || (<?= $game['has_zone'] ? 'true' : 'false' ?> && !zoneId.trim())"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ink-950 hover:bg-ink-800 border border-white/10 text-xs font-semibold text-text-strong hover:text-white transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                    >
+                        <span x-show="isCheckingNickname" class="inline-flex">
+                            <?= view('components/spinner', ['size' => 'sm', 'variant' => 'eclipse']) ?>
+                        </span>
+                        <svg x-show="!isCheckingNickname" class="w-3.5 h-3.5 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                        <span x-text="isCheckingNickname ? 'Memeriksa...' : 'Cek Nama Akun'">Cek Nama Akun</span>
+                    </button>
+                    <div x-show="verifiedNickname" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-bold text-emerald-400" style="display: none;">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                        <span x-text="'Nama Akun: ' + verifiedNickname"></span>
+                    </div>
+                </div>
+                <p x-show="nicknameError" x-text="nicknameError" class="text-xs text-rose-400 font-medium" style="display: none;"></p>
 
                 <div class="rounded-xl bg-ink-950/70 border border-white/5 p-3 flex items-start gap-2.5 text-xs text-text-muted">
                     <svg class="w-4 h-4 text-brand-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -358,10 +380,62 @@
                         <span class="font-bold text-text-strong uppercase font-mono" x-text="selectedPaymentName || 'Belum dipilih'">Belum dipilih</span>
                     </div>
 
+                    <!-- Promo Code Box -->
+                    <div class="p-3 rounded-2xl bg-ink-950 border border-white/10 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <label for="promo_input" class="text-xs font-bold uppercase tracking-wider text-text-strong flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+                                <span>Kode Promo</span>
+                            </label>
+                            <span x-show="appliedPromoCode" class="text-xs text-emerald-400 font-bold font-mono" style="display: none;">Aktif</span>
+                        </div>
+
+                        <div x-show="!appliedPromoCode" class="flex gap-2">
+                            <input
+                                type="text"
+                                id="promo_input"
+                                x-model="promoInput"
+                                placeholder="Contoh: PROMOHEMAT"
+                                class="flex-1 min-w-0 bg-ink-900 border border-white/10 rounded-xl px-3 py-2 text-xs font-mono uppercase text-text-strong placeholder:text-text-muted focus:outline-none focus:ring-1 focus:ring-brand-400"
+                                @keydown.enter.prevent="applyPromo"
+                            >
+                            <button
+                                type="button"
+                                @click="applyPromo"
+                                :disabled="isApplyingPromo || !promoInput.trim()"
+                                class="px-3.5 py-2 rounded-xl bg-brand-500 hover:bg-brand-600 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-bold tracking-wider uppercase transition-colors shrink-0 flex items-center gap-1.5 cursor-pointer"
+                            >
+                                <span x-show="isApplyingPromo" class="inline-flex">
+                                    <?= view('components/spinner', ['size' => 'sm', 'variant' => 'eclipse']) ?>
+                                </span>
+                                <span x-text="isApplyingPromo ? '...' : 'Gunakan'">Gunakan</span>
+                            </button>
+                        </div>
+
+                        <!-- Active Promo Pill -->
+                        <div x-show="appliedPromoCode" class="flex items-center justify-between p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30" style="display: none;">
+                            <div class="flex items-center gap-1.5 text-xs text-emerald-400 font-mono font-bold truncate">
+                                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <span class="truncate" x-text="appliedPromoCode + ' (-' + formatRupiah(promoDiscount) + ')'"></span>
+                            </div>
+                            <button type="button" @click="removePromo" class="text-xs text-rose-400 hover:text-rose-300 font-semibold px-1 py-0.5 rounded cursor-pointer shrink-0">
+                                Hapus
+                            </button>
+                        </div>
+
+                        <p x-show="promoMessage" x-text="promoMessage" :class="appliedPromoCode ? 'text-emerald-400' : 'text-rose-400'" class="text-xs font-medium" style="display: none;"></p>
+                    </div>
+
                     <!-- Price -->
                     <div class="flex justify-between py-1">
                         <span class="text-text-muted">Harga Produk</span>
                         <span class="font-semibold text-text-strong font-mono tabular-nums" x-text="formatRupiah(selectedProductPrice)">Rp 0</span>
+                    </div>
+
+                    <!-- Promo Discount -->
+                    <div x-show="promoDiscount > 0" class="flex justify-between py-1 text-emerald-400 font-semibold" style="display: none;">
+                        <span>Potongan Promo</span>
+                        <span class="font-mono tabular-nums" x-text="'-' + formatRupiah(promoDiscount)">-Rp 0</span>
                     </div>
 
                     <!-- Fee -->
@@ -518,6 +592,84 @@ document.addEventListener('alpine:init', () => {
         guideModalOpen: false,
         regexPattern: <?= json_encode($game['rules_regex'] ?? '') ?>,
 
+        promoInput: '',
+        appliedPromoCode: '',
+        promoDiscount: 0,
+        isApplyingPromo: false,
+        promoMessage: '',
+
+        verifiedNickname: '',
+        isCheckingNickname: false,
+        nicknameError: '',
+
+        async checkNickname() {
+            if (!this.customerNo.trim()) return;
+            this.isCheckingNickname = true;
+            this.nicknameError = '';
+            try {
+                const formData = new FormData();
+                formData.append('game_id', '<?= (int) $game['id'] ?>');
+                formData.append('customer_no', this.customerNo.trim());
+                formData.append('zone_id', this.zoneId.trim());
+
+                const res = await fetch('/api/check-nickname', {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    this.verifiedNickname = data.nickname;
+                } else {
+                    this.nicknameError = data.message || 'Akun tidak ditemukan.';
+                    this.verifiedNickname = '';
+                }
+            } catch (e) {
+                this.nicknameError = 'Gagal memeriksa akun. Silakan coba lagi.';
+            } finally {
+                this.isCheckingNickname = false;
+            }
+        },
+
+        async applyPromo() {
+            if (!this.promoInput.trim()) return;
+            this.isApplyingPromo = true;
+            this.promoMessage = '';
+            try {
+                const formData = new FormData();
+                formData.append('code', this.promoInput.trim());
+                formData.append('product_id', this.selectedProductId || 0);
+                formData.append('contact', this.contact.trim());
+
+                const res = await fetch('/api/promo/validate', {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    this.appliedPromoCode = data.code;
+                    this.promoDiscount = data.discount_amount;
+                    this.promoMessage = data.message;
+                } else {
+                    this.appliedPromoCode = '';
+                    this.promoDiscount = 0;
+                    this.promoMessage = data.message || 'Kode promo tidak valid.';
+                }
+            } catch (e) {
+                this.promoMessage = 'Terjadi kesalahan saat memverifikasi promo.';
+            } finally {
+                this.isApplyingPromo = false;
+            }
+        },
+
+        removePromo() {
+            this.appliedPromoCode = '';
+            this.promoDiscount = 0;
+            this.promoInput = '';
+            this.promoMessage = '';
+        },
+
         init() {
             // Default first product if available
             <?php if (!empty($products[0])): ?>
@@ -579,7 +731,8 @@ document.addEventListener('alpine:init', () => {
 
         get totalAmount() {
             if (this.selectedProductPrice <= 0) return 0;
-            return this.selectedProductPrice + this.paymentFee;
+            const subtotal = this.selectedProductPrice + this.paymentFee;
+            return Math.max(0, subtotal - this.promoDiscount);
         },
 
         get isFormValid() {

@@ -56,11 +56,19 @@ class Game extends BaseController
             throw PageNotFoundException::forPageNotFound("Game dengan slug '{$slug}' tidak ditemukan.");
         }
 
+        $game = $detail['game'];
+        $gameImage = $game['image'] ?? $game['icon'] ?? base_url('assets/img/icon.svg');
+        if (!str_starts_with($gameImage, 'http')) {
+            $gameImage = base_url(ltrim($gameImage, '/'));
+        }
+
         return view('game/show', [
-            'title'          => 'Top Up ' . $detail['game']['name'],
-            'game'           => $detail['game'],
-            'products'       => $detail['products'],
-            'paymentMethods' => $detail['payment_methods'],
+            'title'           => 'Top Up ' . $game['name'],
+            'metaDescription' => 'Top up ' . $game['name'] . ' murah, cepat, dan terpercaya. Proses otomatis 10-60 detik dengan metode pembayaran QRIS, Virtual Account, dan E-Wallet.',
+            'metaImage'       => $gameImage,
+            'game'            => $game,
+            'products'        => $detail['products'],
+            'paymentMethods'  => $detail['payment_methods'],
         ]);
     }
 }
