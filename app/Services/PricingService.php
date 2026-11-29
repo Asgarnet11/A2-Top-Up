@@ -108,16 +108,29 @@ class PricingService
     }
 
     /**
-     * Calculate payment method transaction fee.
+     * Calculate payment method transaction fee matching CatalogService::getAvailablePaymentMethods().
      */
     protected function calculateFee(?string $paymentMethod, float $amount): float
     {
-        if (empty($paymentMethod)) {
+        if (empty($paymentMethod) || $amount <= 0) {
             return 0.0;
         }
 
-        // Example: QRIS flat 0.7%, Virtual Account flat Rp 0 / minimal
-        // For local simulation, fee is 0 or configured per method
+        $code = strtolower(trim($paymentMethod));
+
+        // Match frontend fee rates in CatalogService::getAvailablePaymentMethods()
+        if ($code === 'qris') {
+            return (float) round($amount * 0.007);
+        }
+
+        if (in_array($code, ['dana', 'gopay', 'ovo', 'shopeepay'], true)) {
+            return (float) max(round($amount * 0.015), 1000);
+        }
+
+        if (in_array($code, ['bca_va', 'mandiri_va', 'bni_va', 'bri_va', 'permata_va'], true)) {
+            return 2500.0;
+        }
+
         return 0.0;
     }
 }

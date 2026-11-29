@@ -24,26 +24,60 @@ class MidtransPaymentGateway implements PaymentGatewayInterface
 
     public function createTransaction(array $params): array
     {
+        $grossAmount = (int) round((float) ($params['amount'] ?? 0));
+        $itemPrice   = (int) round((float) ($params['item']['price'] ?? $grossAmount));
+        $itemQty     = max(1, (int) ($params['item']['quantity'] ?? 1));
+
+        $itemDetails = [
+            [
+                'id'       => (string) ($params['item']['id'] ?? 'ITEM-1'),
+                'price'    => $itemPrice,
+                'quantity' => $itemQty,
+                'name'     => mb_substr((string) ($params['item']['name'] ?? 'Top Up Game'), 0, 50),
+            ],
+        ];
+
+        // Midtrans requires sum(item_details) === transaction_details.gross_amount
+        $diff = $grossAmount - ($itemPrice * $itemQty);
+        if ($diff > 0) {
+            $itemDetails[] = [
+                'id'       => 'FEE',
+                'price'    => $diff,
+                'quantity' => 1,
+                'name'     => 'Biaya Layanan',
+            ];
+        } elseif ($diff < 0) {
+            $itemDetails[] = [
+                'id'       => 'PROMO',
+                'price'    => $diff,
+                'quantity' => 1,
+                'name'     => 'Diskon Promo',
+            ];
+        }
+
         $payload = [
             'transaction_details' => [
                 'order_id'     => $params['order_id'],
-                'gross_amount' => (int) round($params['amount']),
+                'gross_amount' => $grossAmount,
             ],
             'customer_details' => [
                 'first_name' => $params['customer']['name'] ?? 'Pembeli A2 Topup',
                 'email'      => $params['customer']['email'] ?? 'customer@example.com',
                 'phone'      => $params['customer']['phone'] ?? '08120000000',
             ],
-            'item_details' => [
-                [
-                    'id'       => (string) ($params['item']['id'] ?? 'ITEM-1'),
-                    'price'    => (int) round($params['item']['price']),
-                    'quantity' => (int) ($params['item']['quantity'] ?? 1),
-                    'name'     => (string) ($params['item']['name'] ?? 'Top Up Game'),
-                ],
-            ],
-            'credit_card' => [
-                'secure' => true,
+            'item_details'     => $itemDetails,
+            // L15/L16: Credit card explicitly excluded in MVP
+            'enabled_payments' => [
+                'other_qris',
+                'gopay',
+                'shopeepay',
+                'bca_va',
+                'bni_va',
+                'bri_va',
+                'permata_va',
+                'echannel',
+                'indomaret',
+                'alfamart',
             ],
         ];
 

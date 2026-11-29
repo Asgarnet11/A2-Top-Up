@@ -152,16 +152,9 @@ class DigiflazzProvider implements ProviderInterface
             ];
         } catch (\Throwable $e) {
             log_message('error', '[DigiflazzProvider] order exception: ' . $e->getMessage());
-            return [
-                'success' => false,
-                'status'  => 'Gagal',
-                'ref_id'  => $refId,
-                'rc'      => '99',
-                'sn'      => null,
-                'message' => 'Kesalahan koneksi provider: ' . $e->getMessage(),
-                'price'   => 0,
-                'raw'     => ['error' => $e->getMessage()],
-            ];
+            // L7: Rethrow network/timeout exception so FulfillmentService triggers circuit breaker
+            // and retries/rechecks using the exact same ref_id rather than treating timeout as Gagal.
+            throw new \RuntimeException('Kesalahan koneksi provider: ' . $e->getMessage(), 0, $e);
         }
     }
 

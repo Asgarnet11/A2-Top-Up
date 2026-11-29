@@ -83,8 +83,8 @@ class SyncProductsCommand extends BaseCommand
                     CLI::write(sprintf('  [GUARD] Produk SKU %s dinonaktifkan (margin negatif atau stok provider nonaktif).', $sku), 'red');
                 }
 
-                // If base price changed or status changed, update
-                if (abs($newBasePrice - $oldBasePrice) > 0.01 || abs($newSellPrice - $oldSellPrice) > 0.01) {
+                // If base price, sell price, or status changed, update
+                if (abs($newBasePrice - $oldBasePrice) > 0.01 || abs($newSellPrice - $oldSellPrice) > 0.01 || $status !== (string) $product['status']) {
                     $productModel->update($product['id'], [
                         'base_price' => $newBasePrice,
                         'sell_price' => $newSellPrice,

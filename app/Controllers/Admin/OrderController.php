@@ -81,7 +81,6 @@ class OrderController extends BaseController
                 ->like('orders.invoice_no', $search)
                 ->orLike('orders.customer_no', $search)
                 ->orLike('orders.contact', $search)
-                ->orLike('orders.user_nickname', $search)
                 ->groupEnd();
         }
 
@@ -189,11 +188,19 @@ class OrderController extends BaseController
             return redirect()->back()->with('error', 'Pesanan tidak ditemukan.');
         }
 
-        $provider = ProviderFactory::create();
-        $refId = $order['invoice_no'];
+        $refId = (string) $order['invoice_no'];
 
         try {
-            $providerResult = $provider->checkStatus($refId);
+            if ($order['status'] === 'PAID') {
+                $this->orderService->transition(
+                    (int) $order['id'],
+                    'PROCESSING',
+                    'admin_recheck',
+                    ['note' => 'Admin (' . auth()->user()->username . ') memicu cek ulang status provider.']
+                );
+            }
+
+            $providerResult = $this->fulfillmentService->recheckStatus($refId);
 
             $this->auditLogService->log(
                 'order.recheck_status',
@@ -202,23 +209,6 @@ class OrderController extends BaseController
                 ['current_status' => $order['status']],
                 ['provider_status' => $providerResult['status'] ?? 'unknown', 'rc' => $providerResult['rc'] ?? null]
             );
-
-            // If provider is success and order is not SUCCESS yet
-            $pStatus = (string) ($providerResult['status'] ?? '');
-            if (in_array($pStatus, ['Sukses', 'SUCCESS'], true) && $order['status'] !== 'SUCCESS') {
-                $this->orderService->transition((int) $order['id'], 'SUCCESS', 'admin_recheck', ['message' => 'Provider mengonfirmasi status Sukses pada cek ulang admin.']);
-            } elseif (in_array($pStatus, ['Gagal', 'FAILED'], true) && ! in_array($order['status'], ['FAILED_PROVIDER', 'REFUNDED'], true)) {
-                $this->orderService->transition((int) $order['id'], 'FAILED_PROVIDER', 'admin_recheck', ['message' => 'Provider mengonfirmasi status Gagal pada cek ulang admin: ' . ($providerResult['message'] ?? '')]);
-            } else {
-                // Log recheck in status log if unchanged
-                $this->statusLogModel->log(
-                    (int) $order['id'],
-                    $order['status'],
-                    $order['status'],
-                    'admin_manual',
-                    'Cek ulang status provider oleh admin (' . auth()->user()->username . '): RC ' . ($providerResult['rc'] ?? '-') . ' - ' . ($providerResult['message'] ?? '-')
-                );
-            }
 
             return redirect()->back()->with('message', 'Pengecekan status selesai: ' . ($providerResult['message'] ?? 'Status terverifikasi.'));
         } catch (\Throwable $e) {
@@ -244,19 +234,12 @@ class OrderController extends BaseController
         try {
             $oldStatus = $order['status'];
 
-            // Log retry initiation
-            $this->statusLogModel->log(
+            $this->orderService->transition(
                 (int) $order['id'],
-                $oldStatus,
                 'PROCESSING',
                 'admin_manual',
-                'Admin (' . auth()->user()->username . ') memicu pengiriman ulang produk dengan ref_id yang sama.'
+                ['note' => 'Admin (' . auth()->user()->username . ') memicu pengiriman ulang produk dengan ref_id yang sama.']
             );
-
-            $this->orderModel->update($order['id'], [
-                'status'     => 'PROCESSING',
-                'updated_at' => date('Y-m-d H:i:s'),
-            ]);
 
             // Execute fulfillment with same ref_id
             $this->fulfillmentService->fulfill((int) $order['id']);

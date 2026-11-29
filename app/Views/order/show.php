@@ -377,7 +377,6 @@
 <?= $this->endSection() ?>
 
 <?= $this->section('scripts') ?>
-<script src="/assets/js/alpine.min.js" defer></script>
 <script {csp-script-nonce}>
 document.addEventListener('alpine:init', () => {
     Alpine.data('invoiceViewer', (config) => ({

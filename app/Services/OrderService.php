@@ -126,11 +126,11 @@ class OrderService
             throw new RuntimeException('User ID / Data akun game wajib diisi.');
         }
 
-        // Validate customer_no format against game target_field_rule regex if defined
-        if (!empty($game['target_field_rule'])) {
-            $pattern = '/' . trim($game['target_field_rule'], '/') . '/';
+        // Validate customer_no format against game rules_regex if defined
+        if (!empty($game['rules_regex'])) {
+            $pattern = '/' . trim((string) $game['rules_regex'], '/') . '/';
             if (@preg_match($pattern, $customerNo) === 0) {
-                throw new RuntimeException('Format User ID game tidak valid (' . ($game['target_field_name'] ?? 'User ID') . ').');
+                throw new RuntimeException('Format User ID game tidak valid (' . ($game['user_id_label'] ?? 'User ID') . ').');
             }
         }
 
@@ -481,19 +481,29 @@ class OrderService
             return true;
         }
 
-        // 3. Contact match (normalize phone: remove +, spaces, dashes, convert leading 08 to 628)
-        if ($contact !== null) {
-            $normalizedGiven = preg_replace('/[^0-9]/', '', $contact) ?? '';
-            $normalizedOrder = preg_replace('/[^0-9]/', '', (string) $order['contact']) ?? '';
+        // 3. Contact match (email exact case-insensitive match OR normalized phone last 8 digits)
+        if ($contact !== null && trim($contact) !== '') {
+            $trimmedContact = trim($contact);
+            $orderContact   = trim((string) ($order['contact'] ?? ''));
 
-            if ($normalizedGiven !== '' && $normalizedOrder !== '') {
-                // If both are emails
-                if (filter_var($contact, FILTER_VALIDATE_EMAIL) && strcasecmp($contact, (string) $order['contact']) === 0) {
-                    return true;
+            if ($orderContact !== '') {
+                $isEmailGiven = filter_var($trimmedContact, FILTER_VALIDATE_EMAIL) !== false;
+                $isEmailOrder = filter_var($orderContact, FILTER_VALIDATE_EMAIL) !== false;
+
+                if ($isEmailGiven || $isEmailOrder) {
+                    if ($isEmailGiven && $isEmailOrder && strcasecmp($trimmedContact, $orderContact) === 0) {
+                        return true;
+                    }
+                    return false;
                 }
-                // If phone numbers match suffix
-                if (substr($normalizedGiven, -8) === substr($normalizedOrder, -8)) {
-                    return true;
+
+                $normalizedGiven = preg_replace('/[^0-9]/', '', $trimmedContact) ?? '';
+                $normalizedOrder = preg_replace('/[^0-9]/', '', $orderContact) ?? '';
+
+                if (strlen($normalizedGiven) >= 8 && strlen($normalizedOrder) >= 8) {
+                    if (substr($normalizedGiven, -8) === substr($normalizedOrder, -8)) {
+                        return true;
+                    }
                 }
             }
         }

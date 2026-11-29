@@ -107,17 +107,36 @@ class Webhook extends BaseController
             ? $rawBody
             : json_encode($payload ?: ['raw' => $rawBody], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 
-        $eventId = (int) $webhookEventModel->insert([
-            'source'        => 'digiflazz',
-            'event_type'    => (string) ($payload['data']['status'] ?? 'unknown'),
-            'payload'       => $rawJson,
-            'signature'     => $signature,
-            'is_valid'      => $isValidSignature ? 1 : 0,
-            'is_processed'  => 0,
-            'error_message' => $isValidSignature ? null : 'Invalid Digiflazz HMAC signature',
-            'hash'          => $eventHash,
-            'ip_address'    => $ipAddress,
-        ]);
+        if ($existing !== null) {
+            $eventId = (int) $existing['id'];
+            $webhookEventModel->update($eventId, [
+                'is_valid'      => $isValidSignature ? 1 : 0,
+                'error_message' => $isValidSignature ? null : 'Invalid Digiflazz HMAC signature',
+                'ip_address'    => $ipAddress,
+            ]);
+        } else {
+            try {
+                $eventId = (int) $webhookEventModel->insert([
+                    'source'        => 'digiflazz',
+                    'event_type'    => (string) ($payload['data']['status'] ?? 'unknown'),
+                    'payload'       => $rawJson,
+                    'signature'     => $signature,
+                    'is_valid'      => $isValidSignature ? 1 : 0,
+                    'is_processed'  => 0,
+                    'error_message' => $isValidSignature ? null : 'Invalid Digiflazz HMAC signature',
+                    'hash'          => $eventHash,
+                    'ip_address'    => $ipAddress,
+                ]);
+            } catch (\Throwable $e) {
+                if ($webhookEventModel->findByHash($eventHash) !== null) {
+                    return $this->response->setStatusCode(200)->setJSON([
+                        'status'  => 'ok',
+                        'message' => 'Duplicate Digiflazz event ignored.',
+                    ]);
+                }
+                throw $e;
+            }
+        }
 
         if (!$isValidSignature) {
             log_message('critical', sprintf('[Webhook::digiflazz] Invalid webhook signature from IP %s.', $ipAddress));

@@ -185,15 +185,7 @@ class FulfillmentService
             );
 
             // Mark outbox job completed (Transactional Outbox)
-            $outboxJobModel = new \App\Models\OutboxJobModel();
-            $pendingJob = $outboxJobModel
-                ->where('order_id', (int) $order['id'])
-                ->where('job_type', 'fulfillment')
-                ->where('status !=', 'completed')
-                ->first();
-            if ($pendingJob) {
-                $outboxJobModel->markCompleted((int) $pendingJob['id']);
-            }
+            $this->markOrderOutboxCompleted((int) $order['id']);
         } elseif ($providerStatus === 'Gagal') {
             $this->orderService->transition(
                 (int) $order['id'],
@@ -211,6 +203,7 @@ class FulfillmentService
                 'fulfillment_job',
                 ['reason' => 'Otomatis dijadwalkan refund karena gagal provider']
             );
+            $this->markOrderOutboxCompleted((int) $order['id']);
         } else {
             // Status is Pending: remains in PROCESSING status
             $this->orderService->transition(
@@ -223,8 +216,6 @@ class FulfillmentService
                 ]
             );
         }
-
-        return $result;
 
         return $result;
     }
@@ -271,15 +262,7 @@ class FulfillmentService
             );
 
             // Mark outbox job completed
-            $outboxJobModel = new \App\Models\OutboxJobModel();
-            $pendingJob = $outboxJobModel
-                ->where('order_id', (int) $order['id'])
-                ->where('job_type', 'fulfillment')
-                ->where('status !=', 'completed')
-                ->first();
-            if ($pendingJob) {
-                $outboxJobModel->markCompleted((int) $pendingJob['id']);
-            }
+            $this->markOrderOutboxCompleted((int) $order['id']);
         } elseif ($providerStatus === 'Gagal') {
             $this->orderService->transition(
                 (int) $order['id'],
@@ -293,6 +276,7 @@ class FulfillmentService
                 'provider_check',
                 ['reason' => 'Otomatis dijadwalkan refund karena gagal provider pada cek berkala']
             );
+            $this->markOrderOutboxCompleted((int) $order['id']);
         } else {
             // Still Pending. Check if threshold exceeded (L7: jeda bertahap, batas waktu, lalu NEEDS_REVIEW)
             $orderAgeSeconds = time() - strtotime((string) $order['created_at']);
@@ -351,13 +335,20 @@ class FulfillmentService
         $providerStatus = (string) ($data['status'] ?? 'Pending');
 
         if ($providerStatus === 'Sukses' && in_array($order['status'], ['PAID', 'PROCESSING'], true)) {
+            if ($order['status'] === 'PAID') {
+                $this->orderService->transition((int) $order['id'], 'PROCESSING', 'webhook_digiflazz', ['reason' => 'Webhook Digiflazz diterima sebelum job antrian']);
+            }
             $this->orderService->transition(
                 (int) $order['id'],
                 'SUCCESS',
                 'webhook_digiflazz',
                 ['sn' => $data['sn'] ?? null, 'message' => $data['message'] ?? 'Sukses via callback']
             );
+            $this->markOrderOutboxCompleted((int) $order['id']);
         } elseif ($providerStatus === 'Gagal' && in_array($order['status'], ['PAID', 'PROCESSING'], true)) {
+            if ($order['status'] === 'PAID') {
+                $this->orderService->transition((int) $order['id'], 'PROCESSING', 'webhook_digiflazz', ['reason' => 'Webhook Digiflazz diterima sebelum job antrian']);
+            }
             $this->orderService->transition(
                 (int) $order['id'],
                 'FAILED_PROVIDER',
@@ -370,8 +361,26 @@ class FulfillmentService
                 'webhook_digiflazz',
                 ['reason' => 'Otomatis dijadwalkan refund karena gagal provider via webhook']
             );
+            $this->markOrderOutboxCompleted((int) $order['id']);
         }
 
         return ['success' => true, 'status' => $providerStatus, 'message' => 'Callback processed'];
+    }
+
+    /**
+     * Mark pending fulfillment outbox job as completed for an order.
+     */
+    protected function markOrderOutboxCompleted(int $orderId): void
+    {
+        $outboxJobModel = new \App\Models\OutboxJobModel();
+        $pendingJob = $outboxJobModel
+            ->where('order_id', $orderId)
+            ->where('job_type', 'fulfillment')
+            ->where('status !=', 'completed')
+            ->first();
+
+        if ($pendingJob) {
+            $outboxJobModel->markCompleted((int) $pendingJob['id']);
+        }
     }
 }

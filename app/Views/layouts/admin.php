@@ -78,6 +78,24 @@
                     <?php endif; ?>
                 </a>
 
+                <!-- Persetujuan Dua Orang (L18) -->
+                <?php
+                    $pendingApprovalBadge = $db->table('admin_approvals')->where('status', 'pending')->countAllResults();
+                ?>
+                <a href="/<?= $adminPath ?>/persetujuan" class="flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all <?= str_starts_with($currentUri, $adminPath . '/persetujuan') ? 'bg-brand-500/15 text-brand-400 font-bold border border-brand-500/30' : 'text-text-muted hover:text-text-strong hover:bg-white/5' ?>">
+                    <div class="flex items-center gap-3">
+                        <svg class="w-4 h-4 shrink-0 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span>Persetujuan</span>
+                    </div>
+                    <?php if ($pendingApprovalBadge > 0): ?>
+                        <span class="px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-mono font-bold">
+                            <?= $pendingApprovalBadge ?>
+                        </span>
+                    <?php endif; ?>
+                </a>
+
                 <!-- Catalog Game & Nominal -->
                 <a href="/<?= $adminPath ?>/katalog/game" class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition-all <?= str_starts_with($currentUri, $adminPath . '/katalog') ? 'bg-brand-500/15 text-brand-400 font-bold border border-brand-500/30' : 'text-text-muted hover:text-text-strong hover:bg-white/5' ?>">
                     <svg class="w-4 h-4 shrink-0 text-text-muted" fill="none" stroke="currentColor" viewBox="0 0 24 24">

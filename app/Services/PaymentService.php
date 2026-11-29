@@ -120,18 +120,38 @@ class PaymentService
         $verification = $this->gateway->verifyNotification($payload);
         $isValidSignature = (bool) ($verification['is_valid'] ?? false);
 
-        // Save raw event
-        $eventId = (int) $this->webhookEventModel->insert([
-            'source'        => 'midtrans',
-            'event_type'    => (string) ($payload['transaction_status'] ?? 'unknown'),
-            'payload'       => $rawJson,
-            'signature'     => (string) ($payload['signature_key'] ?? ''),
-            'is_valid'      => $isValidSignature ? 1 : 0,
-            'is_processed'  => 0,
-            'error_message' => $isValidSignature ? null : 'Invalid HMAC/SHA-512 signature',
-            'hash'          => $eventHash,
-            'ip_address'    => $ipAddress,
-        ]);
+        // Save or reuse raw event safely (prevents duplicate key crash on concurrent webhooks)
+        if ($existingEvent !== null) {
+            $eventId = (int) $existingEvent['id'];
+            $this->webhookEventModel->update($eventId, [
+                'is_valid'      => $isValidSignature ? 1 : 0,
+                'error_message' => $isValidSignature ? null : 'Invalid HMAC/SHA-512 signature',
+                'ip_address'    => $ipAddress,
+            ]);
+        } else {
+            try {
+                $eventId = (int) $this->webhookEventModel->insert([
+                    'source'        => 'midtrans',
+                    'event_type'    => (string) ($payload['transaction_status'] ?? 'unknown'),
+                    'payload'       => $rawJson,
+                    'signature'     => (string) ($payload['signature_key'] ?? ''),
+                    'is_valid'      => $isValidSignature ? 1 : 0,
+                    'is_processed'  => 0,
+                    'error_message' => $isValidSignature ? null : 'Invalid HMAC/SHA-512 signature',
+                    'hash'          => $eventHash,
+                    'ip_address'    => $ipAddress,
+                ]);
+            } catch (Throwable $e) {
+                $concurrent = $this->webhookEventModel->findByHash($eventHash);
+                if ($concurrent !== null) {
+                    return [
+                        'status' => 200,
+                        'body'   => ['status' => 'ok', 'message' => 'Duplicate webhook event ignored.'],
+                    ];
+                }
+                throw $e;
+            }
+        }
 
         if (!$isValidSignature) {
             log_message('critical', sprintf('[PaymentService] Invalid webhook signature received from IP %s.', $ipAddress ?? 'unknown'));

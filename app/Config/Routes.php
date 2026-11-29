@@ -81,6 +81,11 @@ $routes->group($adminPath, ['filter' => 'admin_auth'], static function ($routes)
     $routes->post('transaksi/(:segment)/retry', 'Admin\OrderController::retry/$1');
     $routes->post('transaksi/(:segment)/refund', 'Admin\OrderController::refund/$1');
 
+    // Two-Person Rule Approvals (L18)
+    $routes->get('persetujuan', 'Admin\ApprovalController::index');
+    $routes->post('persetujuan/(:num)/approve', 'Admin\ApprovalController::approve/$1');
+    $routes->post('persetujuan/(:num)/reject', 'Admin\ApprovalController::reject/$1');
+
     // Catalog: Games & Denominations
     $routes->get('katalog/game', 'Admin\CatalogController::games');
     $routes->get('katalog/game/tambah', 'Admin\CatalogController::createGame');

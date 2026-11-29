@@ -432,10 +432,13 @@ class CatalogController extends BaseController
         // Record price history if price changed
         if ((float) $product['sell_price'] !== $sellPrice || (float) $product['base_price'] !== $basePrice) {
             $this->priceHistoryModel->insert([
-                'product_id' => $id,
-                'base_price' => $basePrice,
-                'sell_price' => $sellPrice,
-                'created_at' => date('Y-m-d H:i:s'),
+                'product_id'     => $id,
+                'old_base_price' => (float) $product['base_price'],
+                'new_base_price' => $basePrice,
+                'old_sell_price' => (float) $product['sell_price'],
+                'new_sell_price' => $sellPrice,
+                'change_reason'  => 'Diubah manual oleh admin (' . (auth()->user()->username ?? 'admin') . ')',
+                'created_at'     => date('Y-m-d H:i:s'),
             ]);
         }
 
