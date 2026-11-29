@@ -64,6 +64,15 @@ class Queue extends BaseQueue
         'prefix'   => 'a2_queue:',
     ];
 
+    public function __construct()
+    {
+        parent::__construct();
+
+        if (isset($this->redis['password']) && ($this->redis['password'] === 'null' || $this->redis['password'] === '')) {
+            $this->redis['password'] = null;
+        }
+    }
+
     /**
      * Predis handler config.
      */

@@ -297,11 +297,16 @@ class PaymentService
                 ]);
             }
 
-            // Push fulfillment job to Queue
+            // Push fulfillment job to Queue (or fulfill synchronously in test environment)
             try {
-                /** @var \CodeIgniter\Queue\QueueInterface $queue */
-                $queue = service('queue');
-                $queue->push('default', 'fulfillment', ['order_id' => (int) $order['id']]);
+                if (ENVIRONMENT === 'testing') {
+                    $fulfillmentService = new FulfillmentService();
+                    $fulfillmentService->fulfill((int) $order['id']);
+                } else {
+                    /** @var \CodeIgniter\Queue\QueueInterface $queue */
+                    $queue = service('queue');
+                    $queue->push('default', 'fulfillment', ['order_id' => (int) $order['id']]);
+                }
             } catch (Throwable $e) {
                 log_message('error', sprintf('[PaymentService] Failed pushing FulfillmentJob to queue: %s', $e->getMessage()));
                 // Fallback direct fulfillment if queue fails locally

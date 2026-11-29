@@ -50,11 +50,22 @@ $xDisabled = $xDisabled ?? null;
             this.spinnerVisible = false;
         }
     }"
+    x-init="
+        if ($el.form) {
+            $el.form.addEventListener('submit', (e) => {
+                setTimeout(() => {
+                    if (!e.defaultPrevented) {
+                        triggerLoad();
+                    }
+                }, 0);
+            });
+        }
+    "
     @click="
         <?php if ($xClick): ?>
             <?= $xClick ?>;
         <?php endif; ?>
-        if (!btnLoading && $el.form && $el.form.checkValidity()) {
+        if (!btnLoading && !$el.form) {
             triggerLoad();
         }
     "

@@ -109,9 +109,9 @@ class Session extends BaseConfig
      * This is used for RedisHandler.
      *
      * Time (microseconds) to wait if lock cannot be acquired.
-     * The default is 100,000 microseconds (= 0.1 seconds).
+     * Default: 50,000 microseconds (= 0.05 seconds).
      */
-    public int $lockRetryInterval = 100_000;
+    public int $lockRetryInterval = 50_000;
 
     /**
      * --------------------------------------------------------------------------
@@ -121,8 +121,7 @@ class Session extends BaseConfig
      * This is used for RedisHandler.
      *
      * Maximum number of lock acquisition attempts.
-     * The default is 300 times. That is lock timeout is about 30 (0.1 * 300)
-     * seconds.
+     * 40 retries * 0.05s = max 2.0 seconds lock wait timeout before failure.
      */
-    public int $lockMaxRetries = 300;
+    public int $lockMaxRetries = 40;
 }

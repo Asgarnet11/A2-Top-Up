@@ -133,6 +133,15 @@ class Cache extends BaseConfig
         'database'   => 0,
     ];
 
+    public function __construct()
+    {
+        parent::__construct();
+
+        if (isset($this->redis['password']) && ($this->redis['password'] === 'null' || $this->redis['password'] === '')) {
+            $this->redis['password'] = null;
+        }
+    }
+
     /**
      * --------------------------------------------------------------------------
      * Available Cache Handlers
