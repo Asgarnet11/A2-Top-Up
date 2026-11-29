@@ -20,6 +20,7 @@ $routes->get('kontak', 'Content::kontak');
 
 // SEO & Sitemap
 $routes->get('sitemap.xml', 'Sitemap::index');
+$routes->get('robots.txt', 'Sitemap::robots');
 
 // Public Lookup APIs (Nickname & Promo Code)
 $routes->post('api/check-nickname', 'Api\LookupController::checkNickname', ['filter' => 'ratelimit:30,60']);

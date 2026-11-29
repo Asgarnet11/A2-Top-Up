@@ -204,4 +204,25 @@ final class BugAuditRegressionTest extends CIUnitTestCase
         $row = $approvalModel->find($id);
         $this->assertSame('approved', $row['status']);
     }
+
+    public function testDynamicRobotsTxtAndSitemapUseConfiguredBaseUrl(): void
+    {
+        $sitemap = new \App\Controllers\Sitemap();
+        $sitemap->initController(
+            service('request'),
+            service('response'),
+            service('logger')
+        );
+
+        $robotsResp = $sitemap->robots();
+        $this->assertSame(200, $robotsResp->getStatusCode());
+        $body = $robotsResp->getBody();
+        $this->assertStringContainsString('Disallow: /admin-cp/', $body);
+        $this->assertStringContainsString('Disallow: /order/', $body);
+        $this->assertStringContainsString('Sitemap: ' . base_url('sitemap.xml'), $body);
+
+        $xmlResp = $sitemap->index();
+        $this->assertSame(200, $xmlResp->getStatusCode());
+        $this->assertStringContainsString('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">', $xmlResp->getBody());
+    }
 }

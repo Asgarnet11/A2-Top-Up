@@ -39,6 +39,7 @@ class Game extends BaseController
 
         return view('game/index', [
             'title'            => 'Katalog Game & Voucher Digital',
+            'metaDescription'  => 'Jelajahi katalog lengkap game mobile, PC, konsol, dan voucher digital termurah dengan proses otomatis 24 jam di A2 Topup Game.',
             'games'            => $games,
             'selectedCategory' => $category ?? 'all',
             'search'           => $search ?? '',

@@ -1,5 +1,47 @@
 <?= $this->extend('layouts/public') ?>
 
+<?= $this->section('head') ?>
+<?php
+    $prices = array_map(static fn ($p) => (float) ($p['sell_price'] ?? 0), $products);
+    $lowPrice = ! empty($prices) ? min($prices) : 0;
+    $highPrice = ! empty($prices) ? max($prices) : 0;
+    $ldImage = $metaImage ?? base_url('assets/img/icon.svg');
+?>
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Product",
+            "name": "Top Up <?= esc($game['name'], 'js') ?>",
+            "description": "<?= esc($metaDescription ?? ('Top up ' . $game['name'] . ' resmi dan otomatis 24 jam.'), 'js') ?>",
+            "image": "<?= esc($ldImage, 'js') ?>",
+            "brand": {
+                "@type": "Brand",
+                "name": "<?= esc($game['publisher'] ?? $game['name'], 'js') ?>"
+            },
+            "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "IDR",
+                "lowPrice": "<?= (int) $lowPrice ?>",
+                "highPrice": "<?= (int) $highPrice ?>",
+                "offerCount": "<?= count($products) ?>",
+                "availability": "https://schema.org/InStock"
+            }
+        },
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Beranda", "item": "<?= base_url() ?>"},
+                {"@type": "ListItem", "position": 2, "name": "Katalog Game", "item": "<?= base_url('game') ?>"},
+                {"@type": "ListItem", "position": 3, "name": "<?= esc($game['name'], 'js') ?>", "item": "<?= base_url('game/' . $game['slug']) ?>"}
+            ]
+        }
+    ]
+}
+</script>
+<?= $this->endSection() ?>
+
 <?= $this->section('content') ?>
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 pb-28 lg:pb-12" x-data="topupForm()">
     <?php if (session()->has('error')): ?>

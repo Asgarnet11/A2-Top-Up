@@ -3,6 +3,15 @@ $currentPath = trim(service('request')->getUri()->getPath(), '/');
 $user = auth()->loggedIn() ? auth()->user() : null;
 $isAdmin = $user && $user->inGroup('owner', 'operator');
 
+$isNoIndexPath = str_starts_with($currentPath, 'order')
+    || str_starts_with($currentPath, 'login')
+    || str_starts_with($currentPath, 'register')
+    || str_starts_with($currentPath, 'magic-link')
+    || str_starts_with($currentPath, 'fake-payment')
+    || http_response_code() >= 400;
+$robotsContent = $metaRobots ?? ($isNoIndexPath ? 'noindex, nofollow' : 'index, follow');
+$canonicalHref = $canonicalUrl ?? ($currentPath === '' ? base_url() : base_url($currentPath));
+
 $userAgent = service('request')->getUserAgent()->getAgentString();
 $isBot = (bool) preg_match('/(bot|crawl|spider|slurp|facebookexternalhit|whatsapp|googlebot|bingbot|lighthouse)/i', $userAgent);
 
@@ -23,12 +32,16 @@ if (! $isBot) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title><?= esc($title ?? 'Top Up Game & Produk Digital Cepat, Aman, dan Otomatis') ?> - <?= esc(config('App')->siteName) ?></title>
     <meta name="description" content="<?= esc($metaDescription ?? 'Platform top up game dan voucher digital terpercaya di Indonesia. Proses otomatis 24 jam dengan metode pembayaran lengkap.') ?>">
+    <meta name="robots" content="<?= esc($robotsContent) ?>">
+    <link rel="canonical" href="<?= esc($canonicalHref) ?>">
 
     <!-- Open Graph & Social SEO Meta (E10) -->
+    <meta property="og:site_name" content="<?= esc(config('App')->siteName) ?>">
+    <meta property="og:locale" content="id_ID">
     <meta property="og:title" content="<?= esc($title ?? 'Top Up Game & Produk Digital Cepat, Aman, dan Otomatis') ?> - <?= esc(config('App')->siteName) ?>">
     <meta property="og:description" content="<?= esc($metaDescription ?? 'Platform top up game dan voucher digital terpercaya di Indonesia. Proses otomatis 24 jam nonstop.') ?>">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="<?= current_url() ?>">
+    <meta property="og:url" content="<?= esc($canonicalHref) ?>">
     <meta property="og:image" content="<?= esc($metaImage ?? base_url('assets/img/icon.svg')) ?>">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="<?= esc($title ?? 'Top Up Game & Produk Digital Cepat, Aman, dan Otomatis') ?> - <?= esc(config('App')->siteName) ?>">
@@ -52,21 +65,35 @@ if (! $isBot) {
     <meta name="csrf-token-name" content="<?= csrf_token() ?>">
     <meta name="csrf-hash" content="<?= csrf_hash() ?>">
 
-    <!-- Structured Data Organization (E10) -->
+    <!-- Structured Data Organization & WebSite (E10) -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "<?= esc(config('App')->siteName) ?>",
-        "url": "<?= base_url() ?>",
-        "logo": "<?= base_url('assets/img/icon.svg') ?>",
-        "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+6281234567890",
-            "contactType": "customer service",
-            "areaServed": "ID",
-            "availableLanguage": "Indonesian"
-        }
+        "@graph": [
+            {
+                "@type": "Organization",
+                "name": "<?= esc(config('App')->siteName) ?>",
+                "url": "<?= base_url() ?>",
+                "logo": "<?= base_url('assets/img/icon.svg') ?>",
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "telephone": "+6281234567890",
+                    "contactType": "customer service",
+                    "areaServed": "ID",
+                    "availableLanguage": "Indonesian"
+                }
+            },
+            {
+                "@type": "WebSite",
+                "name": "<?= esc(config('App')->siteName) ?>",
+                "url": "<?= base_url() ?>",
+                "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": "<?= base_url('game') ?>?q={search_term_string}",
+                    "query-input": "required name=search_term_string"
+                }
+            }
+        ]
     }
     </script>
 

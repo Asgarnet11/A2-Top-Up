@@ -58,5 +58,37 @@ class Sitemap extends BaseController
             ->setContentType('application/xml')
             ->setBody($xml);
     }
+
+    /**
+     * Generate dynamic robots.txt matching the active host URL.
+     * GET /robots.txt
+     */
+    public function robots(): ResponseInterface
+    {
+        $lines = [
+            'User-agent: *',
+            'Disallow: /admin-cp/',
+            'Disallow: /fake-payment/',
+            'Disallow: /webhook/',
+            'Disallow: /order/',
+            'Disallow: /dashboard/',
+            'Disallow: /login',
+            'Disallow: /register',
+            'Disallow: /magic-link',
+            'Allow: /',
+            'Allow: /game/',
+            'Allow: /cara-order',
+            'Allow: /faq',
+            'Allow: /syarat',
+            'Allow: /privasi',
+            'Allow: /kontak',
+            '',
+            'Sitemap: ' . base_url('sitemap.xml'),
+        ];
+
+        return $this->response
+            ->setContentType('text/plain; charset=UTF-8')
+            ->setBody(implode("\n", $lines) . "\n");
+    }
 }
 
