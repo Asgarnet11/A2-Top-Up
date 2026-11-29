@@ -243,7 +243,7 @@ $gamesJson = json_encode($gamesData, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLA
     </div>
 
     <!-- Empty Search State -->
-    <div x-show="filteredGames.length === 0" class="py-12 text-center space-y-2">
+    <div x-show="filteredGames.length === 0" style="display: none;" class="py-12 text-center space-y-2">
         <div class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center mx-auto text-text-muted">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>

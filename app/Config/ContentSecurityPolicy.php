@@ -56,26 +56,23 @@ class ContentSecurityPolicy extends BaseConfig
 
     /**
      * Lists allowed scripts' URLs.
-     * Includes Midtrans hosted Snap scripts.
+     * Includes Midtrans hosted Snap scripts and 'unsafe-eval' required by Alpine.js.
      *
      * @var list<string>|string
      */
     public $scriptSrc = [
         'self',
+        'unsafe-eval',
         'https://app.midtrans.com',
         'https://app.sandbox.midtrans.com',
     ];
 
     /**
-     * Specifies valid sources for JavaScript <script> elements.
+     * Leave empty so browsers fall back to script-src (which receives CI4 auto-nonces).
      *
      * @var list<string>|string
      */
-    public array|string $scriptSrcElem = [
-        'self',
-        'https://app.midtrans.com',
-        'https://app.sandbox.midtrans.com',
-    ];
+    public array|string $scriptSrcElem = [];
 
     /**
      * Specifies valid sources for JavaScript inline event

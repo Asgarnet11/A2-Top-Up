@@ -548,6 +548,7 @@
     <div
         x-show="guideModalOpen"
         x-cloak
+        style="display: none;"
         class="fixed inset-0 z-50 overflow-y-auto bg-black/80 flex items-center justify-center p-4 backdrop-blur-sm"
         @keydown.escape.window="guideModalOpen = false"
     >
